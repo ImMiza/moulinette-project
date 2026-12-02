@@ -485,6 +485,7 @@ label bad_ending:
     stop music fadeout 2.0
     scene black with fade
     $ enregistrer_boucle()
+    $ derniere_fin = "bad_ending"
     jump generique
 
 
@@ -595,4 +596,5 @@ label bad_ending_boucle_rejouee:
     stop sound fadeout 0.5
     stop music fadeout 2.0
     scene black with fade
+    $ derniere_fin = "bad_ending"
     jump generique

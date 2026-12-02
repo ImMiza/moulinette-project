@@ -221,7 +221,6 @@ label ending_family_visite:
     show laplage neutral at char_center with dissolve
     laplage "Bonjour. Vous êtes à l'heure."
     $ renpy.pause(0.5, hard=True)
-    play sound audio.laplage volume 0.6
     i "Monsieur Laplage ?!"
     j "Bien sûr."
     laplage "Vous pouvez entrer. Aujourd'hui, je suis propriétaire."
@@ -345,11 +344,14 @@ label ending_family_visite:
     laplage "Vous en ferez de belles choses."
     if boucle_passe():
         laplage "Vieillissez ici, Ilona. Lentement."
+    window hide dissolve
+    $ renpy.pause(1.0)
     scene bg family restaurant jour
     show jessy beach neutral at char_left
     show laplage neutral at char_center
     show ilona summer neutral at char_right
-    with Dissolve(1.2)
+    with Dissolve(2.0)
+    window auto
     systeme "Jessy lui serre la main. Il voudrait lui poser toutes les questions accumulées depuis la rivière de Minecraft."
     j "Au revoir, Monsieur Laplage."
     laplage "Au revoir, Jessy. Au revoir, Ilona."
@@ -996,9 +998,14 @@ label ending_family_depart:
     i "T'as bien fait de m'emmener vivre avec toi."
     scene cg family entrance kiss with Dissolve(1.0)
     systeme "Il l'embrasse sous les guirlandes de l'entrée. Puis ils empruntent le chemin de pierres jusqu'à la maison."
-    stop ambiant1 fadeout 1.5
-    stop music fadeout 2.0
-    scene black with fade
+    window hide dissolve
+    $ renpy.pause(3.0)
+    stop music fadeout 2.5
+    stop ambiant1 fadeout 2.5
+    stop sound fadeout 2.5
+    scene black with Dissolve(2.5)
+    $ renpy.pause(0.5)
+    window auto
     jump ending_family_annonce
 
 
@@ -1143,24 +1150,12 @@ label ending_family_lucy:
     systeme "Jessy tient la porte. Ilona entre avec Lucy, puis se retourne vers lui."
     i "Tu viens ?"
     j "Oui."
-    pause 1.0
-    stop music fadeout 2.0
-    stop ambiant1 fadeout 2.0
-    scene black with Dissolve(2.0)
-    pause 0.5
-    systeme "Ils vécurent heureux et eurent beaucoup d'enfants."
-    jump ending_family_generique
-
-
-label ending_family_generique:
-    #play music audio. noloop volume 0.7 fadein 1.0
-    centered "GOOD ENDING\n\nFAMILY"
-    centered "[config.name!t]\n\nJessy et Ilona\nLes Petits Sommets"
-    centered "Avec\n\nAllan, Alexandre, Sofiane\nThéo et Micka\n\nMonsieur Laplage\n\nLucy et Oliver"
-    # Cartons cliquables : le générique n'impose pas la durée de la piste.
-    if renpy.loadable("audio/music/family_hopes_dreams_save_last_goodbye.ogg"):
-        centered "Musique du générique\n\nUNDERTALE — Toby Fox\nHopes and Dreams / SAVE the World / Last Goodbye"
-    centered "Merci d'avoir partagé leur histoire."
-    stop music fadeout 2.0
+    window hide dissolve
+    stop music fadeout 2.5
+    stop ambiant1 fadeout 2.5
+    scene black with Dissolve(2.5)
+    window auto
+    centered "Ils vécurent heureux et eurent beaucoup d'enfants."
     scene black with fade
+    $ derniere_fin = "family"
     jump generique

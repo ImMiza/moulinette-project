@@ -2,6 +2,10 @@
 # Source : agents/illonanium/Fin ilonanium.md. Quatorze scènes, puis générique.
 # Le fruit est déjà mangé à l'arc 7 ; les symptômes arrivent après le retour.
 
+screen disable_click():
+    key "dismiss" action NullAction()
+    key "mouseup_1" action NullAction()
+
 # Pistes et effets propres à cette fin.
 define audio.ilonanium_across = "audio/music/ilonanium_across_the_void.ogg"
 define audio.ilonanium_vanir = "audio/music/ilonanium_vanirs_legacy.ogg"
@@ -1001,6 +1005,7 @@ label ending_ilonanium_alexandre:
     stop music fadeout 2.5
     window hide
     # Extrait monte : attaque du groupe exactement 3.0 s apres le depart.
+    show screen disable_click
     play music audio.ilonanium_roundabout3 noloop volume 0.85 fadeout 0.0 fadein 0.04
     pause 4.0
     show bg ilonanium alex at ilonanium_jojo_sepia
@@ -1008,25 +1013,8 @@ label ending_ilonanium_alexandre:
     pause 6.0
     hide screen ilonanium_to_be_continued
     scene black with fade
-    centered "SPECIAL ENDING\n\nILONANIUM{w=3.0}{nw}"
-    centered "[config.name!t]\n\nLe berceau de l'humanité{w=3.0}{nw}"
-    centered "Avec\n\nIlona et Jessy\nThéo et Monsieur Laplage\nAllan, Micka, Sofiane et Florentin\n\nEt Alexandre. Toujours là.{w=4.0}{nw}"
-    centered "Musique\n\nMajula — DARK SOULS II{w=3.0}{nw}"
-    centered "Reprise — Joe Hisaishi\nLe Voyage de Chihiro{w=3.0}{nw}"
-    centered "Rippling heartbeat — Kamaboko Sachiko\nSubwoofer Lullaby — C418{w=3.0}{nw}"
-    if renpy.loadable("audio/music/ilonanium_across_the_void.ogg"):
-        centered "Across the Void — IXION{w=2.5}{nw}"
-    if renpy.loadable("audio/music/ilonanium_vanirs_legacy.ogg"):
-        centered "Vanir's Legacy — IXION{w=2.5}{nw}"
-    if renpy.loadable("audio/music/ilonanium_roundabout.ogg"):
-        centered "Roundabout — Yes{w=2.5}{nw}"
-    centered "Effets sonores\n\nBrian Hodgson — TARDIS\npeepholecircus · wjb_88 · laft2k\nVlatko Blažek — Varaždin, Croatia\nfreesound.org/people/VlatkoBlazek/\nvlatkoblazek@gmail.com{w=4.0}{nw}"
-    centered "Merci d'avoir fait tout ce chemin."
-    stop music fadeout 2.0
     stop ambiant1 fadeout 1.0
     stop sound fadeout 2.0
-    scene black with Dissolve(2.0)
-    stop music fadeout 0.0
-    stop ambiant1 fadeout 0.0
-    stop sound fadeout 0.0
+    hide screen disable_click
+    $ derniere_fin = "ilonanium"
     jump generique

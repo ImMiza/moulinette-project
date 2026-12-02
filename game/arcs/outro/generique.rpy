@@ -3,22 +3,79 @@
 define generique_distribution = (
     ("allan", "Allan", "CEO of Muchacho Company Corporation Industry & Co", 2),
     ("theo", "Théo", "« « « L’innocent » » » par qui tout a commencé", 2),
-    ("alexandre", "Alexandre", "DJ pêcheur qui a pécho une feuille", 2),
+    ("alexandre", "Alexandre", "Le DJ pêcheur qui a pécho une feuille", 2),
+    ("laplage", "Laplage", "Est sèche", 1),
     ("sofiane", "Sofiane", "Le cousin", 2),
     ("ilona", "Ilona", "Notre sublime déesse, Aphrodite", 2),
-    ("florentin", "Florentin", "La naingénieux du royaume", 2),
+    ("florentin", "Florentin", "L'exilé de la Terre", 2),
     ("jessy", "Jessy", "Le vieux", 2),
     ("micka", "Micka", "L’homme fertile", 2),
     ("lucy", "Lucy", "La descendance de Jessy s’il avait des couilles", 1),
 )
 
-image generique merci = Transform("images/generic/merci_moulinette.png", xysize=(1920, 1080), fit="contain")
+define generique_cartons_merci = {
+    "family": "images/generic/merci_moulinette_sans_florentin.png",
+    "ilonanium": "images/generic/merci_moulinette_sans_lucy.png",
+}
+define generique_carton_merci_defaut = "images/generic/merci_moulinette_sans_les_deux.png"
+
 image generique chad = "images/generic/le_chad.png"
 
 define generique_arcs_laplage = ("arc0", "arc1", "arc2", "arc3", "arc4", "arc5_1", "arc5_2", "arc6", "arc7_1", "arc7_2")
 
 define generique_fins_casting = {"florentin": "ilonanium", "lucy": "family"}
+
+# Côté du personnage qui parle, vu depuis la salle.
+define generique_repliques_rencontres = {
+    "allan": (
+        ("droite", "Et cette cravate, vous l’avez achetée où ?"),
+        ("gauche", "Je l’ai découpée moi-même."),
+        ("droite", "Enfin quelqu’un qui sait faire des économies."),
+    ),
+    "theo": (
+        ("gauche", "Alors ? Tu crois qu’on va me reconnaître ?"),
+        ("droite", "Chef, avec tout le respect que je vous dois… on reconnaît votre moustache sous la moustache."),
+    ),
+    "alexandre": (
+        ("gauche", "Une nouvelle espèce de poisson. Très plate."),
+        ("droite", "Tu vas la relâcher ?"),
+        ("gauche", "Quand j’aurai fini de l’étudier. C’est une découverte scientifique majeure."),
+    ),
+    "sofiane": (
+        ("gauche", "Sofiane, t’as vu comment j’ai pris l’épingle ?"),
+        ("droite", "J’en sais rien, Sofiane. Je regarde le verre."),
+    ),
+    "ilona": (
+        ("gauche", "Tu crois qu’on peut voir notre avenir dedans ?"),
+        ("droite", "Attends… je crois qu’elle nous a vues aussi."),
+    ),
+    "florentin": (
+        ("gauche", "On rentre au coucher du soleil ?"),
+        ("droite", "Duquel ?"),
+    ),
+    "jessy": (
+        ("gauche", "À gauche. Je reconnais ces montagnes."),
+        ("droite", "Jessy… sur ta carte, les sommets pointent vers le bas."),
+    ),
+    "micka": (
+        ("droite", "Celle-là, tu la prends sur les genoux."),
+        ("gauche", "Micka, c’est moi qui conduis."),
+    ),
+}
+
+default derniere_fin = None
 default persistent.generique_fins_terminees = set()
+default persistent.generique_rollback_musique_active = False
+
+
+init python:
+    def generique_ending_immediatement_precedente():
+        if derniere_fin is not None:
+            return derniere_fin
+        # Les anciennes sauvegardes n'ont que l'historique des fins découvertes.
+        if isinstance(endings_seen, (list, tuple)) and endings_seen:
+            return endings_seen[-1]
+        return None
 
 transform generique_plouf:
     subpixel True
@@ -54,7 +111,7 @@ transform generique_allan_derapage:
     easeout 0.42 xoffset 155
     pause 0.20
     easein 0.24 xoffset -12
-    ease 0.12 xoffset 0
+    easeout 0.12 xoffset 0
 
 transform generique_alexandre_hamecon:
     subpixel True
@@ -120,6 +177,20 @@ transform generique_lucy_pousse:
     easeout 0.28 zoom 1.06
     ease 0.16 zoom 1.0
 
+# Il apparaît un instant au mauvais endroit, puis se recale, pouce levé.
+transform generique_laplage_teleportation:
+    subpixel True
+    alpha 0.0 xoffset -150
+    pause 0.30
+    linear 0.12 alpha 0.55
+    pause 0.22
+    linear 0.08 alpha 0.0
+    xoffset 0 yoffset -24
+    pause 0.12
+    alpha 1.0
+    easein 0.22 yoffset 5
+    easeout 0.16 yoffset 0
+
 define generique_entrees = {
     "allan": generique_allan_derapage,
     "theo": generique_theo_discret,
@@ -130,6 +201,7 @@ define generique_entrees = {
     "jessy": generique_jessy_petits_pas,
     "micka": generique_micka_cadeaux,
     "lucy": generique_lucy_pousse,
+    "laplage": generique_laplage_teleportation,
 }
 
 # De temps en temps, la diapo entre du mauvais côté et dépasse sa butée.
@@ -215,16 +287,35 @@ screen generique_dedicace(message):
         line_spacing 12
         color "#fff7e9"
 
+screen generique_rencontre(identifiant, cote, replique):
+    # Les PNG de cette série ont été fournis sans extension.
+    add Transform(Image("images/generic/meet_up_irl_sprite/" + identifiant), xysize=(1920, 1080), fit="contain") align (0.5, 0.5)
+
+    $ a_gauche = cote == "gauche"
+    frame:
+        xpos (0.30 if a_gauche else 0.70)
+        xanchor (0.15 if a_gauche else 0.85)
+        yalign 0.96
+        background Transform(bubble.frame, xzoom=(1 if a_gauche else -1), yzoom=-1)
+        padding (40, 48, 40, 24)
+        text replique style "generique_texte" size 40 xmaximum 770 layout "subtitle"
+
 init python:
     def generique_preparer_diapos():
         diapos = [("merci", None, 5.0, dissolve), ("piscines", None, 7.0, dissolve)]
+        rencontres = []
         for fiche in generique_distribution:
             fin_requise = generique_fins_casting.get(fiche[0])
             if fin_requise and fin_requise not in persistent.generique_fins_terminees:
                 continue
             diapos.append(("photos", fiche, 5.0, Dissolve(0.3)))
             diapos.append(("role", fiche, 2.5, Dissolve(0.3)))
+            for index, (cote, replique) in enumerate(generique_repliques_rencontres.get(fiche[0], ())):
+                contenu = (fiche[0], cote, replique)
+                duree = max(3.0, 1.4 + len(replique) / 16.0)
+                rencontres.append(("rencontre", contenu, duree, Dissolve(0.3) if index == 0 else None))
 
+        diapos.extend(rencontres)
         for arc in generique_arcs_laplage:
             photo = "images/generic/laplage/laplage_irl_%s.webp" % arc
             diapos.append(("photo", photo, 6.0, Dissolve(0.35)))
@@ -249,11 +340,14 @@ init python:
 screen generique_diapo(genre, contenu):
     add Solid("#000")
     if genre == "merci":
-        add "generique merci" align (0.5, 0.5)
+        $ carton = generique_cartons_merci.get(generique_ending_immediatement_precedente(), generique_carton_merci_defaut)
+        add Transform(carton, xysize=(1920, 1080), fit="contain") align (0.5, 0.5)
     elif genre == "piscines":
         use generique_piscines
     elif genre in ("photos", "role"):
         use generique_casting(contenu, role=(genre == "role"))
+    elif genre == "rencontre":
+        use generique_rencontre(*contenu)
     elif genre in ("photo", "photo_coincee"):
         add Transform(contenu, xysize=(1920, 1080), fit="contain"):
             align (0.5, 0.5)
@@ -268,14 +362,16 @@ screen generique_diapo(genre, contenu):
 
 screen generique_commandes(duree, premiere):
     zorder 110
-    key "K_LEFT" action (NullAction() if premiere else Return(-1))
+    key ["K_LEFT", "rollback"] action (NullAction() if premiere else Return(-1))
     key "K_RIGHT" action Return(1)
     key "dismiss" action Return(1)
     timer duree action Return(1)
 
 label generique:
-    $ renpy.dynamic("quick_menu", "generique_diapos", "generique_index", "generique_genre", "generique_contenu", "generique_duree", "generique_transition", "generique_musique", "generique_piste", "fins_terminees")
+    $ renpy.dynamic("quick_menu", "_rollback", "generique_diapos", "generique_index", "generique_genre", "generique_contenu", "generique_duree", "generique_transition", "generique_musique", "generique_piste", "fins_terminees", "generique_ending_speciale")
     $ quick_menu = False
+    # Pendant les fondus aussi, le rollback natif pourrait restaurer une autre piste.
+    $ _rollback = False
     $ fins_terminees = persistent.generique_fins_terminees.union(fin for fin in endings_seen if fin in generique_fins_casting.values())
     if fins_terminees != persistent.generique_fins_terminees:
         $ persistent.generique_fins_terminees = fins_terminees
@@ -283,6 +379,9 @@ label generique:
     $ generique_diapos = generique_preparer_diapos()
     $ generique_index = 0
     $ generique_musique = None
+    $ generique_ending_speciale = generique_ending_immediatement_precedente() == "ilonanium"
+    # Réinitialisé au lancement du générique et conservé hors rollback Ren'Py.
+    $ persistent.generique_rollback_musique_active = False
     window hide
     scene black
     while generique_index < len(generique_diapos):
@@ -291,8 +390,13 @@ label generique:
             $ generique_piste = "audio/music/love-piano.ogg"
         elif generique_genre in ("chad", "noir"):
             $ generique_piste = None
+            stop music
         else:
             $ generique_piste = "<from 40.00>audio/music/ilonanium_roundabout.ogg"
+
+        # Après Ilonanium, attendre le premier retour arrière avant de relancer Roundabout.
+        if generique_ending_speciale and not persistent.generique_rollback_musique_active and generique_genre not in ("dedicace", "credits", "chad", "noir"):
+            $ generique_piste = None
 
         if generique_piste != generique_musique:
             if generique_piste is None:
@@ -305,6 +409,9 @@ label generique:
 
         show screen generique_diapo(generique_genre, generique_contenu) with generique_transition
         call screen generique_commandes(generique_duree, generique_index == 0)
+        if _return == -1 and generique_ending_speciale and not persistent.generique_rollback_musique_active:
+            $ persistent.generique_rollback_musique_active = True
+
         $ generique_index += _return
         hide screen generique_diapo
 

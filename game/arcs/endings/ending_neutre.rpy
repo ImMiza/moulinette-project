@@ -603,4 +603,5 @@ label ending_neutre:
 
     systeme "Cette fois, personne ne remplit le blanc à sa place."
 
+    $ derniere_fin = "neutre"
     jump generique
