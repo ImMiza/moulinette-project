@@ -296,23 +296,20 @@ label ending_family_visite:
     i "Je pensais qu'on allait demander le prix et repartir en disant que c'était joli."
     j "Moi aussi."
     i "J'en ai envie, Jessy. Même en sachant qu'on va devoir apprendre plein de choses."
-    show jessy beach determined at char_left with dissolve
+    show jessy beach happy at char_left with dissolve
     j "On commencera par ouvrir le midi. On se fera aider pour démarrer."
+    show ilona summer smile at char_right with dissolve
     i "Et on garde un jour fermé. Pour nous."
     j "Le lundi ?"
     i "Le lundi."
     systeme "Ils parcourent ensemble les documents préparés pour la cession. Posent des questions. Reviennent sur deux paragraphes. Monsieur Laplage attend."
     systeme "Puis Jessy signe. Il tourne la chemise vers Ilona, qui inscrit son nom à côté du sien."
     i "J'ai signé de travers."
-    show jessy beach embarrassed at char_left with dissolve
     j "Moi aussi. Ça va bien avec la maison Minecraft."
     systeme "Elle rit en essuyant une larme du bout du doigt."
     laplage "Les formalités restantes sont indiquées ici. Et voici les clés."
     systeme "Le trousseau tombe dans la paume de Jessy. Monsieur Laplage garde un instant sa main sur la sienne."
     laplage "J'ai beaucoup de respect pour le chemin que vous avez fait, Jessy. Prenez soin d'elle."
-    show jessy beach smile at char_left
-    show ilona summer smile at char_right
-    with dissolve
     j "Je l'aime. Je vais faire de mon mieux."
     i "Et moi, je prends soin de lui. Il sait pas encore où on range les petites cuillères."
     show laplage thumb_up at char_center with dissolve

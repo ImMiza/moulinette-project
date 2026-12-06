@@ -7,7 +7,7 @@ screen disable_click():
     key "mouseup_1" action NullAction()
 
 # Pistes et effets propres à cette fin.
-define audio.ilonanium_across = "audio/music/ilonanium_across_the_void.ogg"
+define audio.ilonanium_across = "<from 20.00>audio/music/ilonanium_across_the_void.ogg"
 define audio.ilonanium_vanir = "audio/music/ilonanium_vanirs_legacy.ogg"
 define audio.ilonanium_reprise_wait = "audio/music/ilonanium_reprise_attente.ogg"
 define audio.ilonanium_reprise = "audio/music/ilonanium_reprise_retrouvailles.ogg"
@@ -17,10 +17,14 @@ define audio.AncientAwakened = "audio/music/IXION_Ancient_Awakened.ogg"
 define audio.ilonanium_roundabout1 = "audio/music/ilonanium-roundabout-1.ogg"
 define audio.ilonanium_roundabout2 = "audio/music/ilonanium-roundabout-2.ogg"
 define audio.ilonanium_roundabout3 = "audio/music/ilonanium-roundabout-3.ogg"
+define audio.awakened = "audio/music/IXION_Ancient_Awakened.ogg"
+define audio.fanfare = "audio/music/triumphant-brass-fanfare.ogg"
+define audio.office = "audio/music/prism.ogg"
+define audio.tension = "audio/music/suspense.ogg"
 
 define audio.ilonanium_street = "audio/ambience/ilonanium_street.ogg"
 define audio.ilonanium_ocean = "audio/ambience/ilonanium_ocean.ogg"
-define audio.ilonanium_crowd = "audio/ambience/ilonanium_crowd.ogg"
+define audio.ilonanium_crowd = "audio/ambience/crowd-cheering.ogg"
 define audio.ilonanium_wood = "audio/ambience/ilonanium_wood_stress.ogg"
 define audio.ilonanium_gravity = "audio/ambience/ilonanium_gravity.ogg"
 define audio.ilonanium_ship = "audio/ambience/ilonanium_ship.ogg"
@@ -42,7 +46,7 @@ define audio.ilonanium_steps = "audio/fx/ilonanium_sand_steps.ogg"
 # Le depart de randonnee montre le quartier residentiel, avant le sentier.
 image bg ilonanium rue = Transform("images/scenes/backgrounds/hiking/bg_arc7_jessy_depart.jpg", xysize=(1920, 1080), fit="cover")
 # Meme chambre que les premiers CG : bureau a gauche, lit a droite.
-image bg ilonanium chambre = Transform("images/scenes/backgrounds/friend/bg_friend_chambre_ilona.png", xysize=(1920, 1080), fit="cover")
+image bg ilonanium chambre = Transform("images/scenes/backgrounds/ilonanium/Chambre_detude_chaleureuse_au_crepuscule2.png", xysize=(1920, 1080), fit="cover")
 image bg ilonanium astre = Transform("images/scenes/illonanium/fin_ilonanium.png", xysize=(1920, 1080), fit="cover")
 # Plage sauvage a deux soleils, avant la reconstruction de la civilisation.
 image bg ilonanium plage = Transform("images/scenes/backgrounds/ilonanium/plage_deux_soleils.png", xysize=(1920, 1080), fit="cover")
@@ -58,7 +62,7 @@ image bg ilonanium taikun = Transform("images/scenes/illonanium/taikun_orbite.pn
 # Le TAIKUN devant l'Ilonanium est reserve a l'arrivee, apres le voyage spatial.
 image bg ilonanium reconquete = Transform("images/scenes/illonanium/fin_ilonanium0.png", xysize=(1920, 1080), fit="cover")
 image bg ilonanium passerelle = Transform("images/scenes/illonanium/passerelle_taikun.png", xysize=(1920, 1080), fit="cover")
-image bg ilonanium maison alex = Transform("images/scenes/illonanium/fin_ilonanium1.jpg", xysize=(1920, 1080), fit="cover")
+image bg ilonanium maison alex = Transform("images/scenes/illonanium/fin_ilonanium1.png", xysize=(1920, 1080), fit="cover")
 # CG 1920 x 1080 affiche directement a sa taille native, sans transformation.
 image bg ilonanium alex = "images/scenes/illonanium/fin_ilonanium2.jpg"
 
@@ -224,7 +228,7 @@ label ending_ilonanium:
     j "Malade comment ?"
     i "Mal au ventre. Nausée. Et j'ai l'impression d'avoir encore toute la montagne dans les jambes."
     j "Tu veux que je t'apporte quelque chose ?"
-    i "Non, merci. J'ai de l'eau et de quoi manger. Je vais dormir un peu."
+    i "Non merci, j'ai déjà de l'eau et de quoi manger. Mais je vais dormir un peu, j'irais mieux demain."
     if arc7_jessy_relation == "amour":
         j "Premier rendez-vous après la randonnée : annulé pour cause de mollets."
         i "Mes mollets présentent leurs excuses. Moi aussi."
@@ -248,7 +252,6 @@ label ending_ilonanium_silence:
     stop music fadeout 2.0
     scene black with fade
     centered "MARDI"
-    play music audio.cozySuspense volume 0.7 fadein 2.0 fadeout 2.0
     scene bg friend chambre jessy with fade
     systeme "À neuf heures, Jessy demande si elle a mieux dormi. À midi, son message n'a toujours pas été lu."
     systeme "Il prépare à manger. Revient devant son téléphone."
@@ -280,7 +283,7 @@ label ending_ilonanium_silence:
 # 3. CHEZ ELLE — ILONA ?
 label ending_ilonanium_chez_elle:
     scene bg ilonanium rue with fade
-    play ambiant1 audio.ilonanium_street loop volume 0.4 fadeout 1.0 fadein 1.0
+    play ambiant1 audio.ilonanium_street loop volume 0.6 fadeout 1.0 fadein 1.0
     systeme "Devant chez Ilona, un vélo passe. Une fenêtre se ferme dans la maison voisine. Rien ne semble avoir changé."
     systeme "Jessy sonne. Attend. Frappe à la porte."
     j "Ilona ? C'est Jessy."
@@ -306,11 +309,12 @@ label ending_ilonanium_chez_elle:
     i "Ça l'a déjà fait."
     show jessy ilonanium beach_determined at ilonanium_left
     j "Quoi ?"
-    play ambiant1 audio.ilonanium_gravity loop volume 0.40 fadeout 2.0 fadein 2.0
+    play ambiant1 audio.ilonanium_gravity loop volume 1.0 fadeout 1.0 fadein 0.5
     scene cg ilonanium attraction with dissolve
     systeme "Une cuillère rejoint le verre. Sur le sol, le téléphone bouge à son tour. La table est droite. Le plancher aussi."
     i "Les choses viennent vers moi."
-    play music audio.tensePiano loop volume 0.7 fadeout 1.0 fadein 2.0
+    play ambiant1 audio.ilonanium_gravity loop volume 0.40 fadeout 0.3 fadein 0.8
+    play music audio.awakened loop volume 0.8 fadeout 10.0 fadein 1.0
     systeme "Dans le combiné, une voix demande à Jessy de répéter. Il regarde la cuillère, maintenant suspendue au-dessus du tapis."
     j "Il faut venir vite."
     jump ending_ilonanium_bascule
@@ -350,7 +354,7 @@ label ending_ilonanium_bascule:
     with vpunch
     systeme "Puis la fenêtre entière se détache. Laplage retire sa main, brûlée."
     laplage "Je n'y arrive pas."
-    stop music fadeout 0.8
+    stop music fadeout 2.0
     scene cg ilonanium adieu with dissolve
     i "Jessy. Recule."
     j "Je vais pas te laisser là."
@@ -396,9 +400,8 @@ label ending_ilonanium_catastrophe:
     laplage "Chaque seconde ici, c'est quelqu'un que je ne pourrai plus atteindre là-bas."
     systeme "Jessy lâche son bras. Laplage remonte dans la cabine. Le TARDIS disparaît."
     hide laplage with dissolve
-    play sound audio.ilonanium_wood loop volume 0.80 fadeout 1.0 fadein 1.0
+    stop sound fadeout 0.8
     play ambiant1 audio.ilonanium_gravity loop volume 0.90 fadeout 0.3 fadein 0.8
-    play audio audio.ilonanium_debris volume 0.80
     scene cg ilonanium catastrophe with fade
     systeme "Des quartiers entiers se soulèvent. Les routes se plient, les immeubles s'inclinent et des masses d'eau remontent vers le même centre."
     stop sound fadeout 0.8
@@ -422,7 +425,6 @@ label ending_ilonanium_catastrophe:
     play sound audio.ilonanium_arrival volume 0.58
     systeme "La cabine bleue réapparaît une dernière fois. Laplage en sort à genoux."
     show laplage ilonanium exhausted at ilonanium_right with dissolve
-    show jessy ilonanium beach_neutral at ilonanium_left
     j "J'ai vu tous mes amis sauf Alexandre ! Il est où ?!"
     laplage "Je n'ai pas pu le ramener. Il est encore là-bas."
     j "Alors retournez le chercher !"
@@ -476,7 +478,6 @@ label ending_ilonanium_deux_soleils:
     systeme "Théo regarde de nouveau la photo. Il n'a jamais vécu cet instant avec elle."
     t "J'étais avec elle ?"
     show theo ilonanium older_regretful at ilonanium_left with dissolve
-    stop music fadeout 1.0
     laplage "Oui. Je décidais de tout. De ses horaires, de ce qu'elle devait vouloir, de ce qu'elle avait le droit de trouver difficile."
     laplage "Quand elle n'a plus supporté cette vie, je lui ai encore demandé d'attendre. Ilona a fini par se donner la mort."
     pause 1.5
@@ -491,7 +492,6 @@ label ending_ilonanium_deux_soleils:
     laplage "Mon corps arrive au bout. Bientôt, il ne restera ici que du sable. Ça, en revanche, peut encore servir."
     systeme "Laplage se relève lentement. Théo se lève avec lui."
     # Le geste et les adieux sont peints dans le CG, sans sprites superposes.
-    play music audio.majulaLike loop volume 0.68 fadeout 1.0 fadein 2.0
     play sound audio.ilonanium_transfer volume 0.70
     scene cg ilonanium transmission with Dissolve(1.5)
     systeme "Il pose le porte-clés dans la paume de Théo. Une chaleur remonte jusqu'à son coude."
@@ -536,8 +536,8 @@ label ending_ilonanium_deux_soleils:
     t "Un millénaire pour construire un vaisseau. Je prépare le projet maintenant, et je vais le chercher quand il est prêt."
     laplage "Tu ne sais pas ce que tu trouveras."
     t "Non. Mais Ilona est là-bas. Et notre monde avec elle. Je vais réunir les autres."
-    laplage "Audacieux. Pense aussi à Florentin. Il commande une milice. Tu pourrais avoir besoin de lui."
-    t "Vous venez avec moi ?"
+    laplage "Audacieux. Pense aussi à ce fameux Florentin. Il commande une milice. Tu pourrais avoir besoin de lui."
+    t "Vous venez également avec moi ?"
     systeme "Laplage secoue la tête. Théo se baisse pour ramasser la photo."
     laplage "Garde-la. Et cette fois, demande aux autres ce qu'ils sont prêts à faire."
     t "Vous allez où ?"
@@ -600,6 +600,7 @@ label ending_ilonanium_survivants:
     systeme "Muchacho Corporation a reconstruit les villes. Gringos Industry les a équipées. À la tête des deux entreprises, Allan signe des contrats avec Micka et mange encore au-dessus des dossiers."
     systeme "Une fois par an, il réserve une table pour Théo. Ils parlent de ce qui va, de ce qui manque, et de la retraite qu'Allan annonce depuis quinze ans."
     a "Cette fois, je délègue. Enfin, après le prochain contrat."
+    stop music fadeout 1.0
     scene black with fade
     systeme "Tout ce beau monde s'apprête à changer l'histoire. Aucun d'eux ne le sait encore. Sauf un."
     jump ending_ilonanium_bar
@@ -657,7 +658,7 @@ label ending_ilonanium_conseil:
     show florentin ilonanium armor_resolved at ilonanium_center
     show allan ilonanium ceo at ilonanium_right
     with dissolve
-    stop music fadeout 0.5
+    play music audio.office loop volume 0.5 fadeout 1.0 fadein 1.5
     stop ambiant1 fadeout 0.6
     systeme "Micka les accueille dans le bureau ovale du Capitole. Allan a apporté des plans. Florentin, une mallette fermée. Sofiane, ses clés de voiture."
     mi "Ça fait du bien de vous revoir. Asseyez-vous."
@@ -694,6 +695,7 @@ label ending_ilonanium_conseil:
     systeme "Florentin baisse les yeux vers sa mallette. Il ne dit rien."
     t "Alors tu comprends pourquoi on est là. Dans vingt-sept jours, le prochain nœud de convergence s'ouvrira. Je pourrai nous emmener neuf cent quatre-vingt-dix-neuf ans dans le futur."
     t "Ce millénaire, on va le laisser à l'humanité pour construire notre vaisseau. Voilà ce que je vous propose."
+    stop music fadeout 1.5
     scene cg ilonanium preparatifs with Dissolve(1.5)
     systeme "Théo désigne une date sur le calendrier étalé devant lui. À ses côtés, Allan pointe du stylo le plan d'une immense station annulaire."
     systeme "Vingt-sept jours pour transmettre une mission. Neuf cent quatre-vingt-dix-neuf ans pour la rendre possible. Un rendez-vous au même endroit, de l'autre côté du temps."
@@ -710,15 +712,16 @@ label ending_ilonanium_conseil:
     a "Alors on laisse ta voiture aux ingénieurs. Ils auront un millénaire pour comprendre le fragment et en faire le moteur du TAIKUN."
     s "Ma Trueno en V8000. Une condition : c'est moi qui conduis."
     a "Accordé."
+    stop music fadeout 0.8
     scene bg ilonanium conseil
     show theo ilonanium laplage_determined at ilonanium_left
     show jessy ilonanium priest_determined at ilonanium_center
     show florentin ilonanium armor_angry at ilonanium_right
     with dissolve
+    play music audio.office loop volume 0.5 fadeout 1.0 fadein 1.0
     j "Je peux vous guider. Quand je l'entends, je sens aussi d'où ça vient. Là-bas, je trouverai le chemin."
     ilonanium_florentin "Et moi, j'ouvre la route une fois arrivés. J'attends de rendre les coups depuis quarante ans."
     j "On part pas faire une croisade contre elle."
-    stop music fadeout 0.8
     ilonanium_florentin "Ma femme est restée sur Terre. Tu me demandes de regarder ça comme un rendez-vous ?"
     j "Ta femme est restée là-bas. Ilona aussi. Si tu tires sur l'Ilonanium, tu tires sur tout ce qu'on a laissé."
     ilonanium_florentin "Et si c'est elle qui me l'a prise ?"
@@ -741,6 +744,7 @@ label ending_ilonanium_celui_qui_reste:
     show jessy ilonanium priest_listening at ilonanium_center
     show allan ilonanium ceo at ilonanium_right
     with dissolve
+    play music audio.tension loop volume 0.4 fadeout 1.0 fadein 0.5
     mi "Comment être certains que dans neuf cent quatre-vingt-dix-neuf ans, quelqu'un suivra encore nos consignes ?"
     a "Des institutions. Des archives. Un financement protégé."
     mi "Et presque un millénaire de gens qui auront leurs propres urgences. Les archives peuvent brûler. Un gouvernement peut changer d'avis."
@@ -752,7 +756,6 @@ label ending_ilonanium_celui_qui_reste:
     t "Jessy..."
     systeme "Jessy regarde les cinq autres, un par un."
     show jessy ilonanium priest_determined at ilonanium_center with dissolve
-    stop music fadeout 0.0
     j "Je monte pas dans le TARDIS."
     show allan ilonanium ceo_surprised at ilonanium_right with dissolve
     a "Tu attends ici ? Tout ce temps ?"
@@ -765,6 +768,7 @@ label ending_ilonanium_celui_qui_reste:
     t "J'arrive pas à croire que tu sois prêt à faire ça."
     j "Tu avais compris avant que je le dise. Digne de l'omniscience du Messi."
     t "Ne m'appelle pas comme ça pour éviter ma question. Tu as le droit de venir avec nous."
+    stop music fadeout 2.0
     systeme "Jessy baisse les yeux. Pendant quelques secondes, il ne répond pas."
     play music audio.melanPiano loop volume 0.76 fadeout 1.0 fadein 2.5
     show jessy ilonanium priest_emotional at ilonanium_center with dissolve
@@ -811,8 +815,7 @@ label ending_ilonanium_adieux:
     scene black with fade
     centered "VINGT-SEPT JOURS PLUS TARD"
     scene bg ilonanium capitole with fade
-    play ambiant1 audio.ilonanium_crowd loop volume 0.75 fadeout 1.0 fadein 1.0
-    play music audio.springHope loop volume 0.63 fadeout 1.0 fadein 2.0
+    play music audio.fanfare loop volume 0.8 fadeout 1.0 fadein 1.0
     systeme "La place d'armes déborde jusque dans les rues voisines. Des bannières passent au-dessus de la foule. Une parade s'immobilise devant les marches du Capitole."
     systeme "Théo, Allan, Micka, Sofiane et Florentin se retrouvent autour de Jessy. Ils n'ont que quelques sacs."
     show micka ilonanium governor at ilonanium_left
@@ -836,12 +839,12 @@ label ending_ilonanium_adieux:
     show jessy ilonanium priest_emotional at ilonanium_right
     with dissolve
     systeme "Théo se tourne vers Jessy. Pendant une seconde, ni l'un ni l'autre ne trouve quoi faire de ses mains."
-    stop music fadeout 1.0
-    play ambiant1 audio.ilonanium_crowd loop volume 0.20 fadeout 0.4 fadein 0.8
+    $fade_channel("music",0.3,0.5)
     scene cg ilonanium calin with Dissolve(1.5)
     systeme "Puis ils se prennent dans les bras."
     t "Pour toi, mille ans. Pour nous, quelques secondes."
     j "Alors faites-le bien. J'aurai le temps de vous juger."
+    $fade_channel("music",0.8,0.5)
     scene bg ilonanium capitole
     show theo ilonanium laplage at ilonanium_left
     show jessy ilonanium priest_emotional at ilonanium_right
@@ -861,13 +864,16 @@ label ending_ilonanium_adieux:
     systeme "Théo lève le pouce. Allan, Micka, Sofiane et Florentin adressent un dernier signe à Jessy. Il leur répond, un sourire tremblant aux lèvres."
     window hide dissolve
     $ renpy.pause(2.0)
+    stop music fadeout 2.0
     stop ambiant1 fadeout 2.0
     scene black with Dissolve(2.0)
     window auto
     play sound audio.ilonanium_departure volume 0.75
     systeme "La porte se referme. Jessy reste sur la place jusqu'à ce que la cabine disparaisse."
+    window hide dissolve
     # Laisser le depart se terminer avant le carton temporel.
     pause 6.2
+    window auto
     jump ending_ilonanium_promesse
 
 
@@ -878,7 +884,7 @@ label ending_ilonanium_promesse:
     stop sound fadeout 0.0
     centered "NEUF CENT QUATRE-VINGT-DIX-NEUF ANS PLUS TARD"
     scene bg ilonanium retour with Dissolve(2.0)
-    play ambiant1 audio.ilonanium_crowd loop volume 0.85 fadeout 2.0 fadein 2.0
+    play ambiant1 audio.ilonanium_crowd loop volume 0.85 fadeout 0.4 fadein 2.0
     play sound audio.ilonanium_arrival volume 0.45
     systeme "Allan sort le premier du TARDIS. À l'intérieur, le voyage a duré quelques instants. Sur la place, neuf cent quatre-vingt-dix-neuf ans ont passé."
     show allan ilonanium ceo at ilonanium_left
@@ -888,7 +894,7 @@ label ending_ilonanium_promesse:
     "La foule" "La prophétie s'est réalisée ! Le Messi et ses apôtres sont là !"
     "Une voix" "Ça doit être lui, l'apôtre Micka ! Marie-moi !"
     mi "L'humanité a gardé ses priorités."
-    play ambiant1 audio.ilonanium_crowd loop volume 0.22 fadeout 0.4 fadein 1.0
+    play ambiant1 audio.ilonanium_crowd loop volume 0.22 fadeout 0.4 fadein 2.0
     systeme "Devant eux, un homme en robe blanche attend. Une longue barbe lui descend sur la poitrine. Ses yeux n'ont pas changé."
     hide allan
     hide micka
@@ -900,6 +906,7 @@ label ending_ilonanium_promesse:
     show jessy ilonanium prophet_emotional at ilonanium_center
     show micka ilonanium governor_emotional at ilonanium_right
     with dissolve
+    stop ambiant1 fadeout 1.0
     play music audio.ilonanium_reprise_wait loop volume 0.85 fadeout 1.0 fadein 2.0
     systeme "Allan ouvre la bouche, puis serre Jessy contre lui sans rien dire. Micka regarde au-dessus de son épaule. Son sourire s'efface, remplacé par autre chose."
     mi "Levez les yeux."
@@ -972,7 +979,7 @@ label ending_ilonanium_reconquete:
     with dissolve
     a "Gringos Industry vous remercie d'avoir voyagé à bord. Maintenant, évitez de casser mille ans de travail au premier virage."
     hide micka
-    show theo ilonanium laplage_determined at ilonanium_right
+    hide allan
     with dissolve
     scene cg ilonanium reconquete espoir with Dissolve(1.8)
     t "Nous sommes venus chercher ceux qu'on a perdus. Tous les postes, préparez-vous : c'est l'heure de la bataille de reconquête du berceau de l'humanité."
@@ -993,7 +1000,7 @@ label ending_ilonanium_alexandre:
     stop music fadeout 0.0
     stop ambiant1 fadeout 0.0
     stop sound fadeout 0.0
-    centered "Quelque part sur l'Ilonanium..."
+    centered "QUELQUE PART SUR L'ILONANIUM..."
     play music audio.ilonanium_roundabout1 noloop volume 1.00
     scene bg ilonanium maison alex with fade
     systeme "Une maison tient debout au milieu des champs. Au soleil couchant, la fumée monte encore de sa cheminée."

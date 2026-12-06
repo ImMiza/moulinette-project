@@ -34,6 +34,13 @@ image cg friend chateau = Transform("images/scenes/cg/friend/cg_friend_chateau_s
 image cg friend salut brindille = Transform("images/scenes/cg/friend/cg_friend_salut_brindille.png", xysize=(1920, 1080), fit="cover")
 image cg friend raquettes = Transform("images/scenes/cg/friend/cg_friend_raquettes.png", xysize=(1920, 1080), fit="cover")
 
+#le son oui oui
+define audio.ilonanium_laplage = "audio/fx/ilonanium_laplage_arrival.ogg"
+define audio.train = "audio/music/ecole-nuit.ogg"
+define audio.plage_sunset = "audio/music/plage-sunset.ogg"
+define audio.forestNight = "audio/ambience/forest_night.mp3"
+
+
 # Les chambres sont cadrées en plan large ; ces portraits doivent occuper
 # la hauteur d'un adulte au premier plan, sans changer l'échelle des autres scènes.
 transform friend_room_left:
@@ -217,7 +224,8 @@ label ending_friend_trajet:
     scene black with fade
     centered "DIMANCHE"
     scene bg friend gare matin with fade
-    play ambiant1 audio.foule loop volume 0.2 fadein 1.0
+    play music audio.ecolenight fadeout 1.0 fadein 1.0 loop volume 0.6
+    play ambiant1 audio.windBirds volume 1 loop volume 0.4
     show jessy beach neutral at char_left with dissolve
     systeme "Neuf heures deux. Jessy attend sous le panneau des départs. Il vérifie le quai, range son billet, puis le ressort pour vérifier où il l'a rangé."
     show ilona beach neutral at char_right with dissolve
@@ -241,6 +249,7 @@ label ending_friend_trajet:
     j "Y a quoi dedans ?"
     a "Le complément."
     x "Le complément de quoi ? D'un autre groupe ?"
+    stop ambiant1 fadeout 0.2
     play sound audio.trainstop volume 0.25
     hide jessy
     show theo beach neutral at char_left
@@ -255,7 +264,6 @@ label ending_friend_trajet:
 
     stop ambiant1 fadeout 1.0
     scene bg shared train inside with fade
-    play music audio.plage loop volume 0.45 fadein 1.0
     play ambiant1 audio.trainInside loop volume 0.2 fadein 1.0
     show allan beach smirk at char_left
     show alex beach teasing at char_right
@@ -527,7 +535,6 @@ label ending_friend_promenade:
     show jessy beach happy at char_left
     show ilona beach smile at char_right
     with dissolve
-    play music audio.mornPiano loop volume 0.4 fadeout 1.0 fadein 1.0
     systeme "Ils remontent vers les stands, les pieds encore mouillés. Ilona essaie de remettre sa sandale en marchant."
     i "La prochaine fois, je demande juste « qui veut de l'eau ? »."
     j "Alexandre voudra savoir à quelle température."
@@ -538,10 +545,12 @@ label ending_friend_promenade:
     j "Marcher avec tes chaussures dans les mains ?"
     i "Dire des bêtises avec toi. Sans préparer le début."
     show ilona beach neutral at char_right
-    show jessy beach listening at char_left
     with dissolve
     systeme "Le stand n'est plus qu'à quelques pas. Ilona ralentit."
+    play music audio.mornPiano loop volume 0.4 fadeout 1.0 fadein 1.0
     i "J'ai failli pas proposer la journée."
+    show jessy beach listening at char_left
+    with dissolve
     j "À cause de moi ?"
     i "Un peu. J'avais envie de voir tout le monde. Toi aussi. Et j'avais peur de rentrer en ayant encore mal."
     systeme "Jessy passe son téléphone dans l'autre main."
@@ -553,6 +562,7 @@ label ending_friend_promenade:
     systeme "Il cherche la suite en regardant le sable qui colle à ses doigts."
     j "Et dès que j'écrivais quelque chose, je me demandais si je revenais trop vite. J'ai gardé beaucoup de messages dans les brouillons."
     i "Moi aussi."
+    play music audio.plage loop volume 0.55 fadeout 1.0 fadein 1.0
     pause 0.5
     show ilona beach smile at char_right
     show jessy beach smile at char_left
@@ -560,7 +570,8 @@ label ending_friend_promenade:
     i "Je suis contente d'être venue. Je peux dire ça aujourd'hui."
     j "Moi aussi. Ça me fait plaisir de te voir."
     systeme "Elle hoche la tête. Devant eux, quelqu'un replie le menu d'un stand et quitte la file."
-
+    
+    play sound audio.laplage volume 0.4
     show jessy beach neutral at char_left
     show ilona beach neutral at char_right
     show laplage neutral at char_center
@@ -642,12 +653,13 @@ label ending_friend_promesse:
     t "J'ai remarqué."
     systeme "Ilona trempe ses pieds dans l'eau. Jessy cherche une pierre plate et revient avec une pierre ronde qu'il défend longtemps. Sofiane finit son café à l'ombre."
 
-    stop music fadeout 2.0
+    stop music fadeout 1.0
     scene bg arc2 beach sunset with fade
     show allan beach neutral at char_left
     show alex beach neutral at char_center
     show ilona beach neutral at char_right
     with dissolve
+    play music audio.plage_sunset loop volume 0.45 fadeout 2.0 fadein 1.0
     systeme "Quand le sable refroidit, ils rapprochent les serviettes. Alexandre dessine du bout du doigt le plan de l'appartement qu'il va visiter."
     x "La pièce principale est petite. Mais j'aurais un balcon."
     i "Tu l'as déjà mesuré ?"
@@ -720,7 +732,6 @@ label ending_friend_promesse:
     a "On peut manger chez moi. Je vous enverrai l'heure quand j'aurai mes horaires."
     t "Ça me va."
     systeme "Allan sort son téléphone. Il écrit le rendez-vous, reste un moment sur la case de l'heure, puis met simplement « fin d'après-midi »."
-    play music audio.plagesunset loop volume 0.45 fadein 2.0
     hide ilona
     show sofiane beach neutral at char_right
     with dissolve
@@ -805,7 +816,7 @@ label ending_friend_photo:
     stop music fadeout 1.5
     stop ambiant1 fadeout 1.0
     scene bg arc5 train station with fade
-    play ambiant1 audio.foule loop volume 0.15 fadein 1.0
+    play ambiant1 audio.forestNight loop volume 0.4 fadein 2.0
     show allan beach neutral at char_left
     show theo beach reassuring at char_right
     with dissolve
@@ -1174,26 +1185,9 @@ label ending_friend_retrouvailles:
     j "On pourra la refaire."
     x "Oui. Quand on reviendra."
     systeme "La nouvelle photo arrive sur leurs téléphones. Jessy la regarde encore un instant, puis pose le sien entre les serviettes et reprend sa glace."
+    window hide
     stop ambiant1 fadeout 2.0
     scene black with Dissolve(2.0)
-    jump ending_friend_generique
-
-
-label ending_friend_generique:
-    centered "GOOD ENDING\n\nFRIEND"
-    centered "[config.name!t]\n\nLe dernier été"
-    centered "Avec\n\nJessy et Ilona\nAllan, Alexandre, Sofiane et Théo"
-    scene bg arc5 cafe with dissolve
-    centered "Une table près de la gare."
-    scene bg friend discord six with dissolve
-    centered "Un anniversaire avec quelques jours de retard."
-    scene bg arc2 minecraft house summer night with dissolve
-    centered "Une heure pour jouer."
-    scene cg friend retrouvailles with Dissolve(1.0)
-    systeme "Six amis, un même dimanche."
-    window hide
-    pause
-    scene black with Dissolve(1.5)
     centered "Merci d'avoir partagé leur histoire."
     stop music fadeout 2.0
     stop ambiant1 fadeout 1.0

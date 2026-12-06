@@ -127,6 +127,14 @@ define audio.carStop = "audio/fx/car_stop.mp3"
 define audio.sploush = "audio/fx/sploush.mp3"
 define audio.carGo = "audio/fx/car_go.mp3"
 
+define audio.retrograde = "audio/fx/retrograde.ogg"
+define audio.drift0 = "audio/fx/drift0.mp3"
+define audio.drift1 = "audio/fx/drift1.mp3"
+define audio.drift2 = "audio/fx/drift2.mp3"
+define audio.engine1 = "audio/ambience/engine1.mp3"
+define audio.engine2 = "audio/ambience/engine2.mp3"
+define audio.shift2 = "audio/fx/shift2.mp3"
+
 # SCENE 1 - LE DEPART SE PREPARE
 label arc_7_jessy:
     $ derniere_route = "Route Jessy"
@@ -782,7 +790,6 @@ label arc_7_jessy_scene_5:
 label arc_7_jessy_scene_6:
     systeme "Pendant ce temps, la nuit tombe sur les routes de montagne."
     play music audio.spirit_of_the_night volume 0.7 loop fadein 2.0
-    play sound audio.car_stop volume 0.6
     scene bg arc7 sofiane belvedere
     with fade
     systeme "L'AE86 s'immobilise au belvédère. Le moteur cliquette en refroidissant. En contrebas, la vallée s'allume point par point, comme une piste qu'on balise."
@@ -801,10 +808,11 @@ label arc_7_jessy_scene_6:
     s "Montez. Ceintures. Et accrochez-vous à quelque chose que vous aimez."
     scene bg arc7 sofiane phares
     with dissolve
-    play sound audio.engineStart volume 0.6
+    play ambiant1 audio.engine1 loop volume 0.7 fadeout 0.5 fadein 0.5
+    $fade_channel("ambiant1",0.7,0.5)
     systeme "Les phares escamotables se lèvent dans un claquement sec. Deux yeux ronds s'ouvrent sur la nuit."
-    play sound audio.engine volume 0.6 fadeout 1.0 fadein 0.5
-    systeme "Le moteur tousse, puis rugit. Le bruit rebondit sur la paroi et redescend dans la vallée avant eux."
+    systeme "Le moteur rugit. Le bruit rebondit sur la paroi et redescend dans la vallée avant eux."
+    $fade_channel("ambiant1",0.4,0.5)
     scene bg arc7 sofiane conduite collegues
     with dissolve
     systeme "Les portières claquent. Sofiane pose une main en haut du volant. Une seule."
@@ -813,32 +821,38 @@ label arc_7_jessy_scene_6:
     s "On n'a pas encore commencé."
     "L'autre collègue" "Comment ça, pas encore ?!"
     systeme "Devant, la route plonge. Un panneau jaune annonce une épingle à gauche."
-    play sound audio.engine volume 0.6
+    $fade_channel("ambiant1",0.0,0.5)
+    play sound audio.retrograde volume 1.0 
     scene bg arc7 sofiane pedalier
     with Dissolve(0.2)
     systeme "Sofiane freine tard. Très tard. Puis tout va très vite : le pied droit lâche le frein, le pied gauche enfonce l'embrayage jusqu'au plancher."
+    play sound audio.shift2 volume 0.7
+    play ambiant1 audio.engine2 loop volume 0.8 fadeout 0.5
+    $fade_channel("ambiant1",0.8,0.5)
     systeme "Un coup de gaz sec. Rapport inférieur. La pédale de frein remonte, encore brillante dans la pénombre, et le moteur hurle dans la nuit."
-    play sound audio.drift volume 0.6
+    $fade_channel("ambiant1",0.0,0.5)
+    play sound audio.drift1 volume 0.7
     scene bg arc7 sofiane route euphorie
     with hpunch
     systeme "L'AE86 se met en travers. Les pneus crient. Les phares balaient la glissière, puis le vide, puis la lune, puis la route à nouveau. La voiture glisse tout entière à trente centimètres du rail, et Sofiane la tient du bout des doigts."
     "Une collègue" "AAAAH ! ON EST DE TRAVERS ! ON EST COMPLÈTEMENT DE TRAVERS !"
     "L'autre collègue" "ENCORE ! FAIS-LE ENCORE !"
     s "Il y en a cinq autres avant le pont."
-    play sound audio.drift volume 0.6
+    play sound audio.drift0 volume 0.4
     scene bg arc7 sofiane epingles
     with hpunch 
     systeme "Vue d'en haut, la montagne ressemble à un ruban jeté dans le noir. Et sur ce ruban, deux phares qui dessinent des virgules de lumière."
     systeme "Deuxième épingle. Troisième. La Trueno enchaîne les virages comme on tourne des pages : gauche, droite, gauche, sans jamais lâcher la trajectoire."
     systeme "Dans la quatrième, il pose la roue intérieure dans le caniveau. La voiture tourne comme si elle était accrochée à un rail. Le moteur ne redescend plus."
-    play sound audio.drift volume 0.6
+    play sound audio.drift2 volume 0.9
     scene bg arc7 sofiane route sourire
-    with vpunch
+    with hpunch
     systeme "À l'arrière, les deux collègues ne crient plus. Elles rient. Du fond du ventre, les yeux fermés, comme au sommet d'un grand huit."
     "L'autre collègue" "Tu nous avais promis une balade !"
     s "Je ne vous ai rien promis. Je vous avais prévenues."
     "Une collègue" "Regarde mes bras ! J'ai la chair de poule jusqu'aux épaules !"
     s "Moi aussi."
+    $fade_channel("ambiant1",0.4,0.5)
     scene bg arc7 sofiane conduite profil
     with dissolve
     systeme "Sofiane ne dit plus rien. Les virages arrivent, il les prend. Il ne pense plus au cousin, ni à la voiture, ni au service de ce soir."
@@ -855,10 +869,12 @@ label arc_7_jessy_scene_6:
     "L'autre collègue" "Il nous rattrape ?!"
     s "Non. Il nous a déjà rattrapés. Il attend que je lui fasse de la place."
     systeme "Sofiane ne lève pas le pied. Il retarde son freinage d'un mètre. Puis d'un autre. Dans le rétroviseur, les phares ne décrochent pas."
-    play sound audio.drift volume 0.6
+    $fade_channel("ambiant1",0.0,0.5)
+    play sound audio.drift1 volume 0.7
     scene bg arc7 sofiane epingles laplage
     with hpunch
     systeme "Dans la grande courbe avant le pont, l'AE86 et la berline argentée entrent en glisse côte à côte."
+    $fade_channel("ambiant1",0.4,0.5)
     scene bg arc7 sofiane conduite profil
     with dissolve
     play sound audio.laplage volume 0.6
@@ -874,12 +890,14 @@ label arc_7_jessy_scene_6:
     with dissolve
     systeme "À la corde, Laplage tourne la tête. Il regarde Sofiane. Il regarde le gobelet. Puis il lève le pouce."
     systeme "Sofiane incline la tête d'un centimètre. Pas plus. C'est tout ce qu'un pilote dit à un autre pilote, et c'est déjà beaucoup."
-    play sound audio.car_go volume 0.6
+    play sound audio.car_go volume 0.1
     scene bg arc7 sofiane conduite profil
     with dissolve
     systeme "À la sortie du virage, la berline argentée accélère et passe devant. Elle double l'AE86 par l'extérieur, là où il n'y a pas la place."
-    play sound audio.drift volume 0.6 
+    $fade_channel("ambiant1",0.0,0.5)
+    play sound audio.drift2 volume 0.9 
     scene bg arc7 sofiane epingles
+    with hpunch
     with dissolve
     systeme "La berline file hors du cadre. L'AE86 reste seule dans la courbe, avalée un instant par la fumée."
     scene bg arc7 sofiane route vide
@@ -891,6 +909,7 @@ label arc_7_jessy_scene_6:
     s "Je sais."
     "L'autre collègue" "Et ça te fait rien ?!"
     s "Si. Ça me donne envie de revenir."
+    $fade_channel("ambiant1",0.4,0.5)
     scene bg arc7 sofiane conduite profil
     with dissolve
     systeme "Sofiane regarde la route vide un long moment. Ses mains sont moites sur le volant. Il sourit."
@@ -898,11 +917,14 @@ label arc_7_jessy_scene_6:
     "Une collègue" "Tu te rends compte que c'est la phrase la plus classe que tu aies jamais dite ?"
     s "Je sais. Je ne la répéterai pas."
     systeme "L'AE86 finit la descente. Les lumières de la ville approchent. Les deux collègues arriveront à l'heure. En avance, même."
+    scene black with fade
+    stop ambiant1 fadeout 0.5
     play sound audio.carStop volume 0.6 
     stop music fadeout 2.0
     systeme "Sur le parking du maid café, Sofiane coupe le moteur et baisse les yeux vers le porte-gobelet."
     systeme "Pas une goutte."
     systeme "Quelque part, un cousin n'est pas déçu."
+    stop sound fadeout 1.0
     stop music fadeout 1.0
     jump arc_7_jessy_scene_7
 
