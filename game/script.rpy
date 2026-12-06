@@ -332,32 +332,30 @@ init python:
             return "fragile"
         return "distant"
 
-# Vidéo d'introduction temporairement désactivée.
-# screen studio_intro():
-#
-#     # La vidéo prend tout l'écran
-#     add Movie(
-#         play="videos/intro.webm",
-#         loop=False
-#     )
-#
-#     # Empêche toute interaction avec le screen
-#     key "dismiss" action NullAction()
-#     key "game_menu" action NullAction()
-#     key "rollback" action NullAction()
-#     key "rollforward" action NullAction()
-#     key "skip" action NullAction()
-#     key "hide_windows" action NullAction()
+screen studio_intro():
+
+    # La vidéo prend tout l'écran
+    add Movie(
+        play="videos/intro.webm",
+        loop=False
+    )
+
+    # Empêche toute interaction avec le screen
+    key "dismiss" action NullAction()
+    key "game_menu" action NullAction()
+    key "rollback" action NullAction()
+    key "rollforward" action NullAction()
+    key "skip" action NullAction()
+    key "hide_windows" action NullAction()
 
 
 label splashscreen:
 
     scene black
 
-    # Vidéo d'introduction temporairement désactivée.
-    # show screen studio_intro
-    # $ renpy.pause(19.0, hard=True)
-    # hide screen studio_intro
+    show screen studio_intro
+    $ renpy.pause(19.0, hard=True)
+    hide screen studio_intro
 
     # ========================================================
     # AVERTISSEMENT
