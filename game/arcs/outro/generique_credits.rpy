@@ -73,23 +73,32 @@ define generique_credits_roles = (
     ("Extinction des lumières", "Toi, si tu es encore là"),
 )
 
-define generique_credits_hauteur = 140 + len(generique_credits_roles) * 100
-define generique_credits_duree = (1080 + generique_credits_hauteur) / 48.0
+init python:
+    def generique_credits_visibles():
+        return tuple((role, nom) for role, nom in generique_credits_roles if generique_personnage_debloque(nom.lower()))
 
-transform generique_credits_defilement:
+    def generique_credits_mesures(roles):
+        hauteur = 140 + len(roles) * 100
+        return hauteur, (1080 + hauteur) / 48.0
+
+transform generique_credits_defilement(hauteur, duree):
     subpixel True
     xalign 0.5
     yanchor 0.0
     ypos 1080
-    linear generique_credits_duree ypos -generique_credits_hauteur
+    linear duree ypos -hauteur
 
-screen generique_credits():
-    vbox at generique_credits_defilement:
+screen generique_credits(roles=None):
+    # Les anciennes sauvegardes peuvent avoir préparé cette diapo sans son contenu.
+    if roles is None:
+        $ roles = generique_credits_visibles()
+    $ hauteur, duree = generique_credits_mesures(roles)
+    vbox at generique_credits_defilement(hauteur, duree):
         xsize 1680
         fixed:
             ysize 140
             text "Moulinette" style "generique_titre" color "#fff7e9" align (0.5, 0.5)
-        for role, nom in generique_credits_roles:
+        for role, nom in roles:
             fixed:
                 ysize 100
                 vbox:

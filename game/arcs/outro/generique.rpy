@@ -25,6 +25,18 @@ define generique_arcs_laplage = ("arc0", "arc1", "arc2", "arc3", "arc4", "arc5_1
 
 define generique_fins_casting = {"florentin": "ilonanium", "lucy": "family"}
 
+define generique_sprites_ilonanium = {
+    "allan": "images/personnages/Allan/illonanium/ceo.png",
+    "theo": "images/personnages/Theo/illonanium/older_neutral.png",
+    "alexandre": "images/personnages/Alexandre/illonanium/neutral.png",
+    "laplage": "images/personnages/Laplage/illonanium/farewell.png",
+    "sofiane": "images/personnages/Sofiane/illonanium/older_civilian_neutral.png",
+    "ilona": "images/personnages/Ilona/illonanium/illonanium.png",
+    "florentin": "images/personnages/Florentin/illonanium/armor_resolved.png",
+    "jessy": "images/personnages/Jessy/illonanium/priest.png",
+    "micka": "images/personnages/Micka/illonanium/governor_suit.png",
+}
+
 # Côté du personnage qui parle, vu depuis la salle.
 define generique_repliques_rencontres = {
     "allan": (
@@ -251,7 +263,12 @@ screen generique_casting(fiche, role=False):
     add Solid("#fff7e9")
 
     if role:
-        add Transform("images/generic/casting/%s_sprite.png" % identifiant, xysize=(930, 970), fit="contain"):
+        $ sprite = "images/generic/casting/%s_sprite.png" % identifiant
+        if generique_ending_immediatement_precedente() == "ilonanium":
+            $ sprite = generique_sprites_ilonanium.get(identifiant, sprite)
+            if identifiant == "ilona":
+                $ nom = "Illonanium"
+        add Transform(sprite, xysize=(930, 970), fit="contain"):
             align (0.14, 1.0)
             at generique_entrees[identifiant]
         vbox:
@@ -301,12 +318,17 @@ screen generique_rencontre(identifiant, cote, replique):
         text replique style "generique_texte" size 40 xmaximum 770 layout "subtitle"
 
 init python:
+    def generique_personnage_debloque(identifiant):
+        fin_requise = generique_fins_casting.get(identifiant)
+        if identifiant == "florentin":
+            return generique_ending_immediatement_precedente() == fin_requise
+        return fin_requise is None or fin_requise in persistent.generique_fins_terminees
+
     def generique_preparer_diapos():
         diapos = [("merci", None, 5.0, dissolve), ("piscines", None, 7.0, dissolve)]
         rencontres = []
         for fiche in generique_distribution:
-            fin_requise = generique_fins_casting.get(fiche[0])
-            if fin_requise and fin_requise not in persistent.generique_fins_terminees:
+            if not generique_personnage_debloque(fiche[0]):
                 continue
             diapos.append(("photos", fiche, 5.0, Dissolve(0.3)))
             diapos.append(("role", fiche, 2.5, Dissolve(0.3)))
@@ -334,7 +356,9 @@ init python:
             ("dedicace", "Après toutes ces années, on pense toujours à toi, Ilona. On te souhaite un merveilleux mariage et une vie à deux pleine d’amour, de rires et, inchallah, de plein de petits bouts de chou.\n\nPour les prénoms, tu as bien sûr le dernier mot… mais avoue qu’Allan, Théo, Alexandre, Micka et Sofiane, ça ferait une sacrée fratrie !", 23.0, dissolve),
             ("dedicace", "Encore merci pour toutes ces aventures !\nOn se revoit dans notre prochain projet.", 6.0, dissolve),
         ])
-        diapos.append(("credits", None, generique_credits_duree, None))
+        roles = generique_credits_visibles()
+        _, duree = generique_credits_mesures(roles)
+        diapos.append(("credits", roles, duree, None))
         return diapos
 
 screen generique_diapo(genre, contenu):
@@ -358,7 +382,7 @@ screen generique_diapo(genre, contenu):
     elif genre == "dedicace":
         use generique_dedicace(contenu)
     elif genre == "credits":
-        use generique_credits
+        use generique_credits(contenu)
 
 screen generique_commandes(duree, premiere):
     zorder 110

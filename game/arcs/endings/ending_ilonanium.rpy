@@ -514,7 +514,7 @@ label ending_ilonanium_deux_soleils:
     t "Le dernier nœud était avant la rentrée ?"
     laplage "Oui. Il y a plus de quarante et un ans. Aucun depuis."
     t "Et les prochains ?"
-    laplage "Un dans un mois. Un dans dix ans. Puis plus rien avant neuf cent quatre-vingt-dix-neuf ans et un mois."
+    laplage "Un dans un mois. Un dans dix ans. Puis plus rien avant 999 ans et un mois."
     t "Alors on revient avant la randonnée. On empêche Ilona de manger ce fruit."
     laplage "Tu reviendrais dans le passé sur cette exoplanète. Pas sur Terre."
     t "Mais vous êtes bien revenu avant la rentrée."
@@ -532,7 +532,7 @@ label ending_ilonanium_deux_soleils:
     show theo ilonanium laplage_determined at ilonanium_left with dissolve
     t "Revenir avant ne nous rapprochera pas d'elle. Alors il faut préparer ce qui vient après."
     laplage "Après ?"
-    t "Le nœud qui s'ouvre dans un mois. Je l'emprunte pour ressortir neuf cent quatre-vingt-dix-neuf ans plus tard."
+    t "Le nœud qui s'ouvre dans un mois. Je l'emprunte pour ressortir 999 ans plus tard."
     t "Un millénaire pour construire un vaisseau. Je prépare le projet maintenant, et je vais le chercher quand il est prêt."
     laplage "Tu ne sais pas ce que tu trouveras."
     t "Non. Mais Ilona est là-bas. Et notre monde avec elle. Je vais réunir les autres."
@@ -628,7 +628,7 @@ label ending_ilonanium_bar:
     systeme "Théo avance la main. Son verre disparaît et réapparaît à l'autre bout de la table. Allan regarde sous la table. Puis dans le verre."
     a "D'accord. Le budget démonstration est convaincant."
     show theo ilonanium laplage_determined at ilonanium_left with dissolve
-    t "Dans un mois, un nœud de convergence s'ouvre. Je peux l'emprunter pour partir neuf cent quatre-vingt-dix-neuf ans dans le futur. Je veux qu'un vaisseau nous y attende."
+    t "Dans un mois, un nœud de convergence s'ouvre. Je peux l'emprunter pour partir 999 ans dans le futur. Je veux qu'un vaisseau nous y attende."
     a "Un vaisseau pour retrouver l'Ilonanium."
     t "Et ramener ce qu'on peut. Ilona. La Terre. Les autres, s'ils sont encore là."
     a "On travaille déjà sur des fusées. En mille ans, Gringos peut construire plus gros. Une arche autonome, pas une boîte avec six sièges."
@@ -693,12 +693,12 @@ label ending_ilonanium_conseil:
         j "Je lui avais demandé de rester mon amie. Ça voulait pas dire que j'allais l'abandonner."
     j "Ce lien, je sais pas l'expliquer. Mais sa voix, je la reconnaîtrais partout."
     systeme "Florentin baisse les yeux vers sa mallette. Il ne dit rien."
-    t "Alors tu comprends pourquoi on est là. Dans vingt-sept jours, le prochain nœud de convergence s'ouvrira. Je pourrai nous emmener neuf cent quatre-vingt-dix-neuf ans dans le futur."
+    t "Alors tu comprends pourquoi on est là. Dans vingt-sept jours, le prochain nœud de convergence s'ouvrira. Je pourrai nous emmener 999 ans dans le futur."
     t "Ce millénaire, on va le laisser à l'humanité pour construire notre vaisseau. Voilà ce que je vous propose."
     stop music fadeout 1.5
     scene cg ilonanium preparatifs with Dissolve(1.5)
     systeme "Théo désigne une date sur le calendrier étalé devant lui. À ses côtés, Allan pointe du stylo le plan d'une immense station annulaire."
-    systeme "Vingt-sept jours pour transmettre une mission. Neuf cent quatre-vingt-dix-neuf ans pour la rendre possible. Un rendez-vous au même endroit, de l'autre côté du temps."
+    systeme "Vingt-sept jours pour transmettre une mission. 999 ans pour la rendre possible. Un rendez-vous au même endroit, de l'autre côté du temps."
     play music audio.truth loop volume 0.58 fadeout 1.0 fadein 2.0
     a "Le projet s'appelle TAIKUN. Une station autonome. Logements, cultures, usines, réserves. De quoi faire le voyage et vivre une fois là-bas."
     s "Il y a un garage ?"
@@ -712,13 +712,13 @@ label ending_ilonanium_conseil:
     a "Alors on laisse ta voiture aux ingénieurs. Ils auront un millénaire pour comprendre le fragment et en faire le moteur du TAIKUN."
     s "Ma Trueno en V8000. Une condition : c'est moi qui conduis."
     a "Accordé."
-    stop music fadeout 0.8
+    stop music fadeout 1.8
     scene bg ilonanium conseil
     show theo ilonanium laplage_determined at ilonanium_left
     show jessy ilonanium priest_determined at ilonanium_center
     show florentin ilonanium armor_angry at ilonanium_right
     with dissolve
-    play music audio.office loop volume 0.5 fadeout 1.0 fadein 1.0
+    play music audio.office loop volume 0.5 fadeout 1.0 fadein 10.0
     j "Je peux vous guider. Quand je l'entends, je sens aussi d'où ça vient. Là-bas, je trouverai le chemin."
     ilonanium_florentin "Et moi, j'ouvre la route une fois arrivés. J'attends de rendre les coups depuis quarante ans."
     j "On part pas faire une croisade contre elle."
@@ -744,8 +744,8 @@ label ending_ilonanium_celui_qui_reste:
     show jessy ilonanium priest_listening at ilonanium_center
     show allan ilonanium ceo at ilonanium_right
     with dissolve
-    play music audio.tension loop volume 0.4 fadeout 1.0 fadein 0.5
-    mi "Comment être certains que dans neuf cent quatre-vingt-dix-neuf ans, quelqu'un suivra encore nos consignes ?"
+    play music audio.tension loop volume 0.3 fadeout 1.0 fadein 2.5
+    mi "Comment être certains que dans 999 ans, quelqu'un suivra encore nos consignes ?"
     a "Des institutions. Des archives. Un financement protégé."
     mi "Et presque un millénaire de gens qui auront leurs propres urgences. Les archives peuvent brûler. Un gouvernement peut changer d'avis."
     systeme "Allan repose son stylo. Le calendrier prend soudain beaucoup plus de place que les plans."
@@ -754,21 +754,21 @@ label ending_ilonanium_celui_qui_reste:
     show theo ilonanium laplage at ilonanium_left
     with dissolve
     t "Jessy..."
+    t "J'arrive pas à croire que tu sois prêt à faire ça."
+    j "Tu as deviné avant que je le dise. Digne de l'omniscience du Messi."
     systeme "Jessy regarde les cinq autres, un par un."
     show jessy ilonanium priest_determined at ilonanium_center with dissolve
+    stop music fadeout 0.5
     j "Je monte pas dans le TARDIS."
     show allan ilonanium ceo_surprised at ilonanium_right with dissolve
-    a "Tu attends ici ? Tout ce temps ?"
     j "Oui."
-    mi "Neuf cent quatre-vingt-dix-neuf ans. Pas un mandat. Pas une vie."
+    t "Tu as le droit de venir avec nous."
+    mi "999 ans. Pas un mandat. Pas une vie."
     j "Je sais compter. J'ai eu du temps pour apprendre."
     systeme "La plaisanterie ne fait rire personne. Jessy pose ses mains à plat sur la table."
     j "Les gens connaissent le culte de Laplage. Ils attendent déjà son retour. Je peux leur donner quelque chose à construire pendant cette attente."
     j "Le TAIKUN. Une flotte. De quoi retrouver notre monde. Je serai là pour rappeler pourquoi on a commencé."
-    t "J'arrive pas à croire que tu sois prêt à faire ça."
-    j "Tu avais compris avant que je le dise. Digne de l'omniscience du Messi."
-    t "Ne m'appelle pas comme ça pour éviter ma question. Tu as le droit de venir avec nous."
-    stop music fadeout 2.0
+    a "Tu attends ici ? Tout ce temps ?"
     systeme "Jessy baisse les yeux. Pendant quelques secondes, il ne répond pas."
     play music audio.melanPiano loop volume 0.76 fadeout 1.0 fadein 2.5
     show jessy ilonanium priest_emotional at ilonanium_center with dissolve
@@ -882,11 +882,11 @@ label ending_ilonanium_promesse:
     stop music fadeout 0.0
     stop ambiant1 fadeout 0.0
     stop sound fadeout 0.0
-    centered "NEUF CENT QUATRE-VINGT-DIX-NEUF ANS PLUS TARD"
+    centered "999 ANS PLUS TARD"
     scene bg ilonanium retour with Dissolve(2.0)
     play ambiant1 audio.ilonanium_crowd loop volume 0.85 fadeout 0.4 fadein 2.0
     play sound audio.ilonanium_arrival volume 0.45
-    systeme "Allan sort le premier du TARDIS. À l'intérieur, le voyage a duré quelques instants. Sur la place, neuf cent quatre-vingt-dix-neuf ans ont passé."
+    systeme "Allan sort le premier du TARDIS. À l'intérieur, le voyage a duré quelques instants. Sur la place, 999 ans ont passé."
     show allan ilonanium ceo at ilonanium_left
     show micka ilonanium governor at ilonanium_right
     with dissolve
@@ -894,7 +894,7 @@ label ending_ilonanium_promesse:
     "La foule" "La prophétie s'est réalisée ! Le Messi et ses apôtres sont là !"
     "Une voix" "Ça doit être lui, l'apôtre Micka ! Marie-moi !"
     mi "L'humanité a gardé ses priorités."
-    play ambiant1 audio.ilonanium_crowd loop volume 0.22 fadeout 0.4 fadein 2.0
+    $fade_channel("ambiant1",0.15,2.0)
     systeme "Devant eux, un homme en robe blanche attend. Une longue barbe lui descend sur la poitrine. Ses yeux n'ont pas changé."
     hide allan
     hide micka
@@ -908,6 +908,7 @@ label ending_ilonanium_promesse:
     with dissolve
     stop ambiant1 fadeout 1.0
     play music audio.ilonanium_reprise_wait loop volume 0.85 fadeout 1.0 fadein 2.0
+    $fade_channel("ambiant1",1.0,0.5)
     systeme "Allan ouvre la bouche, puis serre Jessy contre lui sans rien dire. Micka regarde au-dessus de son épaule. Son sourire s'efface, remplacé par autre chose."
     mi "Levez les yeux."
     play music audio.ilonanium_reprise loop volume 0.75 fadeout 2.0 fadein 2.0
@@ -943,7 +944,7 @@ label ending_ilonanium_promesse:
 
 # 13. LA RECONQUETE
 label ending_ilonanium_reconquete:
-    centered "MILLE QUARANTE-QUATRE ANS APRÈS LA CATASTROPHE"
+    centered "1 044 ANS APRÈS LA CATASTROPHE"
     scene bg ilonanium astre with Dissolve(2.0)
     play ambiant1 audio.ilonanium_gravity loop volume 0.35 fadeout 2.0 fadein 2.0
     systeme "L'Ilonanium tourne dans le vide. Des nuages couvrent ses reliefs. Sous eux, quelque part, se trouve ce qu'il reste de la Terre."
@@ -953,7 +954,7 @@ label ending_ilonanium_reconquete:
     $ renpy.pause(2.0)
     scene bg ilonanium reconquete with Dissolve(2.0)
     window auto
-    systeme "Une lumiere fend l'espace : le TAIKUN ralentit devant le monde qui a englouti son berceau. Mille quarante-quatre ans apres la catastrophe, les exiles sont revenus."
+    systeme "Une lumiere fend l'espace : le TAIKUN ralentit devant le monde qui a englouti son berceau. 1 044 ans apres la catastrophe, les exiles sont revenus."
     window hide
     $ renpy.pause(2.0)
     window auto
