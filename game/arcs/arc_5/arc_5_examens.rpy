@@ -49,11 +49,10 @@ define audio.MgsRingtone = "audio/fx/MGS-Ringtone.mp3"
 # SCENE 1 : RÉVISIONS EN BIBLIOTHÈQUE - LA FATIGUE QUI S'ACCUMULE
 
 label arc_5_examens:
-
-    play music audio.lib volume 0.7 loop fadein 2.0
     scene black
     with fade
     centered "ARC 5 : JANVIER MANGE LES GENS DE L'INTÉRIEUR"
+    play music audio.lib volume 0.7 loop fadein 2.0
     scene bg arc5 library
     with fade
 

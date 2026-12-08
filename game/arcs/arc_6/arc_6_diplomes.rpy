@@ -161,10 +161,10 @@ label arc_6_diplomes:
     $ arc6_palier()
     $ arc6_calcule_verdict()
 
-    play music audio.mornPiano fadein 2.0 loop volume 0.7
     scene black
     with fade
     centered "ARC 6 : LE JOUR OÙ L'ÉCOLE S'ARRÊTE"
+    play music audio.mornPiano fadein 2.0 loop volume 0.7
     scene bg arc6 classroom morning
     with fade
 

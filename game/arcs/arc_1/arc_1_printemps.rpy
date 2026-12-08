@@ -19,10 +19,10 @@ define audio.snake = "audio/fx/snake-alert.mp3"
 define audio.metalgear = "audio/music/Metal-gear.ogg"
 
 label arc_1_printemps:
-    play music audio.ecole loop fadein 2.0 volume 0.7
     scene black
     with fade
     centered "ARC 1 : PRINTEMPS — LA VIE HORS ÉCRAN"
+    play music audio.ecole loop fadein 2.0 volume 0.7
     scene bg arc1 school corridor
     with fade
 
