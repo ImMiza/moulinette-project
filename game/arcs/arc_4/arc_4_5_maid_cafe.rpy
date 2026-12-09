@@ -39,7 +39,7 @@ label arc_4_5_maid_cafe:
     with dissolve
 
     systeme "Jessy et Ilona continuent tout droit. Le marché commence à ranger ses lumières derrière eux."
-    systeme "Mais quelque chose dans l'air, la neige qui commence, les illuminations qui ne s'éteignent pas encore donne envie de prolonger."
+    systeme "Mais quelque chose dans l'air, la neige qui commence, les illuminations qui ne s'éteignent pas encore, donne envie de prolonger."
 
     i "Tu rentres directement ?"
     j "C'était le plan. Pourquoi ?"

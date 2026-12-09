@@ -228,7 +228,7 @@ label ending_ilonanium:
     j "Malade comment ?"
     i "Mal au ventre. Nausée. Et j'ai l'impression d'avoir encore toute la montagne dans les jambes."
     j "Tu veux que je t'apporte quelque chose ?"
-    i "Non merci, j'ai déjà de l'eau et de quoi manger. Mais je vais dormir un peu, j'irais mieux demain."
+    i "Non merci, j'ai déjà de l'eau et de quoi manger. Mais je vais dormir un peu, j'irai mieux demain."
     if arc7_jessy_relation == "amour":
         j "Premier rendez-vous après la randonnée : annulé pour cause de mollets."
         i "Mes mollets présentent leurs excuses. Moi aussi."
@@ -954,12 +954,12 @@ label ending_ilonanium_reconquete:
     $ renpy.pause(2.0)
     scene bg ilonanium reconquete with Dissolve(2.0)
     window auto
-    systeme "Une lumiere fend l'espace : le TAIKUN ralentit devant le monde qui a englouti son berceau. 1 044 ans apres la catastrophe, les exiles sont revenus."
+    systeme "Une lumière fend l'espace : le TAIKUN ralentit devant le monde qui a englouti son berceau. 1 044 ans après la catastrophe, les exilés sont revenus."
     window hide
     $ renpy.pause(2.0)
     window auto
     scene bg ilonanium passerelle with fade
-    systeme "Apres cinq ans de traversee, les six voyageurs retrouvent la passerelle. Devant eux, l'Ilonanium occupe toute la baie."
+    systeme "Après cinq ans de traversée, les six voyageurs retrouvent la passerelle. Devant eux, l'Ilonanium occupe toute la baie."
     play ambiant1 audio.ilonanium_ship loop volume 0.45 fadeout 1.0 fadein 1.0
     play sound audio.ilonanium_engine loop volume 0.32 fadeout 1.0 fadein 1.0
     show jessy ilonanium prophet_determined at ilonanium_left

@@ -104,13 +104,13 @@ label bad_ending:
     t "Sinon quoi ?"
     a "Toi. Pas la chaîne, pas les contrats, pas le nombre d'abonnés. Comment tu vas ?"
     t "Je viens de te dire qu'on allait vite."
-    a "Ca, c'est un rapport d'activite."
-    t "J'habite dans un appartement correct. Le travail me plait. Tokyo est plus simple que je pensais."
-    a "Immobilier, travail, urbanisme. Tu evites la question dans trois categories differentes."
-    t "Tu t'es entraine pendant huit mois ?"
-    a "J'avais du temps. Tes messages faisaient quatre lignes, captures d'ecran comprises."
-    t "C'etaient des informations utiles."
-    a "C'etaient des courbes."
+    a "Ça, c'est un rapport d'activité."
+    t "J'habite dans un appartement correct. Le travail me plaît. Tokyo est plus simple que je pensais."
+    a "Immobilier, travail, urbanisme. Tu évites la question dans trois catégories différentes."
+    t "Tu t'es entraîné pendant huit mois ?"
+    a "J'avais du temps. Tes messages faisaient quatre lignes, captures d'écran comprises."
+    t "C'étaient des informations utiles."
+    a "C'étaient des courbes."
 
     show theo tokyo hesitant at char_right
     with dissolve
