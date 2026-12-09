@@ -197,7 +197,7 @@ label arc_7_jessy:
     show jessy beach neutral at char_right
     with dissolve
     systeme "Le samedi suivant, les cinq amis envahissent le rayon randonnée d'un magasin de sport."
-    play sound audio.deca volume 0.6
+    play sound audio.deca volume 0.8
     a "Vingt-deux mille yens. Pour un sac. Il y a un deuxième sac dedans ?"
     x "Il y a un dos ventilé et une répartition de charge sur les hanches."
     a "Mon sac de cours aussi avait une répartition de charge. Tout finissait au fond, sous les miettes."
