@@ -83,10 +83,10 @@ default arc2_retour_minecraft = ""
 
 
 label arc_2_plage:
-    play music audio.ecole loop volume 0.8
     scene black
     with fade
     centered "ARC 2 : VACANCES D'ÉTÉ — LA PLAGE"
+    play music audio.ecole loop volume 0.8 fadein 2.0
     scene bg shared school corridor
     with fade
 

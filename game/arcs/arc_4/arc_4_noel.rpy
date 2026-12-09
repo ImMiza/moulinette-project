@@ -98,11 +98,12 @@ label arc_4_noel:
     $ arc4_ilona_winter_sprite = "ilona winter"
     $ arc4_theo_winter_sprite = "theo winter scarf"
 
-    play music audio.mornPiano loop fadein 3.0 volume 0.7
-    play ambiant1 audio.trainInside fadein 2.5 volume 0.4
+    
     scene black
     with fade
     centered "ARC 4 : NOËL — LE CADEAU QUI DIT TROP DE CHOSES"
+    play music audio.mornPiano loop fadein 3.0 volume 0.7
+    play ambiant1 audio.trainInside fadein 2.5 volume 0.4
     scene bg arc4 train inside
     with fade
 
