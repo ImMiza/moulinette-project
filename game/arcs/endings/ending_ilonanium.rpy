@@ -761,14 +761,14 @@ label ending_ilonanium_celui_qui_reste:
     stop music fadeout 0.5
     j "Je monte pas dans le TARDIS."
     show allan ilonanium ceo_surprised at ilonanium_right with dissolve
+    a "Tu attends ici ? Tout ce temps ?"
     j "Oui."
-    t "Tu as le droit de venir avec nous."
     mi "999 ans. Pas un mandat. Pas une vie."
     j "Je sais compter. J'ai eu du temps pour apprendre."
     systeme "La plaisanterie ne fait rire personne. Jessy pose ses mains à plat sur la table."
     j "Les gens connaissent le culte de Laplage. Ils attendent déjà son retour. Je peux leur donner quelque chose à construire pendant cette attente."
     j "Le TAIKUN. Une flotte. De quoi retrouver notre monde. Je serai là pour rappeler pourquoi on a commencé."
-    a "Tu attends ici ? Tout ce temps ?"
+    t "Ça va prendre un millénaire avant qu'on revienne. Tu es sûr de vouloir rester ici ?"
     systeme "Jessy baisse les yeux. Pendant quelques secondes, il ne répond pas."
     play music audio.melanPiano loop volume 0.76 fadeout 1.0 fadein 2.5
     show jessy ilonanium priest_emotional at ilonanium_center with dissolve
