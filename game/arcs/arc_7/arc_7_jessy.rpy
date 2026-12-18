@@ -1035,6 +1035,9 @@ label arc_7_jessy_scene_7:
     elif arc6_conversation == "que_veux_tu":
         t "Jessy a dit qu'il voulait qu'elle reste. Sans lui demander de porter ça pour lui."
         t "Moi, j'avais un studio, une équipe, un planning. Et j'ai jamais dit ce que je voulais, moi. J'ai laissé le planning parler à ma place."
+    elif arc6_conversation == "choix_libre":
+        t "Jessy a dit qu'elle devait choisir pour elle. Pas pour lui, pas pour moi. J'avais préparé des arguments. Aucun ne répondait à ça."
+        t "Moi, j'avais un studio, une équipe, un planning. Et j'ai jamais dit ce que je voulais, moi."
     elif arc6_conversation == "aveu_interruptions":
         t "Jessy a reconnu devant moi qu'il la coupait tout le temps. J'avais préparé trois arguments. Il venait de les dire lui-même."
         t "Moi, je la coupais pas. Je finissais ses projets à sa place. Je sais pas si c'est mieux."

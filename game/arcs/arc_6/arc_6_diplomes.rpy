@@ -3,7 +3,7 @@ default arc6_stylo = ""                   # rendu / garde / rendu_explique / bla
 default arc6_offre_theo = ""              # laisse / question / accusation / aveu_vide
 default arc6_ilona_a_pleure = False
 default arc6_gateau_planete = False
-default arc6_conversation = ""            # continuer / que_veux_tu / eviter / partir / aveu_interruptions
+default arc6_conversation = ""            # continuer / que_veux_tu / choix_libre / eviter / partir / aveu_interruptions
 default arc6_ecoute_palier = ""           # laisser / theo / excuse / peur
 default arc6_derniere_construction = ""   # porte_ouverte / panneau_partir / silence / cadenas
 default arc6_vignettes_jouees = []
@@ -74,6 +74,8 @@ init -5 python:
             bonus_arc6 -= 15
 
         if s.arc6_conversation == "que_veux_tu":
+            bonus_arc6 += 30
+        elif s.arc6_conversation == "choix_libre":
             bonus_arc6 += 30
         elif s.arc6_conversation == "aveu_interruptions":
             bonus_arc6 += 30
@@ -1202,6 +1204,22 @@ label arc_6_diplomes:
                 i "D'accord."
                 i "C'est la première fois que tu nommes lequel."
 
+        "S'excuser, pour ses silences." if interruptions_ilona <= 0:
+            $ arc6_ecoute_palier = "excuse"
+            show jessy determined at char_left
+            with dissolve
+
+            j "Je m'excuse pour un truc précis."
+            j "Pour toutes les fois où je me suis tu au lieu de te dire ce que je pensais. Tu as dû deviner."
+
+            $ renpy.pause(1.0, hard=True)
+
+            if souvenirs["jessy_repare"]:
+                i "Je sais. Tu me l'as déjà dit une fois. C'est pour ça que je te le laisse redire sans lever les yeux au ciel."
+            else:
+                i "D'accord."
+                i "C'est la première fois que tu nommes lequel."
+
         "Dire qu'il a peur de la perdre, sans le poser sur elle.":
             $ arc6_ecoute_palier = "peur"
             show jessy determined at char_left
@@ -1679,6 +1697,15 @@ label arc_6_diplomes:
             j "Je veux juste que tu saches que je l'ai vu. Et que si tu restes, c'est un truc sur lequel tu peux me reprendre autant de fois qu'il faut."
             $ arc6_offre_theo = "question"
             $ arc6_conversation = "aveu_interruptions"
+            $ souvenir_flag_bonne = True
+
+        "« Je veux que tu choisisses pour toi. Pas pour lui, pas pour moi. »" if interruptions_ilona <= 0:
+            j "Je vais te dire un truc que j'aurais dû dire plus tôt."
+            j "Je veux pas que tu choisisses à cause de la peur de qui que ce soit. Ni la mienne, ni celle de Théo."
+            j "Si tu pars, je serai pas content. Mais je veux pas que tu restes en m'en devant une."
+            j "Je veux juste que, quoi que tu choisisses, ce soit toi qui l'aies décidé."
+            $ arc6_offre_theo = "question"
+            $ arc6_conversation = "choix_libre"
             $ souvenir_flag_bonne = True
 
         "Ne pas répondre.":

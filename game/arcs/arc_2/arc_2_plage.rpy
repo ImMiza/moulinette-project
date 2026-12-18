@@ -1029,7 +1029,7 @@ label arc_2_plage:
         systeme "Le mot reste suspendu entre eux comme une accusation."
 
     if arc2_choix_activite_theo == "confiance":
-        $ arc2_libelle_reparation = "Lui dire merci pour ce moment à elle."
+        $ arc2_libelle_reparation = "Lui dire qu'elle n'a pas à se justifier d'être partie."
     elif arc2_choix_activite_theo == "dix_minutes":
         $ arc2_libelle_reparation = "Lui dire merci d'avoir attendu son retour."
     elif arc2_choix_activite_theo == "blague_jalouse":
@@ -1075,7 +1075,7 @@ label arc_2_plage:
             $ renpy.pause(1.2)
             show jessy beach listening at char_left
             if arc2_choix_activite_theo == "confiance":
-                j "Merci d'être partie sans avoir à te justifier."
+                j "Tu n'as pas à te justifier d'être partie."
                 $ renpy.pause(0.8)
                 j "Je veux que ce soit normal. Que tu aies des moments à toi."
                 systeme "Ilona le regarde. Quelque chose dans son regard change."
@@ -1099,7 +1099,7 @@ label arc_2_plage:
                 i "Oui. Ça l'était."
                 systeme "Le mot fait mal. Mais Jessy l'a mérité."
             else:
-                j "Désolé d'être parti sans rien dire."
+                j "Désolé d'être parti sans m'expliquer."
                 $ renpy.pause(0.8)
                 j "Je t'ai laissée deviner ma peur alors que c'était à moi de la nommer."
                 i "..."
@@ -1217,11 +1217,21 @@ label arc_2_plage:
         $ pression_stream += 1
 
     if arc2_retour_minecraft == "porte_fermee":
-        systeme "Dans le jeu, Ilona place un bloc lumineux bleu dans l'inventaire."
-        $ renpy.pause(1.0)
-        systeme "Ilona place un seul bloc lumineux devant l'entrée."
-        systeme "Jessy regarde le bloc. Il ne dit rien."
-        systeme "Ilona non plus."
+        menu:
+            "Dans le jeu, Ilona place un bloc lumineux bleu dans l'inventaire."
+
+            "Écrire dans le chat qu'il ne touchera à rien, sans demander qu'elle ouvre.":
+                $ lien_jessy_ilona += 1
+                j "Je touche à rien. Je reste là. Ouvre quand tu veux. Ou pas."
+                $ renpy.pause(1.0)
+                systeme "Ilona place un seul bloc lumineux devant l'entrée."
+                systeme "Elle ne répond pas dans le chat. Mais elle ne lui demande pas de partir non plus."
+
+            "La laisser poser un bloc sans rien dire.":
+                $ renpy.pause(1.0)
+                systeme "Ilona place un seul bloc lumineux devant l'entrée."
+                systeme "Jessy regarde le bloc. Il ne dit rien."
+                systeme "Ilona non plus."
     else:
         menu:
             "Dans le jeu, Ilona place un bloc lumineux bleu dans l'inventaire."
