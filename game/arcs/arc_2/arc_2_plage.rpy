@@ -112,27 +112,30 @@ label arc_2_plage:
         "Allan vient d'annoncer que Théo sera là."
 
         "Faire une blague sur le château de sable impossible.":
+            # Tier J2
             $ lien_jessy_ilona += 2
             j "Alexandre va construire un château techniquement inhabitable."
             x "Je vise l'illégalité architecturale."
             i "Notre maison Minecraft a formé toute une génération."
 
         "Demander simplement qui vient.":
-            $ communication += 2
-            $ confiance += 1
-            $ jalousie = max(0, jalousie - 1)
-            $ lien_jessy_ilona += 1
+            # Tier A+
+            $ confiance += 3
+            $ communication += 6
+            $ jalousie = max(0, jalousie - 3)
+            $ lien_jessy_ilona += 3
             j "D'accord. On sera combien ?"
             a "Cinq. Six si Sofiane apparaît comme une énigme de fin de chapitre."
             i "Il fait ça souvent ?"
             x "Il respire en cliffhanger."
 
         "Répondre trop vite à propos de Théo.":
-            $ autonomie_ilona -= 2
-            $ confiance -= 2
+            # Tier Dm
+            $ autonomie_ilona -= 3
+            $ confiance -= 3
             $ influence_theo += 1
-            $ jalousie += 3
-            $ lien_jessy_ilona -= 1
+            $ jalousie += 4
+            $ lien_jessy_ilona -= 2
             $ controles += 1
             j "Ah. Théo aussi ?"
             i "Oui."
@@ -144,10 +147,11 @@ label arc_2_plage:
             i "D'accord."
 
         "Se taire.":
-            $ communication -= 2
-            $ confiance -= 1
-            $ pression_stream += 1
+            # Tier C+
+            $ confiance -= 3
+            $ communication -= 6
             $ evitements += 1
+            $ pression_stream += 3
             systeme "Jessy hoche la tête."
             systeme "Ilona sourit encore. Son regard attend une phrase qui ne vient pas."
 
@@ -222,17 +226,9 @@ label arc_2_plage:
     menu:
         "Ilona cherche une place pour sa serviette."
 
-        "L'aider sans commenter son désordre.":
-            $ autonomie_ilona += 2
-            $ communication += 1
-            $ confiance += 1
-            $ pression_stream = max(0, pression_stream - 1)
-            j "Je te garde ce coin ?"
-            i "Oui. Merci."
-            systeme "Jessy pose simplement le sac. Le geste ne cherche pas à devenir une preuve."
-
         "Faire une blague sur la zone Ilona.":
-            $ lien_jessy_ilona += 2
+            # Tier J4
+            $ lien_jessy_ilona += 4
             j "Attention, zone Ilona. Stock de snacks instable."
             if lien_jessy_ilona >= 10:
                 i "Très instable. Ne pas approcher sans offrande."
@@ -240,11 +236,12 @@ label arc_2_plage:
                 i "Je peux avoir une zone sans panneau ?"
 
         "Regarder surtout ce que fait Théo.":
-            $ autonomie_ilona -= 2
-            $ confiance -= 2
+            # Tier Dm
+            $ autonomie_ilona -= 3
+            $ confiance -= 3
             $ influence_theo += 1
-            $ jalousie += 3
-            $ lien_jessy_ilona -= 1
+            $ jalousie += 4
+            $ lien_jessy_ilona -= 2
             $ controles += 1
             systeme "Jessy regarde Théo organiser les sacs et les parasols."
             $ renpy.pause(0.8)
@@ -254,6 +251,16 @@ label arc_2_plage:
             j "Non. Pardon."
             show ilona beach smile at char_right
             systeme "Ilona ne force pas la question, mais elle la laisse là, entre eux."
+
+        "L'aider sans commenter son désordre.":
+            # Tier A+
+            $ confiance += 3
+            $ communication += 6
+            $ jalousie = max(0, jalousie - 3)
+            $ lien_jessy_ilona += 3
+            j "Je te garde ce coin ?"
+            i "Oui. Merci."
+            systeme "Jessy pose simplement le sac. Le geste ne cherche pas à devenir une preuve."
 
     systeme "La plage reprend ensuite ses droits : crème solaire mal étalée, serviettes déplacées trois fois, château de sable déclaré officiellement instable."
     x "Je refuse les normes de construction terrestres."
@@ -325,20 +332,12 @@ label arc_2_plage:
     menu:
         "Théo vient de briller là où Jessy a échoué. Ilona le regarde encore."
 
-        "Le remercier sincèrement.":
-            $ communication += 4
-            $ confiance += 2
-            $ jalousie = max(0, jalousie - 2)
-            $ lien_jessy_ilona += 2
-            j "Merci. Vraiment."
-            t "De rien."
-            show jessy beach happy at char_midleft
-            systeme "Théo sourit. Jessy aussi."
-            systeme "Mais le sourire de Jessy travaille déjà. Il vient d'accepter de ne pas être celui qui répare."
-            systeme "C'est mature. Mais ça lui coûte plus qu'il ne le montre."
-
         "Chercher aussi et trouver autre chose.":
-            $ lien_jessy_ilona += 4
+            # Tier A½
+            $ confiance += 1
+            $ communication += 2
+            $ jalousie = max(0, jalousie - 1)
+            $ lien_jessy_ilona += 1
             systeme "Jessy se baisse. Il fouille le sable à son tour."
             systeme "Il ne trouve pas le porte-clés. Il trouve une petite coquille blanche."
             j "J'ai trouvé ça."
@@ -349,11 +348,24 @@ label arc_2_plage:
             systeme "Elle prend la coquille, et garde le porte-clés que Théo a trouvé."
             systeme "Jessy n'a pas gagné. Mais il n'a pas disparu non plus."
 
-        "Faire une blague pour masquer sa blessure.":
-            $ communication -= 4
+        "Se taire et encaisser.":
+            # Tier C
             $ confiance -= 2
-            $ pression_stream += 2
+            $ communication -= 4
             $ evitements += 1
+            $ pression_stream += 2
+            show ilona beach neutral at char_left
+            show theo beach neutral at char_midright
+            systeme "Jessy ne dit rien. La phrase reste coincée dans sa gorge."
+            systeme "Ilona attend une réponse qui ne vient pas. Puis elle range le porte-clés."
+            systeme "Théo observe le silence. Il le note."
+
+        "Faire une blague pour masquer sa blessure.":
+            # Tier C+
+            $ confiance -= 3
+            $ communication -= 6
+            $ evitements += 1
+            $ pression_stream += 3
             j "Bon. Le sable est officiellement innocent."
             show ilona beach neutral at char_left
             show theo beach neutral at char_midright
@@ -362,16 +374,18 @@ label arc_2_plage:
             systeme "Elle le regarde comme si elle venait de voir quelque chose se fissurer."
             systeme "La blague n'a pas caché la blessure. Elle l'a soulignée."
 
-        "Se taire et encaisser.":
-            $ communication -= 4
-            $ confiance -= 2
-            $ pression_stream += 2
-            $ evitements += 1
-            show ilona beach neutral at char_left
-            show theo beach neutral at char_midright
-            systeme "Jessy ne dit rien. La phrase reste coincée dans sa gorge."
-            systeme "Ilona attend une réponse qui ne vient pas. Puis elle range le porte-clés."
-            systeme "Théo observe le silence. Il le note."
+        "Le remercier sincèrement.":
+            # Tier A+
+            $ confiance += 3
+            $ communication += 6
+            $ jalousie = max(0, jalousie - 3)
+            $ lien_jessy_ilona += 3
+            j "Merci. Vraiment."
+            t "De rien."
+            show jessy beach happy at char_midleft
+            systeme "Théo sourit. Jessy aussi."
+            systeme "Mais le sourire de Jessy travaille déjà. Il vient d'accepter de ne pas être celui qui répare."
+            systeme "C'est mature. Mais ça lui coûte plus qu'il ne le montre."
 
     show jessy beach embarrassed at char_midleft
     systeme "Ils retournent vers les autres avec le porte-clés retrouvé."
@@ -410,10 +424,11 @@ label arc_2_plage:
 
         "Se taire et garder pour soi.":
             $ arc2_photo_reaction = "silence_photo"
-            $ communication -= 2
+            # Tier C½
             $ confiance -= 1
-            $ pression_stream += 1
+            $ communication -= 2
             $ evitements += 1
+            $ pression_stream += 1
             show jessy beach embarrassed at char_center
             show ilona beach neutral at char_midright
             systeme "Jessy regarde la photo. Ne dit rien."
@@ -422,8 +437,8 @@ label arc_2_plage:
 
         "Proposer de refaire la photo, avec légèreté.":
             $ arc2_photo_reaction = "refaire_doux"
-            $ communication += 1
-            $ jalousie += 1
+            # Tier J2
+            $ lien_jessy_ilona += 2
             show jessy beach embarrassed at char_center
             j "On en refait une où je suis moins exilé ?"
             i "Oui."
@@ -435,8 +450,9 @@ label arc_2_plage:
 
         "Dire que la composition est bizarre, sans insister.":
             $ arc2_photo_reaction = "remarque_neutre"
-            $ communication += 2
+            # Tier A½
             $ confiance += 1
+            $ communication += 2
             $ jalousie = max(0, jalousie - 1)
             $ lien_jessy_ilona += 1
             j "Composition bizarre."
@@ -447,7 +463,8 @@ label arc_2_plage:
 
         "Accepter la photo et complimenter Ilona.":
             $ arc2_photo_reaction = "accepter_compliment"
-            $ lien_jessy_ilona += 2
+            # Tier J4
+            $ lien_jessy_ilona += 4
             j "Elle est bien. Tu souris vraiment, sur celle-là."
             i "Oui."
             show ilona beach embarrassed at char_midright
@@ -530,33 +547,38 @@ label arc_2_plage:
     menu:
         "Ilona attend. Théo aussi. Comment Jessy gère-t-il ?"
 
-        "Lui faire confiance et proposer d'en parler au retour.":
-            $ arc2_choix_activite_theo = "confiance"
-            $ autonomie_ilona += 6
-            $ communication += 3
-            $ confiance += 3
-            $ pression_stream = max(0, pression_stream - 3)
-            $ remember("ilona_libre_sans_abandon")
-            j "Vas-y."
-            systeme "Ilona attend la suite. Il n'y en a pas."
-            i "C'est tout ?"
-            j "Oui. Amuse-toi bien."
-            systeme "Elle le regarde comme si elle cherchait le piège. Elle n'en trouve pas."
-            i "... Merci."
-            j "Tu me raconteras au retour ?"
-            i "Oui."
-            systeme "Théo ne dit rien. Il se lève, attend Ilona, et ils partent."
-            systeme "Jessy les regarde s'éloigner. Il serre les poings, mais il ne bouge pas."
+        "Dire qu'il a besoin de dix minutes pour respirer.":
+            play music audio.sadPiano fadeout 0.5 fadein 2.0 loop volume 0.7
+            $ arc2_choix_activite_theo = "dix_minutes"
+            # Tier Sm
+            $ autonomie_ilona += 3
+            $ confiance += 1
+            $ communication += 1
+            $ pression_stream = max(0, pression_stream - 1)
+            $ remember("jessy_nomme_sa_peur")
+            j "Ça me met mal à l'aise."
+            i "Pourquoi ?"
+            j "Parce que j'ai peur."
+            systeme "Ilona cligne des yeux. Elle ne s'attendait pas à ça."
+            i "De quoi ?"
+            j "Que tu reviennes différente. Ou que tu reviennes pas du tout."
+            t "Je ramène pas les gens dans une autre dimension."
+            j "Je sais. Mais j'ai quand même peur."
+            systeme "Théo hausse un sourcil. Ilona soupire."
+            j "J'ai besoin de dix minutes pour respirer. Après, je reviens."
+            i "D'accord. Je vais voir les mares."
+            j "Prends ton temps. J'avais juste besoin de le dire."
 
         "Dire oui, puis les suivre discrètement.":
             $ arc2_choix_activite_theo = "suivre"
-            $ autonomie_ilona -= 6
-            $ confiance -= 6
-            $ influence_theo += 3
-            $ interruptions_ilona += 1
-            $ jalousie += 9
-            $ lien_jessy_ilona -= 3
+            # Tier Dm
+            $ autonomie_ilona -= 3
+            $ confiance -= 3
+            $ influence_theo += 1
+            $ jalousie += 4
+            $ lien_jessy_ilona -= 2
             $ controles += 1
+            $ interruptions_ilona += 1
             j "Oui. Vas-y."
             i "T'es sûr ?"
             j "Oui."
@@ -573,13 +595,46 @@ label arc_2_plage:
             systeme "Jessy ouvre la bouche. Rien ne sort."
 
 
+        "Lui faire confiance et proposer d'en parler au retour.":
+            $ arc2_choix_activite_theo = "confiance"
+            # Tier S
+            $ autonomie_ilona += 4
+            $ confiance += 2
+            $ communication += 2
+            $ pression_stream = max(0, pression_stream - 2)
+            $ remember("ilona_libre_sans_abandon")
+            j "Vas-y."
+            systeme "Ilona attend la suite. Il n'y en a pas."
+            i "C'est tout ?"
+            j "Oui. Amuse-toi bien."
+            systeme "Elle le regarde comme si elle cherchait le piège. Elle n'en trouve pas."
+            i "... Merci."
+            j "Tu me raconteras au retour ?"
+            i "Oui."
+            systeme "Théo ne dit rien. Il se lève, attend Ilona, et ils partent."
+            systeme "Jessy les regarde s'éloigner. Il serre les poings, mais il ne bouge pas."
+
+        "Partir sans répondre.":
+            $ arc2_choix_activite_theo = "disparaitre"
+            # Tier C
+            $ confiance -= 2
+            $ communication -= 4
+            $ evitements += 1
+            $ pression_stream += 2
+            j "Faites ce que vous voulez."
+            hide jessy
+            with dissolve
+            play music audio.sadPiano fadeout 1.0 fadein 2.0 loop volume 0.7
+            i "Jessy—"
+            systeme "Il est déjà parti. Il entend son prénom, mais il continue de marcher."
+            systeme "Derrière lui, il entend Théo murmurer quelque chose à Ilona. Puis leurs pas s'éloignent dans l'autre direction."
         "Cacher sa jalousie derrière une blague.":
             $ arc2_choix_activite_theo = "blague_jalouse"
-            $ communication -= 6
+            # Tier C+
             $ confiance -= 3
-            $ jalousie += 2
-            $ pression_stream += 3
+            $ communication -= 6
             $ evitements += 1
+            $ pression_stream += 3
             j "Ouais, vas-y. Je vais surveiller le sable."
             i "Jessy."
             j "Quoi ? C'était une blague."
@@ -591,40 +646,6 @@ label arc_2_plage:
             play music audio.sadPiano fadeout 1.0 fadein 2.0 loop volume 0.7
             systeme "Elle ne regarde même pas Jessy en partant."
 
-        "Dire qu'il a besoin de dix minutes pour respirer.":
-            play music audio.sadPiano fadeout 0.5 fadein 2.0 loop volume 0.7
-            $ arc2_choix_activite_theo = "dix_minutes"
-            $ communication += 6
-            $ confiance += 3
-            $ jalousie = max(0, jalousie - 3)
-            $ lien_jessy_ilona += 3
-            $ remember("jessy_nomme_sa_peur")
-            j "Ça me met mal à l'aise."
-            i "Pourquoi ?"
-            j "Parce que j'ai peur."
-            systeme "Ilona cligne des yeux. Elle ne s'attendait pas à ça."
-            i "De quoi ?"
-            j "Que tu reviennes différente. Ou que tu reviennes pas du tout."
-            t "Je ramène pas les gens dans une autre dimension."
-            j "Je sais. Mais j'ai quand même peur."
-            systeme "Théo hausse un sourcil. Ilona soupire."
-            j "J'ai besoin de dix minutes pour respirer. Après, je reviens."
-            i "D'accord. Je vais voir les mares."
-            j "Prends ton temps. J'avais juste besoin de le dire."
-
-        "Partir sans répondre.":
-            $ arc2_choix_activite_theo = "disparaitre"
-            $ communication -= 6
-            $ confiance -= 3
-            $ pression_stream += 3
-            $ evitements += 1
-            j "Faites ce que vous voulez."
-            hide jessy
-            with dissolve
-            play music audio.sadPiano fadeout 1.0 fadein 2.0 loop volume 0.7
-            i "Jessy—"
-            systeme "Il est déjà parti. Il entend son prénom, mais il continue de marcher."
-            systeme "Derrière lui, il entend Théo murmurer quelque chose à Ilona. Puis leurs pas s'éloignent dans l'autre direction."
     if arc2_choix_activite_theo == "confiance":
         hide ilona
         hide theo
@@ -1011,10 +1032,11 @@ label arc_2_plage:
 
         "Se taire trop longtemps.":
             $ arc2_reaction_coucher = "silence"
-            $ communication -= 4
+            # Tier C
             $ confiance -= 2
-            $ pression_stream += 2
+            $ communication -= 4
             $ evitements += 1
+            $ pression_stream += 2
             show jessy beach listening at char_left
             show ilona beach sad at char_right
             systeme "Jessy ouvre la bouche. Aucun mot ne vient."
@@ -1028,10 +1050,11 @@ label arc_2_plage:
 
         "Reconnaître précisément son erreur.":
             $ arc2_reaction_coucher = "reparation"
-            $ communication += 4
-            $ confiance += 2
-            $ jalousie = max(0, jalousie - 2)
-            $ lien_jessy_ilona += 2
+            # Tier A+
+            $ confiance += 3
+            $ communication += 6
+            $ jalousie = max(0, jalousie - 3)
+            $ lien_jessy_ilona += 3
             if arc2_choix_activite_theo in ("blague_jalouse", "suivre", "disparaitre"):
                 $ remember("jessy_repare")
             if interruptions_ilona > interruptions_reconnues:
@@ -1073,10 +1096,11 @@ label arc_2_plage:
 
         "Demander ce qui s'est passé avec Théo.":
             $ arc2_reaction_coucher = "interrogatoire"
-            $ autonomie_ilona -= 4
-            $ confiance -= 4
-            $ influence_theo += 2
-            $ jalousie += 6
+            # Tier Dm
+            $ autonomie_ilona -= 3
+            $ confiance -= 3
+            $ influence_theo += 1
+            $ jalousie += 4
             $ lien_jessy_ilona -= 2
             $ controles += 1
             show jessy beach embarrassed at char_left
@@ -1095,10 +1119,11 @@ label arc_2_plage:
 
         "Nommer sa peur sans accuser.":
             $ arc2_reaction_coucher = "peur_nommee"
-            $ communication += 4
-            $ confiance += 2
-            $ jalousie = max(0, jalousie - 2)
-            $ lien_jessy_ilona += 2
+            # Tier Sm
+            $ autonomie_ilona += 3
+            $ confiance += 1
+            $ communication += 1
+            $ pression_stream = max(0, pression_stream - 1)
             $ remember("jessy_nomme_sa_peur")
             $ renpy.pause(1.0)
             show jessy beach embarrassed at char_left

@@ -131,6 +131,7 @@ label arc_1_printemps:
         "Ilona lui propose un morceau de son repas."
 
         "Accepter et partager ses biscuits.":
+            # Tier J2
             $ lien_jessy_ilona += 2
             show jessy smile at char_left
             show ilona smile at char_right
@@ -141,9 +142,10 @@ label arc_1_printemps:
             systeme "Ils mangent en silence. Cette fois, le silence gêne moins."
 
         "Lui demander si elle en a vraiment envie.":
-            $ autonomie_ilona += 2
-            $ communication += 1
+            # Tier Sm
+            $ autonomie_ilona += 3
             $ confiance += 1
+            $ communication += 1
             $ pression_stream = max(0, pression_stream - 1)
             show jessy listening at char_left
             j "Tu le proposes parce que tu veux, ou parce que tu te sens obligée ?"
@@ -153,10 +155,11 @@ label arc_1_printemps:
             i "Mais merci de demander."
 
         "Refuser trop vite.":
-            $ communication -= 2
-            $ confiance -= 1
-            $ pression_stream += 1
+            # Tier C
+            $ confiance -= 2
+            $ communication -= 4
             $ evitements += 1
+            $ pression_stream += 2
             show jessy embarrassed at char_left
             show ilona neutral at char_right
             j "Non, non, garde."
@@ -168,7 +171,8 @@ label arc_1_printemps:
 
 
         "Faire une blague sur Minecraft.":
-            $ lien_jessy_ilona += 2
+            # Tier J4
+            $ lien_jessy_ilona += 4
             show jessy smile at char_left
             show ilona smile at char_right
             j "Après mon plafond, tu attaques mon repas."
@@ -180,7 +184,7 @@ label arc_1_printemps:
     hide ilona
     with dissolve
 
-    systeme "Après ce midi-là, ils ne deviennent pas soudain naturels."
+    systeme "Après ce déjeuner, ils ne sont pas tout de suite à l'aise ensemble."
     systeme "Ils se croisent surtout par petits morceaux : un salut dans l'escalier, un message envoyé trop tard, une blague Minecraft pendant une pause."
     systeme "Au bout de quelques jours, ces petits morceaux commencent à ressembler à une habitude."
 
@@ -229,10 +233,11 @@ label arc_1_printemps:
         "Ilona regarde la photo en souriant."
 
         "Lui demander de supprimer.":
-            $ communication -= 2
-            $ confiance -= 1
-            $ pression_stream += 1
+            # Tier C
+            $ confiance -= 2
+            $ communication -= 4
             $ evitements += 1
+            $ pression_stream += 2
             show ilona neutral at char_right
             j "Tu peux supprimer ?"
             i "Oui."
@@ -242,9 +247,10 @@ label arc_1_printemps:
             j "Désolé."
 
         "Lui demander de la garder si elle l'aime bien.":
-            $ autonomie_ilona += 2
-            $ communication += 1
+            # Tier Sm
+            $ autonomie_ilona += 3
             $ confiance += 1
+            $ communication += 1
             $ pression_stream = max(0, pression_stream - 1)
             j "Tu peux la garder si elle est pas trop horrible."
             show ilona smile at char_right
@@ -254,6 +260,7 @@ label arc_1_printemps:
             j "C'est mon expression de base."
 
         "Poser pour une deuxième photo.":
+            # Tier J2
             $ lien_jessy_ilona += 2
             show jessy smile at char_left
             j "Attends. Refais-en une. Je peux faire pire."
@@ -285,7 +292,7 @@ label arc_1_printemps:
     hide jessy
     hide ilona
     with dissolve
-    systeme "Puis la semaine avance, et avec elle une chose simple : ils cherchent moins une raison pour se parler."
+    systeme "Au fil de la semaine, ils ont de moins en moins besoin d'un prétexte pour se parler."
 
     play sound audio.kombiopen volume 0.6
     play music audio.kombini fadeout 1.0 fadein 2.0 volume 0.7
@@ -357,6 +364,7 @@ label arc_1_printemps:
         "Ilona lève le bonbon étoile comme si c'était très sérieux."
 
         "Proposer de la garder pour la maison Minecraft.":
+            # Tier J2
             $ lien_jessy_ilona += 2
             show jessy smile at char_left
             show ilona smile at char_right
@@ -369,9 +377,10 @@ label arc_1_printemps:
 
         "La laisser manger l'étoile.":
             $ ilonanium_points += 1
+            # Tier S½
             $ autonomie_ilona += 2
-            $ communication += 1
             $ confiance += 1
+            $ communication += 1
             $ pression_stream = max(0, pression_stream - 1)
             play sound audio.eating volume 1.0
             show ilona determined at char_right
@@ -383,7 +392,11 @@ label arc_1_printemps:
             systeme "Ilona garde un air sérieux beaucoup trop longtemps."
 
         "Mentionner Monsieur Laplage.":
-            $ lien_jessy_ilona += 2
+            # Tier C½
+            $ confiance -= 1
+            $ communication -= 2
+            $ evitements += 1
+            $ pression_stream += 1
             show jessy smile at char_left
             show ilona determined at char_right
             j "Attention. Monsieur Laplage a peut-être un avis sur les étoiles."
@@ -442,8 +455,9 @@ label arc_1_printemps:
         "Allan vient de poser la question un peu trop fort."
 
         "Répondre sincèrement : « J'aimerais bien. »":
-            $ communication += 4
+            # Tier A
             $ confiance += 2
+            $ communication += 4
             $ jalousie = max(0, jalousie - 2)
             $ lien_jessy_ilona += 2
             play music audio.ecole fadeout 1.0 fadein 1.0 loop volume 0.7
@@ -462,6 +476,7 @@ label arc_1_printemps:
                 systeme "Allan et Alexandre échangent un regard entendu, puis reprennent leur conversation comme si de rien n'était."
 
         "Faire une blague pour détendre l'atmosphère.":
+            # Tier J4
             $ lien_jessy_ilona += 4
             play music audio.ecole fadeout 2.0 fadein 1.0 loop volume 0.7
             show jessy smile at char_left
@@ -474,11 +489,12 @@ label arc_1_printemps:
             i "Ça, je prends."
 
         "Laisser Ilona répondre.":
-            $ autonomie_ilona += 4
-            $ communication += 2
-            $ confiance += 2
+            # Tier S½f
+            $ autonomie_ilona += 2
+            $ confiance += 1
+            $ communication += 1
+            $ pression_stream = max(0, pression_stream - 1)
             $ ilona_peut_finir_ses_phrases += 1
-            $ pression_stream = max(0, pression_stream - 2)
             play music audio.ecole fadeout 2.0 fadein 1.0 loop volume 0.7
             show jessy listening at char_left
             show ilona embarrassed at char_right
@@ -488,10 +504,11 @@ label arc_1_printemps:
             i "Oui. Pour l'instant, c'est celle-là."
 
         "Nier trop vite.":
-            $ communication -= 4
+            # Tier C
             $ confiance -= 2
-            $ pression_stream += 2
+            $ communication -= 4
             $ evitements += 1
+            $ pression_stream += 2
             play music audio.ecole fadeout 2.0 fadein 1.0 loop volume 0.7
             show jessy embarrassed at char_left
             j "Non, non. Pas du tout."
@@ -537,24 +554,12 @@ label arc_1_printemps:
     menu:
         "Ilona parle doucement, sans chercher la bonne phrase."
 
-        "Lui demander ce qui l'aiderait.":
-            $ autonomie_ilona += 4
-            $ communication += 2
-            $ confiance += 2
-            $ ilona_peut_finir_ses_phrases += 1
-            $ pression_stream = max(0, pression_stream - 2)
-            j "Tu veux que je parle plus ? Ou juste que je reste là ?"
-            i "Je sais pas encore."
-            j "Alors on verra."
-            show ilona smile at char_right
-            i "Oui. On verra."
-
-
         "Faire une petite blague, puis répondre vraiment.":
-            $ communication += 4
-            $ confiance += 2
-            $ jalousie = max(0, jalousie - 2)
-            $ lien_jessy_ilona += 2
+            # Tier A½
+            $ confiance += 1
+            $ communication += 2
+            $ jalousie = max(0, jalousie - 1)
+            $ lien_jessy_ilona += 1
             show jessy smile at char_left
             show ilona smile at char_right
             j "On peut mettre un panneau : « silence, travaux en cours »."
@@ -565,24 +570,12 @@ label arc_1_printemps:
             j "Mais je comprends. Je veux pas que tu te sentes pressée."
             i "Merci."
 
-        "Se défendre.":
-            $ communication -= 4
-            $ confiance -= 2
-            $ pression_stream += 2
-            $ evitements += 1
-            show jessy embarrassed at char_left
-            show ilona neutral at char_right
-            j "Je fais pas exprès d'être bizarre."
-            i "Je sais."
-            i "Je disais pas ça contre toi."
-            systeme "Jessy hoche la tête, gêné. Il a répondu trop vite."
-
         "Lui dire qu'elle peut prendre son temps.":
-            $ autonomie_ilona += 4
-            $ communication += 2
+            # Tier A
             $ confiance += 2
-            $ ilona_peut_finir_ses_phrases += 1
-            $ pression_stream = max(0, pression_stream - 2)
+            $ communication += 4
+            $ jalousie = max(0, jalousie - 2)
+            $ lien_jessy_ilona += 2
             show jessy determined at char_left
             j "Tu peux prendre ton temps avec moi."
             j "Même si je suis maladroit."
@@ -590,6 +583,33 @@ label arc_1_printemps:
             i "Tu l'es un peu."
             j "Je sais."
             i "Mais c'est mieux quand tu le sais."
+        "Lui demander ce qui l'aiderait.":
+            # Tier S½f
+            $ autonomie_ilona += 2
+            $ confiance += 1
+            $ communication += 1
+            $ pression_stream = max(0, pression_stream - 1)
+            $ ilona_peut_finir_ses_phrases += 1
+            j "Tu veux que je parle plus ? Ou juste que je reste là ?"
+            i "Je sais pas encore."
+            j "Alors on verra."
+            show ilona smile at char_right
+            i "Oui. On verra."
+
+
+        "Se défendre.":
+            # Tier C+
+            $ confiance -= 3
+            $ communication -= 6
+            $ evitements += 1
+            $ pression_stream += 3
+            show jessy embarrassed at char_left
+            show ilona neutral at char_right
+            j "Je fais pas exprès d'être bizarre."
+            i "Je sais."
+            i "Je disais pas ça contre toi."
+            systeme "Jessy hoche la tête, gêné. Il a répondu trop vite."
+
     systeme "Cette fois, ils ne repartent pas tout de suite."
     systeme "Ils restent jusqu'à ce que le toit se vide, sans trouver une conclusion parfaite."
 

@@ -1,5 +1,5 @@
 # Arc 4.5 - La marche avec Théo
-# Déclenché si arc4_ilona_avec_theo = True (influence_theo >= 5, confiance <= 2, arc4_limite_ilona == "demande_theo")
+# Déclenché si arc4_ilona_avec_theo = True (influence_theo >= 6, confiance <= 12, arc4_limite_ilona == "demande_theo")
 # Ce fichier montre la scène du point de vue omniscient, pas celui de Jessy
 # CONTEXTE : Ilona vient de vivre la scène du marché de Noël. Jessy a posé une question jalouse sur le carnet de Théo.
 # Elle a d'abord refusé de marcher avec Théo ("J'ai dit avec Allan"), puis l'a rappelé.

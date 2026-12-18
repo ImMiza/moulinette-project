@@ -4,6 +4,7 @@ default arc6_offre_theo = ""              # laisse / question / accusation / ave
 default arc6_ilona_a_pleure = False
 default arc6_gateau_planete = False
 default arc6_conversation = ""            # continuer / que_veux_tu / eviter / partir / aveu_interruptions
+default arc6_ecoute_palier = ""           # laisser / theo / excuse / peur
 default arc6_derniere_construction = ""   # porte_ouverte / panneau_partir / silence / cadenas
 default arc6_vignettes_jouees = []
 default arc6_vignettes_count = 0
@@ -15,6 +16,7 @@ default arc6_attaque_3 = ""
 
 default arc6_score = 0
 default arc6_route = ""
+default arc6_reparations = 0          # excuses de l'arc 6 comptees comme reparations
 
 default arc6_penchant_debut = ""
 default arc6_penchant = ""            # ton initial herite des arcs I-V
@@ -42,39 +44,85 @@ init -5 python:
         return p
 
     def arc6_calcule_verdict():
-        """Calcule une seule fois le verdict herite des arcs I-V."""
+        """Calcule le verdict final : heritage des arcs I-V + actes decisifs de l'arc VI."""
         s = store
-        controle_repetitif = s.interruptions_ilona - s.interruptions_reparees
+
+        # 1. Impact des 4 menus decisifs de l'Arc 6 (rattrapage ou rechute tardive)
+        bonus_arc6 = 0
+        rep_arc6 = 0
+
+        if s.arc6_stylo == "rendu_explique":
+            bonus_arc6 += 15
+        elif s.arc6_stylo == "rendu":
+            bonus_arc6 += 5
+        elif s.arc6_stylo == "blague":
+            bonus_arc6 -= 5
+        elif s.arc6_stylo == "garde":
+            bonus_arc6 -= 10
+
+        if not s.arc6_gateau_planete:  # "La garder pour plus tard"
+            bonus_arc6 += 5
+
+        if s.arc6_ecoute_palier == "laisser":
+            bonus_arc6 += 15
+        elif s.arc6_ecoute_palier == "excuse":
+            bonus_arc6 += 15
+            rep_arc6 += 1
+        elif s.arc6_ecoute_palier == "peur":
+            bonus_arc6 += 10
+        elif s.arc6_ecoute_palier == "theo":
+            bonus_arc6 -= 15
+
+        if s.arc6_conversation == "que_veux_tu":
+            bonus_arc6 += 30
+        elif s.arc6_conversation == "aveu_interruptions":
+            bonus_arc6 += 30
+            rep_arc6 += 1
+        elif s.arc6_conversation == "continuer":
+            bonus_arc6 -= 5
+        elif s.arc6_conversation == "eviter":
+            bonus_arc6 -= 15
+        elif s.arc6_conversation == "partir":
+            bonus_arc6 -= 20
+
+        # 2. Bilan des interruptions (les excuses de l'arc 6 peuvent reparer une dette)
+        reparations_totales = s.interruptions_reparees + rep_arc6
+        controle_repetitif = s.interruptions_ilona - reparations_totales
+        a_repare = bool(s.souvenirs["jessy_repare"] or rep_arc6 > 0)
 
         espace = (
             s.autonomie_ilona * 4
             + s.ilona_peut_finir_ses_phrases * 6
-            + s.interruptions_reparees * 6
-            + s.communication
-            + s.confiance
+            + reparations_totales * 6
+            + s.communication * 1.2
+            + s.confiance * 1.2
+            + s.lien_jessy_ilona * 0.8
         )
         dette = (
-            s.influence_theo * 3
-            + max(0, controle_repetitif) * 8
-            + s.pression_stream * 2
-            + s.jalousie * 2
-            + s.confidences_laplage * 4
+            s.influence_theo * 2.5
+            + max(0, controle_repetitif) * 7
+            + s.pression_stream * 1.5
+            + s.jalousie * 1.5
+            + s.confidences_laplage * 3
         )
         posture = (
-            6 * s.souvenirs["jessy_nomme_sa_peur"]
-            + 8 * s.souvenirs["jessy_repare"]
-            + 5 * s.souvenirs["ilona_libre_sans_abandon"]
-            + 3 * s.souvenirs["maison_respectee"]
-            - 6 * s.souvenirs["theo_utilise_une_verite"]
+            8 * int(bool(s.souvenirs["jessy_nomme_sa_peur"]))
+            + 10 * int(a_repare)
+            + 7 * int(bool(s.souvenirs["ilona_libre_sans_abandon"]))
+            + 4 * int(bool(s.souvenirs["maison_respectee"]))
+            + 4 * int(bool(s.souvenirs["ilona_pose_une_limite"]))
+            - 6 * int(bool(s.souvenirs["theo_utilise_une_verite"]))
         )
-        recidive = -6 * max(0, s.controles - 2) - 3 * max(0, s.evitements - 3)
+        recidive = -4 * max(0, s.controles - 3) - 2 * max(0, s.evitements - 4)
 
-        s.arc6_score = espace + posture + recidive - dette
+        s.arc6_score = int(round(espace + posture + recidive - dette + bonus_arc6))
 
-        if s.interruptions_reparees >= 2 and s.souvenirs["jessy_repare"]:
-            s.arc6_score += 20
+        if reparations_totales >= 2 and a_repare:
+            s.arc6_score += 15
 
-        if controle_repetitif >= 3:
+        s.arc6_reparations = rep_arc6
+
+        if controle_repetitif >= 4:
             s.arc6_route = "theo"
         elif s.arc6_score >= s.SEUIL_JESSY:
             s.arc6_route = "jessy"
@@ -159,7 +207,6 @@ define audio.sirene = "audio/fx/prowler_sound.mp3"
 label arc_6_diplomes:
 
     $ arc6_palier()
-    $ arc6_calcule_verdict()
 
     scene black
     with fade
@@ -687,7 +734,7 @@ label arc_6_diplomes:
     systeme "Elle a maintenant un feutre noir et la veste sur les genoux. Elle ne l'a pas encore ouverte."
 
     i "Je vais faire un truc bizarre."
-    j "Tu as déjà mangé une étoile en sucre devant moi."
+    j "Tu as déjà voulu savoir si un bonbon en forme d'étoile donnait des pouvoirs."
     i "Un truc plus bizarre."
 
     $ renpy.pause(0.8, hard=True)
@@ -1097,7 +1144,7 @@ label arc_6_diplomes:
 
     $ renpy.pause(1.0, hard=True)
 
-    # Ce menu ne décide pas la route ; il colore seulement la posture de Jessy.
+    # Ce menu pèse sur le verdict (arc6_calcule_verdict) : paliers laisser/excuse/peur/theo.
     show jessy listening at char_left
     show ilona neutral at char_midright
     with dissolve
@@ -1118,6 +1165,7 @@ label arc_6_diplomes:
     menu:
 
         "La laisser continuer.":
+            $ arc6_ecoute_palier = "laisser"
             j "Vas-y. Je bouge pas."
 
             $ renpy.pause(1.0, hard=True)
@@ -1126,6 +1174,7 @@ label arc_6_diplomes:
             i "Tu vois, ça. Me laisser aller au bout. Personne fait ça non plus."
 
         "Lui demander si elle parle de Théo.":
+            $ arc6_ecoute_palier = "theo"
             show jessy neutral at char_left
             with dissolve
 
@@ -1138,6 +1187,7 @@ label arc_6_diplomes:
             i "Même maintenant, tu cherches le nom de quelqu'un d'autre dans une phrase sur moi."
 
         "S'excuser, précisément.":
+            $ arc6_ecoute_palier = "excuse"
             show jessy determined at char_left
             with dissolve
 
@@ -1153,6 +1203,7 @@ label arc_6_diplomes:
                 i "C'est la première fois que tu nommes lequel."
 
         "Dire qu'il a peur de la perdre, sans le poser sur elle.":
+            $ arc6_ecoute_palier = "peur"
             show jessy determined at char_left
             with dissolve
 
@@ -1382,8 +1433,8 @@ label arc_6_diplomes:
     # Climax. Théo attend seul dans le couloir vide. Il pose une offre concrète,
     # tangible, dangereuse parce que vraie. Jessy se tient à distance et la laisse
     # être formulée en entier avant d'intervenir.
-    # Le ton est piloté par arc6_penchant ; la route réelle a déjà été tranchée
-    # au début de l'arc. Ce que le joueur fait ici ne fait que colorer les arcs VII.
+    # Le ton est piloté par arc6_penchant ; la route réelle est calculée plus tard,
+    # dans arc_6_calcul, avec les choix de l'arc VI.
 
     scene bg arc6 corridor empty
     with fade
@@ -1721,11 +1772,11 @@ label arc_6_diplomes:
 
 
 # CALCUL DU VERDICT
-# Le verdict est calcule a l'entree de l'arc VI, avant les choix du jour.
-# Ce label ne recalcule rien : il envoie seulement vers la scene qui dit la route.
+# Le verdict est calcule ici, apres tous les choix du jour (stylo, gateau, palier, conversation).
 
 label arc_6_calcul:
 
+    $ arc6_calcule_verdict()
     jump arc_6_decision
 
 

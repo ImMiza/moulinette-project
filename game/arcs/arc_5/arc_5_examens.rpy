@@ -159,12 +159,12 @@ label arc_5_examens:
         systeme "Le gobelet de thé est là, entre les mains d'Ilona. Théo attend, détendu, comme quelqu'un qui sait qu'il a fait la bonne chose."
 
         "Demander à Ilona si elle voulait vraiment ce thé-là.":
-            # Tier D - contrôle
-            $ autonomie_ilona -= 4
-            $ confiance -= 4
-            $ influence_theo += 2
-            $ jalousie += 6
-            $ lien_jessy_ilona -= 2
+            # Tier D½
+            $ autonomie_ilona -= 2
+            $ confiance -= 2
+            $ influence_theo += 1
+            $ jalousie += 3
+            $ lien_jessy_ilona -= 1
             $ controles += 1
             $ arc5_tension_accumulee += 2
             show jessy embarrassed at char_left
@@ -182,13 +182,11 @@ label arc_5_examens:
             $ interruptions_ilona += 1
 
         "Proposer d'aller chercher autre chose, quelque chose de personnel.":
-            # Tier D - contrôle
-            $ autonomie_ilona -= 4
-            $ confiance -= 4
-            $ influence_theo += 2
-            $ jalousie += 6
-            $ lien_jessy_ilona -= 2
-            $ controles += 1
+            # Tier C+
+            $ confiance -= 3
+            $ communication -= 6
+            $ evitements += 1
+            $ pression_stream += 3
             show jessy embarrassed at char_left
             j "Tu veux autre chose ? Je peux aller chercher ce truc que tu aimes, là, avec la..."
             show ilona frustrated at char_midleft
@@ -204,11 +202,11 @@ label arc_5_examens:
 
 
         "Remercier Théo sincèrement.":
-            # Tier A - se nommer
-            $ communication += 4
-            $ confiance += 2
-            $ jalousie = max(0, jalousie - 2)
-            $ lien_jessy_ilona += 2
+            # Tier A+
+            $ confiance += 3
+            $ communication += 6
+            $ jalousie = max(0, jalousie - 3)
+            $ lien_jessy_ilona += 3
             show jessy listening at char_left
             j "Merci pour le café, Théo."
             systeme "Les mots sortent. Ils sont vrais. C'est peut-être pour ça qu'ils font un peu mal."
@@ -221,11 +219,11 @@ label arc_5_examens:
             systeme "Il n'est pas pour Jessy. Mais il existe. C'est quelque chose."
         
         "Ne rien dire. Avaler la pilule.":
-            # Tier C - évitement
-            $ communication -= 4
+            # Tier C
             $ confiance -= 2
-            $ pression_stream += 2
+            $ communication -= 4
             $ evitements += 1
+            $ pression_stream += 2
             $ arc5_tension_accumulee += 1
             systeme "Jessy prend son café. Le goût est amer. Pas seulement à cause du café."
             systeme "Il pourrait dire quelque chose. Remercier Théo. Faire une blague. N'importe quoi."
@@ -297,11 +295,11 @@ label arc_5_examens:
         systeme "Allan attend. Alexandre aussi. Même Théo, de sa table, semble écouter."
 
         "Changer de sujet. Parler des examens.":
-            # Tier C - évitement
-            $ communication -= 2
-            $ confiance -= 1
-            $ pression_stream += 1
+            # Tier C
+            $ confiance -= 2
+            $ communication -= 4
             $ evitements += 1
+            $ pression_stream += 2
             $ arc5_tension_accumulee += 1
             j "On devrait se remettre au travail. Les examens..."
             show allan silence at char_center
@@ -316,11 +314,11 @@ label arc_5_examens:
 
 
         "Dire qu'il lui fait confiance pour gérer.":
-            # Tier C - évitement : c'est un mensonge, il ne doit pas rapporter de confiance
-            $ communication -= 2
+            # Tier C½
             $ confiance -= 1
-            $ pression_stream += 1
+            $ communication -= 2
             $ evitements += 1
+            $ pression_stream += 1
             j "Je lui fais confiance. Elle gère."
             show allan doubt at char_center
             a "Tu lui fais confiance ou tu évites le sujet ?"
@@ -330,11 +328,11 @@ label arc_5_examens:
             systeme "Jessy ne répond pas. La réponse est trop claire pour être dite à voix haute."
         
         "Admettre qu'il ne lui a pas demandé parce qu'il avait peur de la réponse.":
-            # Tier A - se nommer
-            $ communication += 2
-            $ confiance += 1
-            $ jalousie = max(0, jalousie - 1)
-            $ lien_jessy_ilona += 1
+            # Tier A+
+            $ confiance += 3
+            $ communication += 6
+            $ jalousie = max(0, jalousie - 3)
+            $ lien_jessy_ilona += 3
             show jessy listening at char_left
             j "Non. Je n'ai pas demandé."
             a "Pourquoi ?"
@@ -377,7 +375,7 @@ label arc_5_examens:
     systeme "Jessy attend sous l'auvent du cinéma. Ils avaient prévu ça depuis dix jours. Un film, puis manger quelque chose. Simple. Normal."
     
     # Si bonnes conditions, Ilona vient quand même
-    if (lien_jessy_ilona >= 20 or autonomie_ilona >= 30) and confiance >= 15 and communication >= 20:
+    if (lien_jessy_ilona >= 8 or autonomie_ilona >= 15) and confiance >= 8 and communication >= 12:
         show expression arc4_ilona_winter_sprite + " fatigue" as ilona at char_right
         with dissolve
         
@@ -528,11 +526,11 @@ label arc_5_examens:
 
         "Ne pas répondre tout de suite. Attendre. Réfléchir.":
             $ arc5_sortie_annulee = "silence"
-            # Tier C - évitement
-            $ communication -= 4
-            $ confiance -= 2
-            $ pression_stream += 2
+            # Tier C½
+            $ confiance -= 1
+            $ communication -= 2
             $ evitements += 1
+            $ pression_stream += 1
             $ arc5_tension_accumulee += 2
             show jessy winter listening at char_center
             systeme "Jessy fixe l'écran. Les mots se forment dans sa tête, puis se défont."
@@ -552,7 +550,7 @@ label arc_5_examens:
 
         "« Tu es sûre que ça va ? Tu annules beaucoup ces derniers temps. »":
             $ arc5_sortie_annulee = "inquiet"
-            # Tier D - contrôle : vérifier sa parole au lieu de la croire
+            # Tier D
             $ autonomie_ilona -= 4
             $ confiance -= 4
             $ influence_theo += 2
@@ -572,13 +570,11 @@ label arc_5_examens:
 
         "« C'est la troisième fois ce mois-ci. Je commence à me demander si c'est vraiment la fatigue. »":
             $ arc5_sortie_annulee = "confronte"
-            # Tier D - contrôle
-            $ autonomie_ilona -= 4
-            $ confiance -= 4
-            $ influence_theo += 2
-            $ jalousie += 6
-            $ lien_jessy_ilona -= 2
-            $ controles += 1
+            # Tier C+
+            $ confiance -= 3
+            $ communication -= 6
+            $ evitements += 1
+            $ pression_stream += 3
             $ arc5_tension_accumulee += 3
             show jessy winter determined at char_center
             systeme "Les mots sortent. Ils sont vrais. Ils sont aussi injustes."
@@ -593,10 +589,10 @@ label arc_5_examens:
         
         "« D'accord. Repose-toi bien. Je suis là si tu as besoin. »":
             $ arc5_sortie_annulee = "accepte"
-            # Tier S - rendre l'espace
+            # Tier S
             $ autonomie_ilona += 4
-            $ communication += 2
             $ confiance += 2
+            $ communication += 2
             $ pression_stream = max(0, pression_stream - 2)
             $ remember("ilona_libre_sans_abandon")
             systeme "Les mots sont simples. Pas de reproche caché. Pas de question déguisée."
@@ -771,8 +767,25 @@ label arc_5_examens:
     menu:
         systeme "Théo attend. Allan observe. Le café est presque vide à cette heure."
         
+        "« Tant mieux qu'elle ait quelqu'un pour l'aider. »":
+            # Tier A+
+            $ confiance += 3
+            $ communication += 6
+            $ jalousie = max(0, jalousie - 3)
+            $ lien_jessy_ilona += 3
+            j "Tant mieux qu'elle ait quelqu'un pour l'aider."
+            systeme "Les mots sortent. Ils sont vrais. Ils font quand même mal à dire."
+            show expression arc4_theo_winter_sprite + " neutral" as theo at char_center
+            t "Je lui dépose les notes. Je ne reste pas."
+            j "Je sais."
+            systeme "Il ne sait pas. Mais il fait confiance. Ou il essaie."
+            show allan winter support at char_right
+            a "On devrait faire des t-shirts « Progrès émotionnel en cours »."
+            j "Ferme-la, Allan."
+            a "Avec amour."
+
         "« Elle t'a demandé à toi ? »":
-            # Tier D - contrôle
+            # Tier D
             $ autonomie_ilona -= 4
             $ confiance -= 4
             $ influence_theo += 2
@@ -795,11 +808,11 @@ label arc_5_examens:
             systeme "Jessy ne répond pas. La réponse est trop claire."
 
         "Rester silencieux. Observer Théo.":
-            # Tier C - évitement
-            $ communication -= 4
-            $ confiance -= 2
-            $ pression_stream += 2
+            # Tier C½
+            $ confiance -= 1
+            $ communication -= 2
             $ evitements += 1
+            $ pression_stream += 1
             systeme "Jessy ne dit rien. Il regarde Théo. Théo le regarde aussi."
             systeme "Quelque chose passe entre eux. Pas de l'hostilité. Pas de la complicité non plus. Quelque chose de plus compliqué."
             t "Tu veux que je lui dise quelque chose de ta part ?"
@@ -810,30 +823,13 @@ label arc_5_examens:
             t "D'accord."
             systeme "Théo n'insiste pas. C'est peut-être le pire."
 
-        "« Tant mieux qu'elle ait quelqu'un pour l'aider. »":
-            # Tier A - se nommer
-            $ communication += 4
-            $ confiance += 2
-            $ jalousie = max(0, jalousie - 2)
-            $ lien_jessy_ilona += 2
-            j "Tant mieux qu'elle ait quelqu'un pour l'aider."
-            systeme "Les mots sortent. Ils sont vrais. Ils font quand même mal à dire."
-            show expression arc4_theo_winter_sprite + " neutral" as theo at char_center
-            t "Je lui dépose les notes. Je ne reste pas."
-            j "Je sais."
-            systeme "Il ne sait pas. Mais il fait confiance. Ou il essaie."
-            show allan winter support at char_right
-            a "On devrait faire des t-shirts « Progrès émotionnel en cours »."
-            j "Ferme-la, Allan."
-            a "Avec amour."
-
         "« Tu passes beaucoup de temps avec elle ces derniers temps. »":
-            # Tier D - contrôle
-            $ autonomie_ilona -= 4
-            $ confiance -= 4
-            $ influence_theo += 2
-            $ jalousie += 6
-            $ lien_jessy_ilona -= 2
+            # Tier D½
+            $ autonomie_ilona -= 2
+            $ confiance -= 2
+            $ influence_theo += 1
+            $ jalousie += 3
+            $ lien_jessy_ilona -= 1
             $ controles += 1
             $ arc5_tension_accumulee += 2
             $ arc5_allan_parti_cafe = True
@@ -1007,96 +1003,13 @@ label arc_5_scene_3:
     menu:
         systeme "Théo attend. Sa proposition est raisonnable. Peut-être trop."
 
-        "Accepter partiellement. Certaines choses peuvent être gérées.":
-            $ arc5_theo_proposition = "partiel"
-            # Tier D - contrôle : décider du cadre de vie d'Ilona sans elle
-            $ autonomie_ilona -= 4
-            $ confiance -= 4
-            $ influence_theo += 2
-            $ jalousie += 6
-            $ lien_jessy_ilona -= 2
-            $ controles += 1
-            j "Les notes, peut-être. Le reste, non."
-            show theo reassuring at char_right
-            t "Les notes, c'est déjà bien."
-            show jessy determined at char_left
-            j "Mais on lui demande avant. Ensemble."
-            t "Bien sûr."
-            systeme "Le « bien sûr » est trop rapide. Trop lisse."
-            systeme "Jessy se demande s'il vient de céder quelque chose d'important."
-            if arc4_5_theo_proposition == "gestion_stream":
-                $ pression_stream += 1
-                systeme "Et il se demande si « les notes » ne sont pas seulement le premier étage d'une aide plus grande, plus douce, plus difficile à refuser."
-            j "Et Théo ?"
-            t "Oui ?"
-            j "Si elle dit non, c'est non. Pas « non pour l'instant ». Non."
-            systeme "Théo hoche la tête. Mais quelque chose dans ses yeux dit qu'il entend autre chose."
-
-        "Accepter. Laisser Théo gérer.":
-            $ arc5_theo_proposition = "laisse"
-            # Tier D - contrôle : déléguer à Théo le droit de décider pour elle
-            $ autonomie_ilona -= 4
-            $ confiance -= 4
-            $ influence_theo += 4
-            $ jalousie += 6
-            $ lien_jessy_ilona -= 2
-            $ pression_stream += 2
-            $ controles += 1
-            $ arc5_theo_dans_maison = True
-            show jessy listening at char_left
-            j "Fais ce que tu veux."
-            show theo neutral at char_right
-            t "Tu es sûr ?"
-            j "Si ça peut l'aider."
-            systeme "Jessy sait que ce n'est pas la bonne réponse. Mais il est fatigué aussi."
-            systeme "Fatigué de surveiller. De s'inquiéter. De mesurer chaque geste de Théo."
-            t "D'accord. Je gère."
-            if arc4_5_theo_proposition == "gestion_stream":
-                $ pression_stream += 1
-                t "Pour les cours. Pour le stream aussi, si elle veut continuer à en parler."
-                systeme "Jessy hoche la tête trop tard. Le projet d'Ilona vient de changer de mains sans qu'elle soit dans la pièce."
-            systeme "Le « je gère » reste dans l'air comme une promesse ou une menace."
-            systeme "Jessy ne sait pas encore laquelle."
-
-        
-        "Refuser net. Ce n'est pas à eux de décider pour elle.":
-            $ arc5_theo_proposition = "refuse"
-            # Tier S - rendre l'espace
-            $ autonomie_ilona += 4
-            $ communication += 2
-            $ confiance += 2
-            $ influence_theo = max(0, influence_theo - 2)
-            $ pression_stream = max(0, pression_stream - 2)
-            $ jugement_laplage += 1
-            show jessy determined at char_left
-            j "Non."
-            show theo disappointed at char_right
-            t "Non ?"
-            j "Ce n'est pas à moi de décider ce qu'elle peut porter. Et ce n'est pas à toi non plus."
-            show theo defensive at char_right
-            t "Je n'essaie pas de décider. J'essaie d'aider."
-            j "Alors propose-lui directement. Sans passer par moi. Sans stratégie."
-            systeme "Le mot « stratégie » fait mouche. Théo cille."
-            t "Ce n'est pas une stratégie."
-            j "Alors c'est quoi ?"
-            systeme "Silence."
-            t "C'est... de l'efficacité."
-            j "C'est la même chose avec un meilleur emballage."
-            if arc4_5_ilona_reaction == "directe":
-                j "Et je crois qu'Ilona t'a déjà posé une version de cette question."
-                systeme "Théo ne répond pas. Cette fois, son silence n'a rien de rassurant."
-            systeme "Théo se lève."
-            t "Tu te trompes sur moi, Jessy."
-            j "Peut-être. Mais je préfère me tromper que décider à sa place."
-
         "Demander pourquoi il ne propose pas à Ilona directement.":
             $ arc5_theo_proposition = "questionne"
-            # Tier S - rendre l'espace : renvoyer la question à la personne concernée
-            $ autonomie_ilona += 4
-            $ communication += 2
-            $ confiance += 2
-            $ influence_theo = max(0, influence_theo - 1)
-            $ pression_stream = max(0, pression_stream - 2)
+            # Tier A+
+            $ confiance += 3
+            $ communication += 6
+            $ jalousie = max(0, jalousie - 3)
+            $ lien_jessy_ilona += 3
             show jessy determined at char_left
             j "Pourquoi tu ne lui proposes pas directement ?"
             show theo innocent at char_right
@@ -1120,6 +1033,84 @@ label arc_5_scene_3:
             j "C'est tout ?"
             t "C'est tout."
             systeme "Jessy ne le croit pas. Mais il ne peut pas prouver le contraire."
+        "Refuser net. Ce n'est pas à eux de décider pour elle.":
+            $ arc5_theo_proposition = "refuse"
+            # Tier S
+            $ autonomie_ilona += 4
+            $ confiance += 2
+            $ communication += 2
+            $ pression_stream = max(0, pression_stream - 2)
+            $ jugement_laplage += 1
+            show jessy determined at char_left
+            j "Non."
+            show theo disappointed at char_right
+            t "Non ?"
+            j "Ce n'est pas à moi de décider ce qu'elle peut porter. Et ce n'est pas à toi non plus."
+            show theo defensive at char_right
+            t "Je n'essaie pas de décider. J'essaie d'aider."
+            j "Alors propose-lui directement. Sans passer par moi. Sans stratégie."
+            systeme "Le mot « stratégie » fait mouche. Théo cille."
+            t "Ce n'est pas une stratégie."
+            j "Alors c'est quoi ?"
+            systeme "Silence."
+            t "C'est... de l'efficacité."
+            j "C'est la même chose avec un meilleur emballage."
+            if arc4_5_ilona_reaction == "directe":
+                j "Et je crois qu'Ilona t'a déjà posé une version de cette question."
+                systeme "Théo ne répond pas. Cette fois, son silence n'a rien de rassurant."
+            systeme "Théo se lève."
+            t "Tu te trompes sur moi, Jessy."
+            j "Peut-être. Mais je préfère me tromper que décider à sa place."
+
+        "Accepter. Laisser Théo gérer.":
+            $ arc5_theo_proposition = "laisse"
+            # Tier C+
+            $ confiance -= 3
+            $ communication -= 6
+            $ evitements += 1
+            $ pression_stream += 3
+            $ arc5_theo_dans_maison = True
+            show jessy listening at char_left
+            j "Fais ce que tu veux."
+            show theo neutral at char_right
+            t "Tu es sûr ?"
+            j "Si ça peut l'aider."
+            systeme "Jessy sait que ce n'est pas la bonne réponse. Mais il est fatigué aussi."
+            systeme "Fatigué de surveiller. De s'inquiéter. De mesurer chaque geste de Théo."
+            t "D'accord. Je gère."
+            if arc4_5_theo_proposition == "gestion_stream":
+                $ pression_stream += 1
+                t "Pour les cours. Pour le stream aussi, si elle veut continuer à en parler."
+                systeme "Jessy hoche la tête trop tard. Le projet d'Ilona vient de changer de mains sans qu'elle soit dans la pièce."
+            systeme "Le « je gère » reste dans l'air comme une promesse ou une menace."
+            systeme "Jessy ne sait pas encore laquelle."
+
+        
+        "Accepter partiellement. Certaines choses peuvent être gérées.":
+            $ arc5_theo_proposition = "partiel"
+            # Tier Dm
+            $ autonomie_ilona -= 3
+            $ confiance -= 3
+            $ influence_theo += 1
+            $ jalousie += 4
+            $ lien_jessy_ilona -= 2
+            $ controles += 1
+            j "Les notes, peut-être. Le reste, non."
+            show theo reassuring at char_right
+            t "Les notes, c'est déjà bien."
+            show jessy determined at char_left
+            j "Mais on lui demande avant. Ensemble."
+            t "Bien sûr."
+            systeme "Le « bien sûr » est trop rapide. Trop lisse."
+            systeme "Jessy se demande s'il vient de céder quelque chose d'important."
+            if arc4_5_theo_proposition == "gestion_stream":
+                $ pression_stream += 1
+                systeme "Et il se demande si « les notes » ne sont pas seulement le premier étage d'une aide plus grande, plus douce, plus difficile à refuser."
+            j "Et Théo ?"
+            t "Oui ?"
+            j "Si elle dit non, c'est non. Pas « non pour l'instant ». Non."
+            systeme "Théo hoche la tête. Mais quelque chose dans ses yeux dit qu'il entend autre chose."
+
     hide theo
     hide jessy
     with dissolve
@@ -1275,7 +1266,7 @@ label arc_5_scene_3:
         i "Tu sais très bien de quoi je parle."
 
     # L'offre d'Ilona reflète l'état de leur relation avant la réaction de Jessy.
-    if lien_jessy_ilona >= 20 and confiance >= 15:
+    if lien_jessy_ilona >= 14 and confiance >= 10:
         $ arc5_valentin_offre = "ambigu"
         systeme "Ilona sort une petite boîte de son sac. À l'intérieur, les chocolats ont la forme de blocs Minecraft."
         i "Je les ai vus et j'ai pensé à toi."
@@ -1300,7 +1291,7 @@ label arc_5_scene_3:
             "Lui demander ce qu'elle veut que ce geste signifie.":
                 $ arc5_valentin_choix = "demande"
 
-    elif lien_jessy_ilona >= 10 and confiance >= 8:
+    elif lien_jessy_ilona >= 8 and confiance >= 5:
         $ arc5_valentin_offre = "amitie"
         show ilona determined at char_right
         systeme "Ilona sort une petite boîte de chocolats de son sac et la tend à Jessy."
@@ -1758,13 +1749,43 @@ label arc_5_scene_3:
     menu:
         systeme "Elle attend. Le train suivant passera dans huit minutes. Il a huit minutes pour trouver les mots."
 
+        "« J'ai peur. Et ma confiance tremble parfois. Les deux sont vrais. »" if arc5_etat_relation == "proche":
+            $ arc5_question_reponse = "honnete"
+            $ remember("jessy_nomme_sa_peur")
+            $ communication += 6
+            $ confiance += 3
+            $ jalousie = max(0, jalousie - 3)
+            $ lien_jessy_ilona += 3
+            $ jugement_laplage += 2
+            show jessy winter listening at char_left
+            play music audio.truth volume 0.7 loop fadeout 1.5 fadein 3.0
+            j "J'ai peur."
+            systeme "Les mots sortent lentement."
+            j "Et ma confiance tremble parfois. Quand tu parles avec Théo. Quand tu annules. Quand je ne comprends pas ce que tu veux."
+            show expression arc4_ilona_winter_sprite + " neutral" as ilona at char_right
+            systeme "Elle l'écoute. Elle ne l'interrompt pas."
+            j "Ces doutes existent encore. Mais je ne veux plus que ce soit à toi de les faire taire."
+            i "Donc tu ne me fais pas toujours confiance ?"
+            j "Pas toujours. Pas parfaitement. Mais je veux apprendre à demander au lieu de décider à ta place."
+            systeme "Le silence dure longtemps."
+            show expression arc4_ilona_winter_sprite + " smile" as ilona at char_right
+            i "Merci."
+            j "Merci de quoi ?"
+            i "De ne pas avoir transformé tes efforts en promesse. Maintenant, je sais où ça tremble encore."
+
+        "« J'ai peur. Et je ne sais pas si je te fais confiance. Les deux sont vrais. »" if arc5_etat_relation != "proche":
+            $ arc5_question_reponse = "honnete"
+            $ remember("jessy_nomme_sa_peur")
+            # Tier A+
+            $ confiance += 3
         "« J'ai peur. Mais ma peur ne devrait pas devenir ton problème. »":
             $ arc5_question_reponse = "responsable"
             $ remember("jessy_nomme_sa_peur")
-            $ autonomie_ilona += 6
-            $ communication += 3
-            $ confiance += 3
-            $ pression_stream = max(0, pression_stream - 3)
+            # Tier S
+            $ autonomie_ilona += 4
+            $ confiance += 2
+            $ communication += 2
+            $ pression_stream = max(0, pression_stream - 2)
             show jessy winter listening at char_left
             if arc5_etat_relation == "proche":
                 play music audio.truth volume 0.7 loop fadeout 1.5 fadein 3.0
@@ -1825,11 +1846,12 @@ label arc_5_scene_3:
 
         "« Bien sûr que je te fais confiance. C'est Théo le problème. »":
             $ arc5_question_reponse = "theo"
-            $ autonomie_ilona -= 6
-            $ confiance -= 6
-            $ influence_theo += 3
-            $ jalousie += 9
-            $ lien_jessy_ilona -= 3
+            # Tier D
+            $ autonomie_ilona -= 4
+            $ confiance -= 4
+            $ influence_theo += 2
+            $ jalousie += 6
+            $ lien_jessy_ilona -= 2
             $ controles += 1
             $ remember("theo_utilise_une_verite")
             show jessy winter neutral at char_left
@@ -1856,10 +1878,11 @@ label arc_5_scene_3:
 
         "« Je ne sais pas. J'ai besoin de temps pour réfléchir. »":
             $ arc5_question_reponse = "temps"
-            $ communication -= 6
+            # Tier C+
             $ confiance -= 3
-            $ pression_stream += 3
+            $ communication -= 6
             $ evitements += 1
+            $ pression_stream += 3
             if arc5_etat_relation != "distant":
                 show jessy winter listening at char_left
                 j "Je ne sais pas comment répondre."
@@ -1891,35 +1914,7 @@ label arc_5_scene_3:
                 systeme "Jessy reste sur le quai."
 
         
-        "« J'ai peur. Et ma confiance tremble parfois. Les deux sont vrais. »" if arc5_etat_relation == "proche":
-            $ arc5_question_reponse = "honnete"
-            $ remember("jessy_nomme_sa_peur")
             $ communication += 6
-            $ confiance += 3
-            $ jalousie = max(0, jalousie - 3)
-            $ lien_jessy_ilona += 3
-            $ jugement_laplage += 2
-            show jessy winter listening at char_left
-            play music audio.truth volume 0.7 loop fadeout 1.5 fadein 3.0
-            j "J'ai peur."
-            systeme "Les mots sortent lentement."
-            j "Et ma confiance tremble parfois. Quand tu parles avec Théo. Quand tu annules. Quand je ne comprends pas ce que tu veux."
-            show expression arc4_ilona_winter_sprite + " neutral" as ilona at char_right
-            systeme "Elle l'écoute. Elle ne l'interrompt pas."
-            j "Ces doutes existent encore. Mais je ne veux plus que ce soit à toi de les faire taire."
-            i "Donc tu ne me fais pas toujours confiance ?"
-            j "Pas toujours. Pas parfaitement. Mais je veux apprendre à demander au lieu de décider à ta place."
-            systeme "Le silence dure longtemps."
-            show expression arc4_ilona_winter_sprite + " smile" as ilona at char_right
-            i "Merci."
-            j "Merci de quoi ?"
-            i "De ne pas avoir transformé tes efforts en promesse. Maintenant, je sais où ça tremble encore."
-
-        "« J'ai peur. Et je ne sais pas si je te fais confiance. Les deux sont vrais. »" if arc5_etat_relation != "proche":
-            $ arc5_question_reponse = "honnete"
-            $ remember("jessy_nomme_sa_peur")
-            $ communication += 6
-            $ confiance += 3
             $ jalousie = max(0, jalousie - 3)
             $ lien_jessy_ilona += 3
             $ jugement_laplage += 2
@@ -2144,10 +2139,13 @@ label arc_5_scene_3:
 
         "Tenter de réparer avec un grand geste. Parce qu'il ne sait pas faire autrement.":
             $ arc5_white_day_reponse = "grand_geste"
-            $ communication -= 4
+            # Tier D½
+            $ autonomie_ilona -= 2
             $ confiance -= 2
-            $ pression_stream += 2
-            $ evitements += 1
+            $ influence_theo += 1
+            $ jalousie += 3
+            $ lien_jessy_ilona -= 1
+            $ controles += 1
             show jessy determined at char_left
             play music audio.sadPiano volume 0.7 loop fadeout 1.0 fadein 5.0
             systeme "Jessy sort quelque chose de son sac. C'est emballé. C'est gros."
@@ -2176,9 +2174,10 @@ label arc_5_scene_3:
         
         "Lui offrir de l'espace. Vraiment. Sans condition.":
             $ arc5_white_day_reponse = "espace"
+            # Tier S
             $ autonomie_ilona += 4
-            $ communication += 2
             $ confiance += 2
+            $ communication += 2
             $ pression_stream = max(0, pression_stream - 2)
             $ remember("ilona_libre_sans_abandon")
             show jessy determined at char_left
@@ -2215,10 +2214,11 @@ label arc_5_scene_3:
 
         "Lui poser la question en retour. Parce qu'il a le droit de savoir aussi.":
             $ arc5_white_day_reponse = "retour"
-            $ communication += 4
-            $ confiance += 2
-            $ jalousie = max(0, jalousie - 2)
-            $ lien_jessy_ilona += 2
+            # Tier A½
+            $ confiance += 1
+            $ communication += 2
+            $ jalousie = max(0, jalousie - 1)
+            $ lien_jessy_ilona += 1
             if arc5_question_reponse == "honnete" or arc5_question_reponse == "responsable":
                 $ confiance += 2
                 j "Je peux te poser une question aussi ?"
@@ -2252,10 +2252,11 @@ label arc_5_scene_3:
 
         "Lui dire ce qu'il a compris. Sans cadeau. Avec des mots.":
             $ arc5_white_day_reponse = "mots"
-            $ communication += 4
-            $ confiance += 2
-            $ jalousie = max(0, jalousie - 2)
-            $ lien_jessy_ilona += 2
+            # Tier A+
+            $ confiance += 3
+            $ communication += 6
+            $ jalousie = max(0, jalousie - 3)
+            $ lien_jessy_ilona += 3
             play music audio.love volume 0.7 fadeout 1.0 fadein 5.0
             show jessy determined at char_left
             j "J'ai quelque chose à te dire. Pas un cadeau. Des mots."

@@ -405,8 +405,11 @@ label start:
 #   score max theorique  572   (que du tier S, lien 18)
 #   run "premiere option" 246  (lien 46)
 #   run "derniere option" -395
-#   parties aleatoires    mediane -104, p95 92
-define SEUIL_JESSY = 180     # sous ce score -> arc_7_theo
+#   parties aleatoires    mediane -104, p95 92 (formule d'origine)
+# Formule du verdict assouplie + bonus des choix de l'arc 6 (arc6_calcule_verdict,
+# appele dans arc_6_calcul) : sim 36 menus, profil "p" = proba de choisir la
+# meilleure option sinon aleatoire -> Jessy ~35% a p=.25, ~61% a p=.4, ~87% a p=.5.
+define SEUIL_JESSY = 220     # sous ce score -> arc_7_theo
 
 # Seuils de etat_relation() : conditionnent le TON des scenes des arcs 5 et 6,
 # pas la route finale. Cales sur les parcours de reference, mesures deux fois

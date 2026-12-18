@@ -219,35 +219,13 @@ label arc_3_rentree:
     menu:
         "La rumeur vient de tomber devant Ilona, Jessy et Théo."
 
-        "Regarder Ilona d'abord.":
-            $ arc3_reaction_rumeur = "demander_ilona"
-            $ autonomie_ilona += 4
-            $ communication += 2
-            $ confiance += 2
-            $ ilona_peut_finir_ses_phrases += 1
-            $ pression_stream = max(0, pression_stream - 2)
-            systeme "Jessy se tourne vers Ilona. Pas vers les élèves."
-            show jessy festival listening at char_left
-            j "Tu veux que je dise quelque chose ?"
-            show ilona festival determined at char_center
-            systeme "Ilona serre le panneau dans ses mains."
-            i "Non."
-            i "Ils veulent une réaction. Je refuse de leur donner."
-            systeme "Jessy hoche la tête. Ça lui coûte. Sa mâchoire travaille. Mais il se tait."
-            systeme "Théo observe la scène. Il note que Jessy a écouté."
-            t "Bonne décision."
-            systeme "Ilona tourne la tête vers Théo."
-            show ilona festival frustrated at char_center
-            i "Je n'ai pas demandé ton avis."
-            systeme "Théo cligne des yeux. Surpris. Puis il baisse le regard vers son pinceau."
-            t "Pardon."
-
         "Se taire et laisser passer.":
             $ arc3_reaction_rumeur = "silence_paralysie"
-            $ communication -= 4
-            $ confiance -= 2
-            $ pression_stream += 2
+            # Tier C+
+            $ confiance -= 3
+            $ communication -= 6
             $ evitements += 1
+            $ pression_stream += 3
             show jessy festival embarrassed at char_left
             systeme "Jessy baisse les yeux sur les menus."
             systeme "Il pourrait parler. Il devrait peut-être."
@@ -258,6 +236,7 @@ label arc_3_rentree:
 
         "Défendre Ilona immédiatement.":
             $ arc3_reaction_rumeur = "defendre_immediat"
+            # Tier D
             $ autonomie_ilona -= 4
             $ confiance -= 4
             $ influence_theo += 2
@@ -281,6 +260,7 @@ label arc_3_rentree:
 
         "Faire une blague pour désamorcer.":
             $ arc3_reaction_rumeur = "blague_desarm"
+            # Tier J4
             $ lien_jessy_ilona += 4
             show jessy festival embarrassed at char_left
             j "Techniquement, je suis surtout en train d'hésiter entre fuir et m'enterrer sous les menus."
@@ -290,6 +270,30 @@ label arc_3_rentree:
             j "Validé."
             systeme "La blague a marché. Mais Jessy voit bien qu'Ilona sourit un peu trop fort."
             systeme "Ils viennent d'éviter la confrontation. Pas la blessure."
+        "Regarder Ilona d'abord.":
+            $ arc3_reaction_rumeur = "demander_ilona"
+            # Tier Sf
+            $ autonomie_ilona += 4
+            $ confiance += 2
+            $ communication += 2
+            $ pression_stream = max(0, pression_stream - 2)
+            $ ilona_peut_finir_ses_phrases += 1
+            systeme "Jessy se tourne vers Ilona. Pas vers les élèves."
+            show jessy festival listening at char_left
+            j "Tu veux que je dise quelque chose ?"
+            show ilona festival determined at char_center
+            systeme "Ilona serre le panneau dans ses mains."
+            i "Non."
+            i "Ils veulent une réaction. Je refuse de leur donner."
+            systeme "Jessy hoche la tête. Ça lui coûte. Sa mâchoire travaille. Mais il se tait."
+            systeme "Théo observe la scène. Il note que Jessy a écouté."
+            t "Bonne décision."
+            systeme "Ilona tourne la tête vers Théo."
+            show ilona festival frustrated at char_center
+            i "Je n'ai pas demandé ton avis."
+            systeme "Théo cligne des yeux. Surpris. Puis il baisse le regard vers son pinceau."
+            t "Pardon."
+
     show ilona festival fatigue at char_center
     systeme "Théo reprend le pinceau. Son regard reste sur Ilona."
     t "Ils sont bêtes."
@@ -386,8 +390,9 @@ label arc_3_rentree:
 
         "Annoncer qu'il a besoin d'air, et revenir.":
             $ arc3_aide_stand = "distance_honnete"
-            $ communication += 4
+            # Tier A
             $ confiance += 2
+            $ communication += 4
             $ jalousie = max(0, jalousie - 2)
             $ lien_jessy_ilona += 2
             $ remember("jessy_nomme_sa_peur")
@@ -405,9 +410,10 @@ label arc_3_rentree:
 
         "Aider sans se mettre au centre.":
             $ arc3_aide_stand = "aider_retrait"
+            # Tier S
             $ autonomie_ilona += 4
-            $ communication += 2
             $ confiance += 2
+            $ communication += 2
             $ pression_stream = max(0, pression_stream - 2)
             j "Dis-moi où tu as besoin de moi."
             show ilona festival smile at char_midleft
@@ -419,10 +425,11 @@ label arc_3_rentree:
 
         "Demander franchement ce qu'elle ressent.":
             $ arc3_aide_stand = "demande_directe"
-            $ autonomie_ilona += 4
-            $ communication += 2
-            $ confiance += 2
-            $ pression_stream = max(0, pression_stream - 2)
+            # Tier C+
+            $ confiance -= 3
+            $ communication -= 6
+            $ evitements += 1
+            $ pression_stream += 3
             show jessy festival determined at char_left
             j "J'ai l'impression de te perdre dans une pièce où je suis juste à côté de toi."
             systeme "Théo s'écarte légèrement. Ilona pose son panneau."
@@ -438,6 +445,7 @@ label arc_3_rentree:
 
         "Faire une blague acide pour cacher sa blessure.":
             $ arc3_aide_stand = "blague_defense"
+            # Tier D
             $ autonomie_ilona -= 4
             $ confiance -= 4
             $ influence_theo += 2
@@ -632,10 +640,11 @@ label arc_3_rentree:
         "Théo vient de toucher juste, et Jessy le sait."
 
         "Se taire pour ne pas exploser.":
-            $ communication -= 4
-            $ confiance -= 2
-            $ pression_stream += 2
+            # Tier C+
+            $ confiance -= 3
+            $ communication -= 6
             $ evitements += 1
+            $ pression_stream += 3
             show jessy festival embarrassed at char_left
             systeme "Jessy serre la mâchoire."
             systeme "Il pourrait répondre. Il a même trois phrases prêtes, toutes trop violentes, toutes un peu vraies."
@@ -655,8 +664,9 @@ label arc_3_rentree:
             systeme "Le silence ne protège personne. Il laisse juste Théo remplir le vide."
 
         "Admettre la blessure sans baisser les yeux.":
-            $ communication += 4
+            # Tier A
             $ confiance += 2
+            $ communication += 4
             $ jalousie = max(0, jalousie - 2)
             $ lien_jessy_ilona += 2
             show jessy festival determined at char_left
@@ -670,11 +680,12 @@ label arc_3_rentree:
             systeme "Le visage de Théo ne change presque pas. Ses doigts, eux, se referment sur le bord de la table."
 
         "Refuser le duel, mais pas la colère.":
+            # Tier Sf
             $ autonomie_ilona += 4
-            $ communication += 2
             $ confiance += 2
-            $ ilona_peut_finir_ses_phrases += 1
+            $ communication += 2
             $ pression_stream = max(0, pression_stream - 2)
+            $ ilona_peut_finir_ses_phrases += 1
             show jessy festival determined at char_left
             j "J'ai envie de te répondre."
             j "J'ai très envie."
@@ -686,6 +697,7 @@ label arc_3_rentree:
 
 
         "Lui rentrer dedans.":
+            # Tier D
             $ autonomie_ilona -= 4
             $ confiance -= 4
             $ influence_theo += 2
@@ -800,30 +812,13 @@ label arc_3_rentree:
     menu:
         "Ilona vient de lâcher une vérité désordonnée, presque trop intime pour le couloir."
 
-        "Lui dire qu'il l'aime trop pour faire semblant.":
-            $ arc3_reaction_laplage = "demander_besoin"
-            $ communication += 4
-            $ confiance += 2
-            $ ilona_peut_finir_ses_phrases += 1
-            $ jalousie = max(0, jalousie - 2)
-            $ lien_jessy_ilona += 2
-            show jessy festival determined at char_left
-            j "Je ne peux pas faire semblant que ça ne me tue pas un peu."
-            j "Quand tu ris avec lui, quand il voit ce que je rate, quand tu reviens avec cet air que je ne sais plus lire..."
-            j "Je déteste ça."
-            j "Mais je t'aime assez pour ne pas transformer cette haine en laisse."
-            show ilona festival smile at char_right
-            i "C'est la première phrase honnête qui ne me demande pas de te sauver."
-            j "Je ne sais pas si je vais réussir tout le temps."
-            i "Je ne te demande pas d'être parfait."
-            i "Je te demande de ne pas me punir parce que tu as peur."
-
         "S'excuser sans se rendre petit.":
             $ arc3_reaction_laplage = "excuse_precise"
-            $ communication += 4
-            $ confiance += 2
-            $ jalousie = max(0, jalousie - 2)
-            $ lien_jessy_ilona += 2
+            # Tier A+
+            $ confiance += 3
+            $ communication += 6
+            $ jalousie = max(0, jalousie - 3)
+            $ lien_jessy_ilona += 3
             if arc3_aide_stand == "blague_defense" or arc3_reaction_rumeur == "blague_desarm":
                 $ remember("jessy_repare")
             if interruptions_ilona > interruptions_reconnues:
@@ -841,8 +836,42 @@ label arc_3_rentree:
             j "Mérité."
             i "Un peu."
 
+        "Promettre que Théo ne compte pas.":
+            $ arc3_reaction_laplage = "promesse_theo"
+            # Tier C+
+            $ confiance -= 3
+            $ communication -= 6
+            $ evitements += 1
+            $ pression_stream += 3
+            show jessy festival embarrassed at char_left
+            j "Théo ne compte pas. Je te le promets."
+            show ilona festival frustrated at char_right
+            i "Tu ne peux pas promettre ça à ma place."
+            j "Je voulais dire que je te fais confiance."
+            i "Non."
+            i "Tu voulais que je dise que rien ne tremble."
+            i "Et je ne peux pas te donner ça juste pour que tu respires."
+        "Lui dire qu'il l'aime trop pour faire semblant.":
+            $ arc3_reaction_laplage = "demander_besoin"
+            # Tier S
+            $ autonomie_ilona += 4
+            $ confiance += 2
+            $ communication += 2
+            $ pression_stream = max(0, pression_stream - 2)
+            show jessy festival determined at char_left
+            j "Je ne peux pas faire semblant que ça ne me tue pas un peu."
+            j "Quand tu ris avec lui, quand il voit ce que je rate, quand tu reviens avec cet air que je ne sais plus lire..."
+            j "Je déteste ça."
+            j "Mais je t'aime assez pour ne pas transformer cette haine en laisse."
+            show ilona festival smile at char_right
+            i "C'est la première phrase honnête qui ne me demande pas de te sauver."
+            j "Je ne sais pas si je vais réussir tout le temps."
+            i "Je ne te demande pas d'être parfait."
+            i "Je te demande de ne pas me punir parce que tu as peur."
+
         "Demander une réponse sur ses sentiments.":
             $ arc3_reaction_laplage = "demande_reponse"
+            # Tier D
             $ autonomie_ilona -= 4
             $ confiance -= 4
             $ influence_theo += 2
@@ -862,20 +891,6 @@ label arc_3_rentree:
             i "Là ? Oui."
 
 
-        "Promettre que Théo ne compte pas.":
-            $ arc3_reaction_laplage = "promesse_theo"
-            $ communication -= 4
-            $ confiance -= 2
-            $ pression_stream += 2
-            $ evitements += 1
-            show jessy festival embarrassed at char_left
-            j "Théo ne compte pas. Je te le promets."
-            show ilona festival frustrated at char_right
-            i "Tu ne peux pas promettre ça à ma place."
-            j "Je voulais dire que je te fais confiance."
-            i "Non."
-            i "Tu voulais que je dise que rien ne tremble."
-            i "Et je ne peux pas te donner ça juste pour que tu respires."
     if arc3_reaction_laplage == "demander_besoin":
         show ilona festival neutral at char_right
         systeme "Ilona baisse les yeux sur les serviettes qu'elle serre encore contre elle."

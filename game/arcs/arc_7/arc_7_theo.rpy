@@ -1,6 +1,6 @@
 # ARC VII - ROUTE THÉO
 # Mapping depuis arc 6 :
-#   controle_repetitif >= 3         -> entrée forcée ici
+#   controle_repetitif >= 4         -> entrée forcée ici
 #   arc6_score < SEUIL_JESSY        -> entrée ici
 #   confidences_laplage >= 3        -> sortie Laplage possible si influence basse
 #   influence_theo                  -> poids de la route Théo
@@ -75,7 +75,7 @@ image theo tokyo reassuring = speaker_sprite("theo", "images/personnages/Theo/To
 
 label arc_7_theo:
     $ derniere_route = "Route Théo"
-    $ controle_repetitif = interruptions_ilona - interruptions_reparees
+    $ controle_repetitif = interruptions_ilona - interruptions_reparees - arc6_reparations
 
     scene black
     with fade
@@ -83,7 +83,7 @@ label arc_7_theo:
     centered "ARC 7 : LE MONDE APRÈS LE DÉPART"
 
     # Rappel lisible du point de bascule de l'arc 6, sans afficher de jauge.
-    if controle_repetitif >= 3:
+    if controle_repetitif >= 4:
         systeme "À la fin du diplôme, ce ne sont pas les grandes erreurs qui ont tranché. Ce sont les petites coupures répétées."
     elif arc6_score < SEUIL_JESSY:
         systeme "À la fin du diplôme, il n'y avait pas assez d'espace autour d'Ilona pour qu'elle reste sans se réduire."
@@ -1254,10 +1254,15 @@ label arc_7_theo:
     hide ilona
     hide theo
     with dissolve
-    scene bg arc7 tokyo house night
+    scene bg arc7 tokyo house night nolight
     with fade
 
-    systeme "Quand ils entrent dans la pièce commune, la maison est éteinte et trop calme. Ilona pose son téléphone près du carnet de planning. Théo rallume la cuisine."
+    systeme "Ils rentrent. Le salon est dans le noir, l'appartement trop calme."
+
+    scene bg arc7 tokyo house night
+    with dissolve
+
+    systeme "Théo allume le salon. Ilona pose son téléphone près du carnet de planning."
 
     show ilona short sad_alt at char_left
     show theo tokyo neutral at char_right

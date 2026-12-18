@@ -241,46 +241,15 @@ label arc_4_noel:
     menu:
         "Alexandre attend. La miniature pèse dans le sac de Jessy. Il doit décider ce qu'elle porte."
 
-        "Préparer un aveu pour accompagner la miniature.":
-            $ arc4_cadeau_jessy = "miniature_aveu"
-            $ communication += 4
-            $ confiance += 2
-            $ jalousie = max(0, jalousie - 2)
-            $ lien_jessy_ilona += 2
-            $ remember("maison_respectee")
-            show jessy winter determined at char_right
-            j "Je vais lui donner. Mais je vais aussi lui dire que je sais que ça veut trop dire."
-            x "Tu vas offrir un cadeau avec un avertissement ?"
-            j "Oui. Parce que je refuse de faire comme si c'était juste un objet mignon."
-            x "C'est honnête. C'est aussi un peu flippant."
-            j "Tout est flippant ce soir."
-            show alex winter support at char_left
-            systeme "Alexandre acquiesce. Il ne peut pas le contredire."
-
-
-        "Prévoir de lui offrir la miniature comme un souvenir, avec ses erreurs.":
-            $ arc4_cadeau_jessy = "miniature_souvenir"
-            $ communication += 4
-            $ confiance += 2
-            $ jalousie = max(0, jalousie - 2)
-            $ lien_jessy_ilona += 2
-            $ remember("maison_respectee")
-            show jessy winter determined at char_right
-            j "Je vais lui offrir ce qu'on a construit. Avec le couloir inutile. Avec la pièce cassée."
-            x "Donc un souvenir, pas une promesse."
-            j "Oui. Mais j'ai quand même peur qu'elle voie une promesse."
-            x "Elle verra ce qu'elle verra. Tu ne peux pas contrôler ça."
-            j "C'est ça qui me terrifie."
-            show alex winter support at char_left
-            systeme "Alexandre regarde la boîte. Il ne dit pas que c'est une bonne idée. Il ne dit pas que c'est une mauvaise."
-            x "Au moins, c'est honnête."
-
         "Paniquer et acheter un cadeau neutre à la place.":
             $ arc4_cadeau_jessy = "cadeau_couteux"
-            $ communication -= 4
-            $ confiance -= 2
-            $ pression_stream += 2
-            $ evitements += 1
+            # Tier D
+            $ autonomie_ilona -= 4
+            $ confiance -= 4
+            $ influence_theo += 2
+            $ jalousie += 6
+            $ lien_jessy_ilona -= 2
+            $ controles += 1
             show alex winter concerned at char_left
             systeme "Jessy range la miniature au fond de son sac. Trop fort. Comme pour l'étouffer."
             j "Je vais prendre autre chose."
@@ -292,8 +261,27 @@ label arc_4_noel:
             systeme "Jessy achète une écharpe. Belle. Chère. Vide."
             systeme "Alexandre ne dit rien. Son silence pèse plus lourd que le prix du cadeau."
 
+        "Prévoir de lui offrir la miniature comme un souvenir, avec ses erreurs.":
+            $ arc4_cadeau_jessy = "miniature_souvenir"
+            # Tier A½
+            $ confiance += 1
+            $ communication += 2
+            $ jalousie = max(0, jalousie - 1)
+            $ lien_jessy_ilona += 1
+            $ remember("maison_respectee")
+            show jessy winter determined at char_right
+            j "Je vais lui offrir ce qu'on a construit. Avec le couloir inutile. Avec la pièce cassée."
+            x "Donc un souvenir, pas une promesse."
+            j "Oui. Mais j'ai quand même peur qu'elle voie une promesse."
+            x "Elle verra ce qu'elle verra. Tu ne peux pas contrôler ça."
+            j "C'est ça qui me terrifie."
+            show alex winter support at char_left
+            systeme "Alexandre regarde la boîte. Il ne dit pas que c'est une bonne idée. Il ne dit pas que c'est une mauvaise."
+            x "Au moins, c'est honnête."
+
         "Ajouter une blague à la miniature pour désamorcer le poids.":
             $ arc4_cadeau_jessy = "blague_interne"
+            # Tier J4
             $ lien_jessy_ilona += 4
             show alex winter grin at char_left
             j "Je vais ajouter un panneau ridicule. « Pièce moyennement importante, édition neige »."
@@ -306,12 +294,31 @@ label arc_4_noel:
             systeme "Alexandre sourit. Petit."
             x "Bienvenue dans l'humanité, Jessy."
 
+        "Préparer un aveu pour accompagner la miniature.":
+            $ arc4_cadeau_jessy = "miniature_aveu"
+            # Tier A+
+            $ confiance += 3
+            $ communication += 6
+            $ jalousie = max(0, jalousie - 3)
+            $ lien_jessy_ilona += 3
+            $ remember("maison_respectee")
+            show jessy winter determined at char_right
+            j "Je vais lui offrir la miniature. Et lui dire que ça compte peut-être un peu trop pour moi."
+            x "Tu vas offrir un cadeau avec un avertissement ?"
+            j "Oui. Parce que je refuse de faire comme si c'était juste un objet mignon."
+            x "C'est honnête. C'est aussi un peu flippant."
+            j "Tout est flippant ce soir."
+            show alex winter support at char_left
+            systeme "Alexandre acquiesce. Il ne peut pas le contredire."
+
+
         "Ne rien offrir ce soir et miser sur la conversation seule.":
             $ arc4_cadeau_jessy = "discussion_honnete"
-            $ autonomie_ilona += 4
-            $ communication += 2
-            $ confiance += 2
-            $ pression_stream = max(0, pression_stream - 2)
+            # Tier Sm
+            $ autonomie_ilona += 3
+            $ confiance += 1
+            $ communication += 1
+            $ pression_stream = max(0, pression_stream - 1)
             $ remember("jessy_nomme_sa_peur")
             show jessy winter determined at char_right
             show alex winter support at char_left
@@ -393,8 +400,9 @@ label arc_4_noel:
 
         "Reconnaître le cadeau mais nommer sa propre douleur.":
             $ arc4_reaction_cadeau_theo = "reconnaitre"
-            $ communication += 4
+            # Tier A
             $ confiance += 2
+            $ communication += 4
             $ jalousie = max(0, jalousie - 2)
             $ lien_jessy_ilona += 2
             show theo winter scarf neutral at char_midright
@@ -411,11 +419,12 @@ label arc_4_noel:
 
         "Poser une question simple à Ilona.":
             $ arc4_reaction_cadeau_theo = "demander_ressenti"
+            # Tier Sf
             $ autonomie_ilona += 4
-            $ communication += 2
             $ confiance += 2
-            $ ilona_peut_finir_ses_phrases += 1
+            $ communication += 2
             $ pression_stream = max(0, pression_stream - 2)
+            $ ilona_peut_finir_ses_phrases += 1
             show theo winter scarf neutral at char_midright
             j "Ça te touche ?"
             systeme "La question ne vise pas Théo. Elle ne vise qu'Ilona."
@@ -429,10 +438,11 @@ label arc_4_noel:
 
         "Rester silencieux et encaisser seul.":
             $ arc4_reaction_cadeau_theo = "laisser_repondre"
-            $ communication -= 4
-            $ confiance -= 2
-            $ pression_stream += 2
+            # Tier C+
+            $ confiance -= 3
+            $ communication -= 6
             $ evitements += 1
+            $ pression_stream += 3
             systeme "Jessy serre la sangle de son sac. Ses jointures blanchissent."
             systeme "Il voudrait dire quelque chose. N'importe quoi. Mais sa gorge refuse de lâcher un mot qui ne sera pas une accusation."
             systeme "Alors il se tait. Et le silence fait plus mal que prévu."
@@ -446,9 +456,11 @@ label arc_4_noel:
 
         "Dire une vérité crue sans filtre.":
             $ arc4_reaction_cadeau_theo = "verite_crue"
-            $ communication += 4
-            $ confiance += 2
-            $ lien_jessy_ilona += 2
+            # Tier A½
+            $ confiance += 1
+            $ communication += 2
+            $ jalousie = max(0, jalousie - 1)
+            $ lien_jessy_ilona += 1
             show theo winter scarf neutral at char_midright
             j "Je viens de réaliser que je connais tes horaires mais pas tes besoins."
             systeme "La phrase tombe sans préparation. Ilona tourne la tête vers lui."
@@ -461,6 +473,7 @@ label arc_4_noel:
 
         "Faire une remarque acide qui déborde.":
             $ arc4_reaction_cadeau_theo = "blague_acide"
+            # Tier D
             $ autonomie_ilona -= 4
             $ confiance -= 4
             $ influence_theo += 2
@@ -578,7 +591,7 @@ label arc_4_noel:
     show allan winter doubt at char_left
     show alex winter teasing at char_right
 
-    systeme "Un peu plus loin, Allan tient deux chocolats chauds et l'air de quelqu'un qui commence enfin à trouver sa neutralité fatigante."
+    systeme "Un peu plus loin, Allan tient deux chocolats chauds. Ça commence à lui peser de rester neutre."
     systeme "Près du brasero, il a posé son manteau sur le dossier du banc."
     a "Théo vient de parler à Monsieur Laplage."
     x "Il l'a appelé « le Messi » ?"
@@ -624,7 +637,7 @@ label arc_4_noel:
     systeme "Il pose l'enveloppe sur le banc entre eux."
     s "Quelqu'un la lira au moment exact où il pensera qu'elle n'était pas pour lui."
     
-    if lien_jessy_ilona >= 10 and communication >= 25 and confiance >= 15:
+    if lien_jessy_ilona >= 6 and communication >= 15 and confiance >= 8:
         systeme "Sofiane regarde encore son téléphone. Puis le marché."
         s "Je dois bientôt partir. Le service m'appelle."
         a "Quel service ?"
@@ -635,7 +648,7 @@ label arc_4_noel:
     with dissolve
     $ arc4_carte_sofiane_lue = True
 
-    if lien_jessy_ilona >= 10 and communication >= 25 and confiance >= 15:
+    if lien_jessy_ilona >= 6 and communication >= 15 and confiance >= 8:
         x "Il a dit « le service »."
         a "Oui."
         x "Sofiane a un job ?"
@@ -694,16 +707,26 @@ label arc_4_noel:
     menu:
         "Ilona regarde le mochi pailleté."
 
+        "Le garder pour plus tard.":
+            # Tier C½
+            $ confiance -= 1
+            $ communication -= 2
+            $ evitements += 1
+            $ pression_stream += 1
+            i "Tu attendras que je comprenne deux ou trois choses."
+            systeme "Elle range le mochi dans son sac, entre le carnet et ses clés."
+
         "Le manger pour gagner du temps.":
+            # Tier A½
+            $ confiance += 1
+            $ communication += 2
+            $ jalousie = max(0, jalousie - 1)
+            $ lien_jessy_ilona += 1
             $ arc4_mochi_cosmique = True
             $ ilonanium_points += 1
             play sound audio.eating volume 0.6
             i "Désolée, univers."
             systeme "Le mochi disparaît avec une dignité limitée."
-
-        "Le garder pour plus tard.":
-            i "Tu attendras que je comprenne deux ou trois choses."
-            systeme "Elle range le mochi dans son sac, entre le carnet et ses clés."
 
     $ renpy.pause(0.5, hard=True)
     play sound audio.laplage volume 0.6
@@ -814,11 +837,12 @@ label arc_4_noel:
 
         "Demander ce que le cadeau de Théo signifie vraiment pour elle.":
             $ arc4_limite_ilona = "demande_theo"
-            $ autonomie_ilona -= 6
-            $ confiance -= 6
-            $ influence_theo += 3
-            $ jalousie += 9
-            $ lien_jessy_ilona -= 3
+            # Tier D
+            $ autonomie_ilona -= 4
+            $ confiance -= 4
+            $ influence_theo += 2
+            $ jalousie += 6
+            $ lien_jessy_ilona -= 2
             $ controles += 1
             j "Son cadeau... ça veut dire quelque chose pour toi ?"
             show ilona winter frustrated at char_left
@@ -839,10 +863,11 @@ label arc_4_noel:
 
         "Offrir le cadeau neutre en essayant de sauver la face." if arc4_cadeau_jessy == "cadeau_couteux":
             $ arc4_limite_ilona = "cadeau_preuve"
-            $ communication -= 6
+            # Tier C+
             $ confiance -= 3
-            $ pression_stream += 3
+            $ communication -= 6
             $ evitements += 1
+            $ pression_stream += 3
             systeme "Jessy sort l'écharpe avec une urgence mal cachée."
             j "Tiens."
             i "Qu'est-ce que c'est ?"
@@ -861,10 +886,11 @@ label arc_4_noel:
 
         "Offrir la miniature en avouant qu'elle porte trop de sens." if arc4_cadeau_jessy in ("miniature_souvenir", "blague_interne", "miniature_aveu"):
             $ arc4_limite_ilona = "cadeau_respirant"
-            $ communication += 6
-            $ confiance += 3
-            $ jalousie = max(0, jalousie - 3)
-            $ lien_jessy_ilona += 3
+            # Tier A
+            $ confiance += 2
+            $ communication += 4
+            $ jalousie = max(0, jalousie - 2)
+            $ lien_jessy_ilona += 2
             $ remember("maison_respectee")
             systeme "Jessy sort enfin la petite boîte. Sa main tremble légèrement."
             j "J'ai préparé ça."
@@ -918,10 +944,12 @@ label arc_4_noel:
 
         "Ne rien offrir et avouer la peur sans filtre." if arc4_cadeau_jessy == "discussion_honnete":
             $ arc4_limite_ilona = "parole_sans_verdict"
-            $ autonomie_ilona += 6
-            $ communication += 3
-            $ confiance += 3
-            $ pression_stream = max(0, pression_stream - 3)
+            # Tier Sf
+            $ autonomie_ilona += 4
+            $ confiance += 2
+            $ communication += 2
+            $ pression_stream = max(0, pression_stream - 2)
+            $ ilona_peut_finir_ses_phrases += 1
             $ remember("jessy_nomme_sa_peur")
             j "J'ai un cadeau dans mon sac."
             i "Ah."
@@ -946,6 +974,7 @@ label arc_4_noel:
 
         "Proposer de marcher ensemble sans parler de cadeaux.":
             $ arc4_limite_ilona = "marche_silencieuse"
+            # Tier J6
             $ lien_jessy_ilona += 6
             j "On pourrait marcher un peu ?"
             i "Pour aller où ?"
@@ -1006,10 +1035,11 @@ label arc_4_noel:
 
         "Demander ce qu'elle attend de lui, concrètement.":
             $ arc4_accueil_limite = "demander"
-            $ autonomie_ilona += 4
-            $ communication += 2
+            # Tier A
             $ confiance += 2
-            $ pression_stream = max(0, pression_stream - 2)
+            $ communication += 4
+            $ jalousie = max(0, jalousie - 2)
+            $ lien_jessy_ilona += 2
             j "Qu'est-ce que tu veux que je fasse ?"
             i "Rien."
             j "Rien ?"
@@ -1023,10 +1053,11 @@ label arc_4_noel:
 
         "Accepter la limite en silence, juste acquiescer.":
             $ arc4_accueil_limite = "silence"
-            $ communication -= 4
-            $ confiance -= 2
-            $ pression_stream += 2
+            # Tier C+
+            $ confiance -= 3
+            $ communication -= 6
             $ evitements += 1
+            $ pression_stream += 3
             show jessy winter listening at char_right
             systeme "Jessy hoche la tête. Il ne dit rien."
             systeme "Pas parce qu'il n'a rien à dire. Parce qu'il sait que les mots maintenant transformeraient la limite en négociation."
@@ -1043,11 +1074,12 @@ label arc_4_noel:
 
         "Accueillir la limite sans se défendre.":
             $ arc4_accueil_limite = "accueillir"
-            $ autonomie_ilona += 4
-            $ communication += 2
+            # Tier S+
+            $ autonomie_ilona += 5
             $ confiance += 2
-            $ ilona_peut_finir_ses_phrases += 1
+            $ communication += 2
             $ pression_stream = max(0, pression_stream - 2)
+            $ ilona_peut_finir_ses_phrases += 1
             if interruptions_ilona > interruptions_reconnues:
                 $ interruptions_reconnues += 1
                 $ interruptions_reparees += 1
@@ -1065,6 +1097,7 @@ label arc_4_noel:
 
         "Dire qu'elle a raison mais que Théo joue quand même.":
             $ arc4_accueil_limite = "accuser_theo"
+            # Tier D
             $ autonomie_ilona -= 4
             $ confiance -= 4
             $ influence_theo += 2
@@ -1084,10 +1117,11 @@ label arc_4_noel:
 
         "Nommer sa peur sans s'effondrer.":
             $ arc4_accueil_limite = "nommer_peur"
-            $ communication += 4
-            $ confiance += 2
-            $ jalousie = max(0, jalousie - 2)
-            $ lien_jessy_ilona += 2
+            # Tier A½
+            $ confiance += 1
+            $ communication += 2
+            $ jalousie = max(0, jalousie - 1)
+            $ lien_jessy_ilona += 1
             $ remember("jessy_nomme_sa_peur")
             show jessy winter determined at char_right
             j "J'entends."
@@ -1217,7 +1251,7 @@ label arc_4_noel:
     hide theo
     with dissolve
 
-    if influence_theo >= 10 and confiance <= 8 and arc4_limite_ilona == "demande_theo":
+    if influence_theo >= 6 and confiance <= 12 and arc4_limite_ilona == "demande_theo":
         systeme "Mais quelque chose change."
 
         show ilona winter neutral at char_right
@@ -1269,10 +1303,10 @@ label arc_4_noel:
         with dissolve
         stop ambiant1
         
-    if not (lien_jessy_ilona >= 10 and communication >= 25 and confiance >= 15):
+    if not (lien_jessy_ilona >= 6 and communication >= 15 and confiance >= 8):
         systeme "La soirée se termine sans grande scène. C'est presque pire, parce que les vraies conséquences aiment parfois partir en marchant normalement."
 
-    if lien_jessy_ilona >= 10 and communication >= 25 and confiance >= 15:
+    if lien_jessy_ilona >= 6 and communication >= 15 and confiance >= 8:
         call arc_4_5_maid_cafe from _call_arc_4_5_maid_cafe
     else:
         hide allan
@@ -1281,11 +1315,12 @@ label arc_4_noel:
 
     if arc4_ilona_avec_theo:
         call arc_4_5_theo from _call_arc_4_5_theo
-    elif not (lien_jessy_ilona >= 10 and communication >= 25 and confiance >= 15):
+    elif not (lien_jessy_ilona >= 6 and communication >= 15 and confiance >= 8):
         hide jessy
         hide ilona
         with dissolve
 
+    stop ambiant1 fadeout 1.0
     play music audio.mcnight volume 0.7 loop fadeout 1.0 fadein 1.0
     scene bg arc4 minecraft winter night
     with Dissolve(2.0)
@@ -1386,5 +1421,4 @@ label arc_4_noel:
         systeme "Demain, elle fondra peut-être. Ce soir, elle laisse assez de lumière pour voir où on marche."
 
     stop music fadeout 1.0 
-    stop ambiant1 fadeout 1.0
     jump arc_5_examens
