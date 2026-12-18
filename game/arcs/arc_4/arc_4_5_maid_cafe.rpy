@@ -110,7 +110,7 @@ label arc_4_5_maid_cafe:
             i "Bon. On rentre pour vérifier."
             systeme "Ils poussent la porte en riant."
         
-        "Demander si Ilona est sûre.":
+        "Demander à Ilona si c'est vraiment ce qu'elle veut faire ce soir.":
             $ autonomie_ilona += 2
             $ communication += 1
             $ confiance += 1

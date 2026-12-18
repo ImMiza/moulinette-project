@@ -263,7 +263,7 @@ label arc_6_diplomes:
 
     # --- Rappels conditionnels : ce que chacun transporte ce matin ---
     if arc4_ilona_avec_theo:
-        systeme "L'écharpe de Théo est autour de son cou. Elle ne l'a jamais rendue. Personne n'en a jamais reparlé."
+        systeme "L'écharpe de Théo dépasse de son sac. Elle ne l'a jamais rendue. Personne n'en a jamais reparlé."
     elif arc4_limite_ilona == "cadeau_preuve":
         systeme "L'écharpe que Jessy lui a offerte en décembre dépasse de son sac. Pliée. Jamais portée. Toujours pas expliquée."
 
@@ -468,9 +468,9 @@ label arc_6_diplomes:
         systeme "Elle ne le redit pas."
 
     menu:
-        "Que fait Ilona de sa part de gâteau ?"
+        "Que propose Jessy à Ilona pour sa part de gâteau ?"
 
-        "La garder pour plus tard.":
+        "Lui proposer de la garder pour plus tard.":
             if arc6_penchant in ("jessy", "indecis"):
                 systeme "Elle en met une part dans une serviette et la glisse dans son sac. Elle ne mange pas tout de suite."
                 systeme "C'est nouveau."
@@ -479,7 +479,7 @@ label arc_6_diplomes:
                 i "Ouais. Bonne route."
                 systeme "Elle ne mange pas tout de suite. C'est nouveau, et Jessy n'a aucune idée de ce que ça veut dire."
 
-        "La manger maintenant.":
+        "Lui proposer de la manger maintenant.":
             $ arc6_gateau_planete = True
             $ ilonanium_points += 1
             play sound audio.eating volume 0.6
@@ -1186,7 +1186,7 @@ label arc_6_diplomes:
             i "Non. C'est exactement ça, le problème."
             i "Même maintenant, tu cherches le nom de quelqu'un d'autre dans une phrase sur moi."
 
-        "S'excuser, précisément.":
+        "S'excuser, précisément." if interruptions_ilona > 0:
             $ arc6_ecoute_palier = "excuse"
             show jessy determined at char_left
             with dissolve
@@ -1627,8 +1627,8 @@ label arc_6_diplomes:
 
     i "Attends."
     i "Avant que tu dises quoi que ce soit, Jessy."
-    i "Pas de procès. Pas de sauvetage. Pas de discours sur lui."
-    i "Je me fous de ce que tu penses de Théo. Je te l'ai jamais demandé."
+    i "Pas de procès. Pas de sauvetage. Pas de verdict sur lui."
+    i "Je sais déjà ce que tu penses de Théo. Je te l'ai jamais demandé."
 
     $ renpy.pause(1.2, hard=True)
 
@@ -1658,7 +1658,7 @@ label arc_6_diplomes:
             $ arc6_conversation = "que_veux_tu"
             $ souvenir_flag_bonne = True
 
-        "« Théo veut une place dans ton futur. »":
+        "« Il te demande de venir avec lui. Il veut une place dans ton futur. »":
             j "Il te propose pas une opportunité. Il te demande de venir avec lui, il vient de le dire lui-même."
             j "C'est pas seulement pour toi qu'il fait ça. C'est aussi pour avoir une place dans ton futur."
             if arc6_penchant == "jessy":
@@ -1672,7 +1672,7 @@ label arc_6_diplomes:
             $ arc6_conversation = "eviter"
             $ souvenir_flag_bonne = False
 
-        "« Je t'ai coupée toute l'année. Je veux apprendre à te laisser finir. »":
+        "« Je t'ai coupée toute l'année. Je veux apprendre à te laisser finir. »" if interruptions_ilona > 0:
             j "Je vais te dire un truc que j'aurais dû dire en octobre."
             j "Je t'ai coupé la parole. Souvent. Je décidais de la fin de tes phrases à ta place."
             j "Je veux pas te promettre que je vais tout réparer. J'ai déjà trop promis."
@@ -1826,7 +1826,7 @@ label arc_6_decision_jessy:
     with dissolve
 
     if arc6_stylo == "garde":
-        systeme "Elle tend la main vers Jessy, sans un mot. Il comprend. Il sort enfin le stylo violet et le lui donne."
+        systeme "Elle tend la main vers Jessy, sans un mot. Elle avait deviné, le matin, ce qu'il serrait au fond de sa poche. Il comprend. Il sort enfin le stylo violet et le lui donne."
         systeme "Elle le range dans sa trousse, avec les autres, celui qui écrit tous les jours. Pas un objet gardé pour avoir une raison de revenir. Un objet qui sert."
     else:
         systeme "Elle sort le stylo violet de sa poche. Elle le range dans sa trousse, avec les autres, celui qui écrit tous les jours. Pas un objet de musée. Un objet qui sert."
@@ -1957,7 +1957,7 @@ label arc_6_decision_theo:
     show theo neutral at char_right
     with dissolve
 
-    systeme "Elle prend la veste de Jessy, celle qu'elle portait depuis des semaines, et elle la lui rend. Pliée. Proprement. C'est presque pire qu'un geste brusque."
+    systeme "Elle ne revient pas sur la veste de Jessy, qu'elle lui a déjà rendue pliée dans la salle de classe. Rien à reprendre, rien à rendre : c'est presque pire qu'un geste brusque."
     if arc6_stylo == "garde":
         systeme "Le stylo violet est toujours dans la poche de Jessy. Elle ne le réclame pas. C'est pire qu'un oubli : c'est une raison de revenir qu'elle décide de ne plus prendre."
     else:
@@ -2020,7 +2020,7 @@ label arc_6_decision_theo:
     show jessy listening at char_left
     with dissolve
 
-    systeme "Jessy reste sous les branches fermées. Il tient sa veste, celle qu'elle vient de lui rendre pliée."
+    systeme "Jessy reste sous les branches fermées. Il tient sa veste, celle qu'elle lui a rendue pliée dans la salle."
     systeme "Sous le col, il y a trois mots, écrits au feutre un après-midi de cérémonie. Ils existent. Ils sont là, contre le tissu, à quelques centimètres de ses doigts."
     systeme "Il ne les lit pas. Pas encore. Il n'est pas sûr de vouloir savoir ce qu'on écrit à quelqu'un juste avant de choisir quelqu'un d'autre."
 

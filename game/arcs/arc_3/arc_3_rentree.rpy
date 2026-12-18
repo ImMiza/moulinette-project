@@ -234,7 +234,7 @@ label arc_3_rentree:
             systeme "Puis elle colle le dernier panneau avec un soin trop précis."
             systeme "Théo voit le silence. Il le range soigneusement dans sa mémoire."
 
-        "Défendre Ilona immédiatement.":
+        "Défendre Ilona devant les autres.":
             $ arc3_reaction_rumeur = "defendre_immediat"
             # Tier D
             $ autonomie_ilona -= 4
@@ -423,7 +423,7 @@ label arc_3_rentree:
             systeme "Il a choisi d'être utile plutôt que d'être visible."
             systeme "Mais il sait aussi qu'il recule parce qu'il a peur de ce qu'il pourrait dire s'il restait."
 
-        "Demander franchement ce qu'elle ressent.":
+        "Demander franchement ce qu'elle ressent, devant tout le monde.":
             $ arc3_aide_stand = "demande_directe"
             # Tier C+
             $ confiance -= 3
@@ -648,19 +648,13 @@ label arc_3_rentree:
             show jessy festival embarrassed at char_left
             systeme "Jessy serre la mâchoire."
             systeme "Il pourrait répondre. Il a même trois phrases prêtes, toutes trop violentes, toutes un peu vraies."
-            systeme "Théo le regarde se retenir. Puis il sourit. Pas beaucoup. Juste assez."
-            show theo festival smirk at char_right
+            systeme "Théo le regarde se retenir."
             t "Tu vois ? Même là, tu préfères qu'elle devine."
             systeme "Jessy ne bouge pas."
             t "Et tu sais ce qui est drôle ?"
             systeme "Théo se rapproche d'un pas."
             t "C'est que tu penses que te taire, c'est être respectueux. Mais en vrai, tu la laisses juste seule avec ses questions."
-            systeme "Il marque une pause."
-            t "Alors elle vient chercher des réponses ailleurs."
             systeme "Jessy sent quelque chose se fissurer dans sa poitrine."
-            if arc2_choix_activite_theo in ("suivre", "disparaitre"):
-                t "Comme à la plage."
-                systeme "Théo dit ça sans hausser la voix. Il n'a pas besoin. Le coup est déjà parti."
             systeme "Le silence ne protège personne. Il laisse juste Théo remplir le vide."
 
         "Admettre la blessure sans baisser les yeux.":
@@ -672,11 +666,8 @@ label arc_3_rentree:
             show jessy festival determined at char_left
             j "Oui."
             j "Parfois je l'écoute mal parce que j'ai peur."
-            j "Mais toi, tu l'écoutes comme si chaque silence était une place à prendre."
+            j "Mais pourquoi tu me le dis à moi, et pas à elle ?"
             show theo festival annoyed at char_right
-            t "Tu dis ça parce que ça t'arrange de me voir comme le problème."
-            j "Non."
-            j "Je dis ça parce que tu attends toujours le moment où j'ai honte pour devenir indispensable."
             systeme "Le visage de Théo ne change presque pas. Ses doigts, eux, se referment sur le bord de la table."
 
         "Refuser le duel, mais pas la colère.":
@@ -827,8 +818,14 @@ label arc_3_rentree:
             show jessy festival listening at char_left
             if arc3_aide_stand == "blague_defense" or arc3_reaction_rumeur == "blague_desarm":
                 j "Désolé pour la blague. Et pour les silences."
+            elif arc3_aide_stand == "demande_directe":
+                j "Désolé pour les regards qui accusent."
+            elif arc3_reaction_rumeur == "silence_paralysie":
+                j "Désolé pour les silences."
+            elif arc3_reaction_rumeur == "defendre_immediat":
+                j "Désolé d'avoir parlé à ta place devant les autres."
             else:
-                j "Désolé pour les silences. Pour les regards qui accusent."
+                j "Désolé de ne pas avoir su t'en parler plus tôt."
             j "Pas désolé d'être jaloux. Je le suis."
             j "Mais désolé de t'avoir laissée seule avec ce que ma jalousie fabriquait."
             i "Ça, je peux l'entendre."
@@ -1160,7 +1157,10 @@ label arc_3_rentree:
                 $ remember("maison_respectee")
                 $ lien_jessy_ilona += 2
                 j "On ne peut pas mettre la vraie étoile dans Minecraft."
-                i "Oui, merci, je connais les frontières élémentaires de l'univers."
+                if arc3_fin_minecraft == "porte_fermee":
+                    i "Non."
+                else:
+                    i "Oui, merci, je connais les frontières élémentaires de l'univers."
                 j "Mais on peut en refaire une trace avec des blocs lumineux, dans la salle secrète."
                 i "Comme preuve du festival ?"
                 j "Comme preuve qu'une journée bizarre peut laisser autre chose qu'une rumeur."
@@ -1174,10 +1174,16 @@ label arc_3_rentree:
                 $ ilonanium_points += 1
                 $ pression_stream = max(0, pression_stream - 1)
                 i "Elle a survécu à toute la journée."
-                j "Elle mérite le repos éternel ?"
-                i "Elle mérite d'être mangée."
-                play sound audio.eating volume 0.6
-                systeme "L'univers perd encore un fragment de prudence."
+                if arc3_fin_minecraft == "porte_fermee":
+                    j "Tu veux la garder ?"
+                    i "Non. Je veux la manger."
+                    play sound audio.eating volume 0.6
+                    systeme "Ilona croque l'étoile sans rien ajouter. Jessy ne demande rien de plus."
+                else:
+                    j "Elle mérite le repos éternel ?"
+                    i "Elle mérite d'être mangée."
+                    play sound audio.eating volume 0.6
+                    systeme "L'univers perd encore un fragment de prudence."
     systeme "La rentrée n'a rien tranché."
     systeme "Elle a seulement rendu les regards visibles."
     systeme "Et maintenant que tout le monde a vu quelque chose, il va devenir plus difficile de prétendre que rien ne change."

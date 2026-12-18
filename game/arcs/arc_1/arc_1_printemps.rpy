@@ -1,5 +1,7 @@
 # Arc I - Printemps : la vie hors écran.
 
+default arc1_photo_supprimee = False
+
 image bg arc1 school corridor = im.Scale("images/scenes/backgrounds/school/bg_shared_school_corridor.jpg", 1920, 1080)
 image bg arc1 rooftop = im.Scale("images/scenes/backgrounds/school/bg_arc1_rooftop_lunch.jpg", 1920, 1080)
 image bg arc1 train platform = im.Scale("images/scenes/backgrounds/transport/bg_arc1_train_platform.jpg", 1920, 1080)
@@ -62,7 +64,7 @@ label arc_1_printemps:
 
     hide cg with dissolve
     if maison_minecraft_transformation == "serre":
-        i "Au fait, je n'ai montré la serre suspendue à personne."
+        i "Au fait, je n'ai montré la serre suspendue à presque personne."
         j "Merci."
         i "Je garde nos crimes d'architecture privés."
     elif maison_minecraft_transformation == "piscine":
@@ -76,6 +78,9 @@ label arc_1_printemps:
         i "Parfait."
         j "Il ne sert toujours à rien."
         i "Justement."
+    elif maison_minecraft_transformation == "poulet":
+        i "Le poulet géant est toujours en poste sur ton toit ?"
+        j "Oui. Il juge tout le monde."
     else:
         i "La maison a toujours autant de pièces inutiles ?"
         j "Oui."
@@ -123,7 +128,7 @@ label arc_1_printemps:
     show cg arc1 bento zorder 10 with dissolve
     systeme "Ilona ouvre son bentô, hésite, puis pousse un morceau d'omelette vers lui."
     i "Tu veux goûter ?"
-    j "Tu es sûre ?"
+    j "Ah. Euh..."
     i "C'est une omelette, Jessy. Pas mon héritage familial."
 
     hide cg with dissolve
@@ -234,6 +239,7 @@ label arc_1_printemps:
 
         "Lui demander de supprimer.":
             # Tier C
+            $ arc1_photo_supprimee = True
             $ confiance -= 2
             $ communication -= 4
             $ evitements += 1
@@ -272,8 +278,11 @@ label arc_1_printemps:
             hide screen arc2_photo with Dissolve(0.25)
 
     show jessy neutral at char_left
-    systeme "La photo reste un sujet pendant deux jours."
-    systeme "Ilona menace de l'utiliser comme preuve que Jessy existe en dehors de Minecraft. Jessy négocie des droits d'auteur imaginaires."
+    if arc1_photo_supprimee:
+        systeme "La photo n'existe plus. Elle reste pourtant un sujet pendant deux jours."
+    else:
+        systeme "La photo reste un sujet pendant deux jours."
+        systeme "Ilona menace de l'utiliser comme preuve que Jessy existe en dehors de Minecraft. Jessy négocie des droits d'auteur imaginaires."
     systeme "Un soir, alors qu'ils sont encore dans le train, Jessy essaie de dire quelque chose d'important."
     stop ambiant1 fadeout 1.0
     play sound audio.trainstop volume 0.6
@@ -402,7 +411,7 @@ label arc_1_printemps:
             j "Attention. Monsieur Laplage a peut-être un avis sur les étoiles."
             i "Il sait déjà trop de choses."
             j "C'est vrai."
-            i "Donc on la garde pour plus tard."
+            i "Donc on la garde pour plus tard. C'est une façon polie de ne pas décider."
             j "Stratégie raisonnable."
             systeme "Le bonbon rejoint la poche d'Ilona. Ils ne savent pas encore ce qu'ils font de cette petite chose."
     hide jessy
@@ -550,6 +559,7 @@ label arc_1_printemps:
     $ renpy.pause(1.0, hard=True)
     show ilona fatigue at char_right
     i "Là, on les entend."
+    systeme "Elle lui jette un regard rapide, puis détourne les yeux. Il peut le lire comme un reproche, ou comme une attente."
 
     menu:
         "Ilona parle doucement, sans chercher la bonne phrase."
@@ -665,6 +675,9 @@ label arc_1_printemps:
         i "On a ajouté un toboggan aquatique."
         show allan doubt at char_midleft
         a "Vous réparez rien, en fait."
+    elif maison_minecraft_transformation == "toboggan":
+        x "Le toboggan mène toujours au coffre vide ?"
+        j "Oui. Le mystère n'a pas bougé."
     show sofiane observation at char_center
     with dissolve
     s "Les premiers liens font beaucoup de bruit quand personne ne sait encore quoi dire."

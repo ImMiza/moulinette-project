@@ -158,7 +158,7 @@ label arc_5_examens:
     menu:
         systeme "Le gobelet de thé est là, entre les mains d'Ilona. Théo attend, détendu, comme quelqu'un qui sait qu'il a fait la bonne chose."
 
-        "Demander à Ilona si elle voulait vraiment ce thé-là.":
+        "Demander à Ilona si elle voulait vraiment encore un thé.":
             # Tier D½
             $ autonomie_ilona -= 2
             $ confiance -= 2
@@ -168,7 +168,7 @@ label arc_5_examens:
             $ controles += 1
             $ arc5_tension_accumulee += 2
             show jessy embarrassed at char_left
-            j "C'était celui que tu voulais ?"
+            j "Encore un thé... C'était celui que tu voulais ?"
             systeme "La question sort avant qu'il puisse la retenir."
             show ilona frustrated at char_midleft
             systeme "Ilona pose son gobelet. Lentement. Le geste dit tout."
@@ -548,7 +548,7 @@ label arc_5_examens:
             systeme "La question est une porte ouverte. Jessy ne sait pas s'il doit y entrer."
 
 
-        "« Tu es sûre que ça va ? Tu annules beaucoup ces derniers temps. »":
+        "« Tu es sûre que ça va ? Tu annules souvent ces derniers temps. »":
             $ arc5_sortie_annulee = "inquiet"
             # Tier D
             $ autonomie_ilona -= 4
@@ -563,6 +563,7 @@ label arc_5_examens:
             systeme "La réponse met du temps à arriver."
             systeme "{i}« Je suis fatiguée, Jessy. C'est tout. »{/i}"
             systeme "Le point à la fin est une porte qui se ferme."
+            systeme "Puis, une minute plus tard : {i}« Je te l'ai déjà dit. Pas besoin de vérifier. »{/i}"
             systeme "Il pourrait insister. Demander ce que « fatiguée » veut vraiment dire. Creuser."
             systeme "Mais creuser ressemble parfois à envahir."
             j "D'accord. Repose-toi."
@@ -582,7 +583,7 @@ label arc_5_examens:
             systeme "La réponse arrive vite. Trop vite."
             systeme "{i}« Tu tiens un tableau de mes annulations maintenant ? »{/i}"
             systeme "Puis, immédiatement après :"
-            systeme "{i}« Je suis fatiguée. Vraiment. Et là, tu me fatigues encore plus. »{/i}"
+            systeme "{i}« Je suis fatiguée. Vraiment. Et là, j'ai l'impression de devoir me justifier. »{/i}"
             show jessy winter embarrassed at char_center
             systeme "Jessy fixe l'écran. Il a voulu dire quelque chose d'honnête. Il a dit quelque chose de blessant."
             systeme "La différence entre les deux n'est pas dans l'intention. Elle est dans l'impact."
@@ -712,6 +713,12 @@ label arc_5_examens:
         a "La différence, c'est que dans un cas tu dois t'inquiéter, et dans l'autre tu dois la laisser tranquille."
         j "Et comment je sais ?"
         a "Tu lui demandes. Mais pas comme tu viens de le faire."
+    elif arc5_sortie_annulee == "inquiet":
+        j "Que je m'inquiétais. Elle m'a répondu qu'elle était fatiguée. J'ai dit d'accord."
+        show allan winter doubt at char_right
+        a "Et tu l'as crue ?"
+        j "Je ne sais pas."
+        a "Alors c'est ça, ta vraie question. Pas celle que tu lui as posée."
     else:
         j "Rien de spécial."
         show jessy winter embarrassed at char_left
@@ -1062,7 +1069,7 @@ label arc_5_scene_3:
             t "Tu te trompes sur moi, Jessy."
             j "Peut-être. Mais je préfère me tromper que décider à sa place."
 
-        "Accepter. Laisser Théo gérer.":
+        "Accepter. Laisser Théo tout gérer, même ce qu'Ilona ne lui a pas demandé.":
             $ arc5_theo_proposition = "laisse"
             # Tier C+
             $ confiance -= 3
@@ -1071,7 +1078,7 @@ label arc_5_scene_3:
             $ pression_stream += 3
             $ arc5_theo_dans_maison = True
             show jessy listening at char_left
-            j "Fais ce que tu veux."
+            j "Fais ce que tu veux. Les notes, les messages, le reste."
             show theo neutral at char_right
             t "Tu es sûr ?"
             j "Si ça peut l'aider."
@@ -1086,7 +1093,7 @@ label arc_5_scene_3:
             systeme "Jessy ne sait pas encore laquelle."
 
         
-        "Accepter partiellement. Certaines choses peuvent être gérées.":
+        "Accepter partiellement. Les notes, oui ; le reste, seulement si Ilona est d'accord.":
             $ arc5_theo_proposition = "partiel"
             # Tier Dm
             $ autonomie_ilona -= 3
@@ -1095,11 +1102,11 @@ label arc_5_scene_3:
             $ jalousie += 4
             $ lien_jessy_ilona -= 2
             $ controles += 1
-            j "Les notes, peut-être. Le reste, non."
+            j "Les notes, elle te les a déjà demandées. Le reste, non."
             show theo reassuring at char_right
             t "Les notes, c'est déjà bien."
             show jessy determined at char_left
-            j "Mais on lui demande avant. Ensemble."
+            j "Pour le reste, on lui demande avant. Ensemble."
             t "Bien sûr."
             systeme "Le « bien sûr » est trop rapide. Trop lisse."
             systeme "Jessy se demande s'il vient de céder quelque chose d'important."
@@ -1150,9 +1157,9 @@ label arc_5_scene_3:
     x "T'as quand même déjà transformé moins qu'un chocolat en crise existentielle."
 
     if arc5_sortie_annulee == "confronte" or arc5_tension_accumulee >= 4:
-        x "Et après la dernière fois..."
-        j "Quelle dernière fois ?"
-        x "Quand tu lui as dit que c'était la troisième annulation."
+        x "Et avec ces dernières semaines..."
+        j "Quelles semaines ?"
+        x "Les annulations d'Ilona. La fatigue, tout ça."
         j "Elle t'en a parlé ?"
         x "Non. Allan."
         systeme "Jessy serre les dents."
@@ -1312,7 +1319,7 @@ label arc_5_scene_3:
             "La remercier et accepter le geste pour ce qu'il est.":
                 $ arc5_valentin_choix = "simple"
 
-            "Lui dire qu'il tient aussi à leur amitié, sans réclamer davantage.":
+            "Lui demander ce dont elle a besoin d'un ami en ce moment, sans rien réclamer de plus.":
                 $ arc5_valentin_choix = "demande"
 
     else:
@@ -1410,16 +1417,16 @@ label arc_5_scene_3:
         $ pression_stream = max(0, pression_stream - 2)
         $ jugement_laplage += 1
         if arc5_valentin_offre == "ambigu":
-            j "Tu veux que ça signifie quelque chose ?"
+            j "Pas pour le reste. Juste pour ce soir : tu veux que ce soit quoi, ce cadeau ?"
             show ilona neutral at char_right
-            i "Je ne sais pas encore."
+            i "Pour ce soir ? Un cadeau. Rien de plus lourd, tant que je ne sais pas."
             j "D'accord. Tu n'as pas besoin de décider maintenant."
             systeme "Elle garde le droit de ne pas nommer le geste. Jessy garde le droit d'être heureux de le recevoir."
         elif arc5_valentin_offre == "amitie":
-            j "Alors merci. Et pour être clair aussi : je tiens à notre amitié. Même si elle ne devient rien d'autre."
+            j "Alors merci. Et si c'est de l'amitié, dis-moi ce dont tu as besoin en ce moment. Pas ce que je devrais deviner."
             show ilona embarrassed at char_right
-            i "Tu peux vraiment dire ça ?"
-            j "Je peux essayer de le penser assez fort pour que ce soit vrai même quand j'ai peur."
+            i "Tu peux vraiment demander ça ?"
+            j "Je peux essayer de ne pas deviner à ta place, même quand j'ai peur."
         else:
             j "Alors, tu veux quoi maintenant ?"
             show ilona neutral at char_right
@@ -1778,6 +1785,31 @@ label arc_5_scene_3:
             $ remember("jessy_nomme_sa_peur")
             # Tier A+
             $ confiance += 3
+            $ communication += 6
+            $ jalousie = max(0, jalousie - 3)
+            $ lien_jessy_ilona += 3
+            $ jugement_laplage += 2
+            show jessy winter listening at char_left
+            j "J'ai peur."
+            systeme "Les mots sortent. Ils font mal."
+            j "J'ai peur de te perdre. De ne pas être assez. De faire des conneries que je ne peux pas réparer."
+            show expression arc4_ilona_winter_sprite + " neutral" as ilona at char_right
+            systeme "Elle l'écoute. Elle ne l'interrompt pas."
+            j "Et je ne sais pas si je te fais confiance."
+            i "Qu'est-ce que tu veux dire ?"
+            j "Je veux dire que... quand tu parles avec Théo, une partie de moi se demande si tu préfères pas être avec lui."
+            j "Quand tu annules, une partie de moi se demande si c'est vraiment la fatigue ou si tu m'évites."
+            j "Et ces parties-là... elles ne te font pas confiance. Même si je voudrais."
+            systeme "Le silence dure longtemps."
+            show expression arc4_ilona_winter_sprite + " smile" as ilona at char_right
+            i "Merci."
+            j "Merci de quoi ?"
+            i "De ne pas avoir fait semblant."
+            systeme "Elle s'approche. Pas pour l'embrasser. Juste pour être plus près."
+            i "C'est la première fois que quelqu'un me répond vraiment à cette question."
+            j "Les autres mentent ?"
+            i "Les autres disent ce qu'ils pensent que je veux entendre."
+
         "« J'ai peur. Mais ma peur ne devrait pas devenir ton problème. »":
             $ arc5_question_reponse = "responsable"
             $ remember("jessy_nomme_sa_peur")
@@ -1913,31 +1945,6 @@ label arc_5_scene_3:
                 systeme "Elle part. Le train suivant arrive. Elle monte."
                 systeme "Jessy reste sur le quai."
 
-        
-            $ communication += 6
-            $ jalousie = max(0, jalousie - 3)
-            $ lien_jessy_ilona += 3
-            $ jugement_laplage += 2
-            show jessy winter listening at char_left
-            j "J'ai peur."
-            systeme "Les mots sortent. Ils font mal."
-            j "J'ai peur de te perdre. De ne pas être assez. De faire des conneries que je ne peux pas réparer."
-            show expression arc4_ilona_winter_sprite + " neutral" as ilona at char_right
-            systeme "Elle l'écoute. Elle ne l'interrompt pas."
-            j "Et je ne sais pas si je te fais confiance."
-            i "Qu'est-ce que tu veux dire ?"
-            j "Je veux dire que... quand tu parles avec Théo, une partie de moi se demande si tu préfères pas être avec lui."
-            j "Quand tu annules, une partie de moi se demande si c'est vraiment la fatigue ou si tu m'évites."
-            j "Et ces parties-là... elles ne te font pas confiance. Même si je voudrais."
-            systeme "Le silence dure longtemps."
-            show expression arc4_ilona_winter_sprite + " smile" as ilona at char_right
-            i "Merci."
-            j "Merci de quoi ?"
-            i "De ne pas avoir fait semblant."
-            systeme "Elle s'approche. Pas pour l'embrasser. Juste pour être plus près."
-            i "C'est la première fois que quelqu'un me répond vraiment à cette question."
-            j "Les autres mentent ?"
-            i "Les autres disent ce qu'ils pensent que je veux entendre."
     if arc5_question_reponse in ("honnete", "responsable"):
         show expression arc4_ilona_winter_sprite + " determined" as ilona at char_right
         i "Je peux te dire quelque chose aussi ?"
@@ -2162,7 +2169,7 @@ label arc_5_scene_3:
             j "Je sais que c'est beaucoup. Mais je voulais te montrer que..."
             i "Jessy."
             j "Quoi ?"
-            i "On a parlé de ça. À la gare. Je t'ai dit que j'étais fatiguée qu'on m'apporte des choses."
+            i "À la gare, je t'ai posé une question. Je ne t'ai pas demandé une chose à m'apporter."
             if arc4_5_theo_proposition == "gestion_stream":
                 i "Théo propose de gérer. Toi tu proposes de compenser. Vous appelez ça différemment, mais moi je sens surtout le poids."
             j "Ce n'est pas une chose. C'est un souvenir."
@@ -2471,7 +2478,7 @@ label arc_5_scene_3:
         systeme "Le panneau de l'Arc 3 est toujours là. « Laisse-la finir ses phrases. » Un rappel silencieux."
         systeme "Jessy ne sait pas si Ilona l'a vu. Il ne lui a jamais demandé."
     elif arc3_fin_minecraft == "lanterne_cour":
-        systeme "La lanterne bleue de la cour brille toujours. Un point fixe dans le chaos des mois passés."
+        systeme "La lanterne devant la porte inutile brille toujours. Un point fixe dans le chaos des mois passés."
 
     if arc5_question_reponse == "honnete" and arc5_white_day_reponse in ("espace", "mots"):
         $ arc5_fin_minecraft = "salle_repos"

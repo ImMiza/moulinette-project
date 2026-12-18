@@ -559,7 +559,7 @@ label arc_7_jessy_scene_4:
     x "Je pensais à des trucs, avant de vous voir arriver au bord de l'eau."
     x "Le château de sable, cet été. Tu voulais une cuisine dedans. Un château de sable avec une cuisine."
     x "La porte inutile, au festival. {i}« Porte en réflexion. »{/i} Tu l'as défendue vingt minutes."
-    x "Et ta miniature, à Noël. Je t'ai demandé si c'était un souvenir ou une réponse."
+    x "Et ta miniature, à Noël. Je t'ai demandé ce que tu lui offrais vraiment avec."
     j "Je m'en souviens."
     x "Moi, j'ai passé l'année à chercher à quoi servaient les choses. La cuisine, la porte, la miniature. Il fallait que tout ait une fonction."
     x "Et au final, ce que je garde, c'est les trucs absurdes. Et les fois où on s'est parlé pour de vrai."
@@ -625,7 +625,7 @@ label arc_7_jessy_scene_5:
     else:
         j "Qu'on se voie encore. Que ça devienne pas un truc qu'on raconte plus tard en disant : on était proches, à l'époque."
         j "À midi, j'ai parlé d'amitié parce que je sais ce que je veux garder. Je veux pas que ça ressemble à une limite que je t'impose."
-        i "Moi aussi, j'y tiens. C'est pour ça que j'ai pas voulu répondre à midi avec le premier mot qui me venait."
+        i "Moi aussi, j'y tiens. C'est pour ça que j'ai répondu à midi avec le mot le plus simple, pas avec toute ma question."
         i "Depuis ce matin, je me pose une question. Et plus je marche, moins elle part."
         if arc5_cinema_ensemble:
             i "En vrai, elle date pas de ce matin. Elle date du cinéma. De ta main, que t'as pas retirée."
@@ -695,7 +695,7 @@ label arc_7_jessy_scene_5:
     systeme "Jessy la regarde. Elle attend, sans toucher à la fermeture éclair. Pour une fois, aucune carte ne peut lui souffler la réponse."
     menu:
         "Que répond Jessy ?"
-        "Il tient à elle, mais veut rester son ami.":
+        "Il tient à elle, mais n'est pas prêt : il préfère rester son ami.":
             $ arc7_jessy_relation = "amitie"
             show jessy rando listening at char_left
             with dissolve
@@ -706,7 +706,7 @@ label arc_7_jessy_scene_5:
                 j "Je t'ai laissé croire que j'attendais la même chose que toi. Je suis désolé."
             else:
                 j "Quand j'ai parlé d'amitié à midi, c'était pas une façon de me protéger en attendant que tu fasses le premier pas. Je le pensais."
-            j "Je suis pas amoureux de toi comme tu l'es de moi. Si je disais oui ce soir, tu le sentirais demain matin."
+            j "Je suis pas prêt à ce que tu me demandes. Si je disais oui ce soir, ce serait par peur de te perdre, et tu le sentirais demain matin."
             show ilona rando sad at char_right
             with dissolve
             systeme "Ilona hoche la tête trop vite. Elle émiette le biscuit entre ses doigts avant de s'en rendre compte."
@@ -760,6 +760,8 @@ label arc_7_jessy_scene_5:
                     $ arc7_jessy_tente = True
                     j "J'aimerais te rejoindre. On se dit ce qu'on veut, ce qu'on veut pas. Et on change d'avis si on veut."
                     i "D'accord. On commence par être ensemble. Le reste, on verra."
+                    j "Et si l'un de nous dit stop, on dort. Sans discuter."
+                    i "Sans discuter. Promis."
                     hide ilona
                     with dissolve
                     systeme "Ilona se glisse dans la tente et laisse la toile entrouverte derrière elle."

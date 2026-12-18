@@ -1199,7 +1199,7 @@ label arc_7_theo:
     t "Je voulais te montrer que je faisais attention."
     i "Tu fais attention. C'est pas le problème. Le problème, c'est que connaître mes goûts, ça veut pas dire savoir ce que je veux."
     if arc4_reaction_cadeau_theo in ("blague_acide", "verite_crue"):
-        i "Ce soir-là, je t'ai aussi dit que j'étais pas un trophée qu'on gagne avec des souvenirs bien placés."
+        i "Ce soir-là, je t'ai aussi dit que j'étais pas un trophée."
         t "Je sais."
     i "Alors pourquoi j'ai l'impression que plus tu me connais, moins tu me poses la question ?"
 

@@ -111,7 +111,7 @@ label prologue_minecraft:
             systeme "L'humour transforme l'accident en complicité. Ce n'est pas encore une réparation, mais c'est déjà une façon de parler."
 
 
-        "Réagir trop vite.":
+        "Lui dire de ne plus toucher à rien.":
             $ communication -= 2
             $ confiance -= 1
             $ pression_stream += 1
@@ -155,7 +155,7 @@ label prologue_minecraft:
     menu:
         "Ilona veut transformer les dégâts au lieu de les effacer. Quelle place Jessy lui laisse-t-il ?"
 
-        "La laisser essayer son idée de serre.":
+        "La laisser essayer son idée.":
             $ maison_minecraft_transformation = "serre"
             $ autonomie_ilona += 2
             $ communication += 1
@@ -270,6 +270,7 @@ label prologue_minecraft:
     pmi "on passe en vocal ?"
     pmi "ça ira plus vite que d'écrire « non pas ce mur » quarante fois"
 
+    $ appel_minute = False
     menu:
         "Comment Jessy répond-il à la proposition d'appel vocal ?"
 
@@ -288,6 +289,7 @@ label prologue_minecraft:
             pmj "alors oui"
 
         "Demander une minute pour se préparer.":
+            $ appel_minute = True
             $ communication += 2
             $ confiance += 1
             $ jalousie = max(0, jalousie - 1)
@@ -300,6 +302,9 @@ label prologue_minecraft:
     $ renpy.pause(1.8, hard=True)
     systeme "Le premier appel commence avec une maladresse simple."
     j "Salut. Enfin... re-salut."
+    if appel_minute:
+        i "Tu as retrouvé ton courage ?"
+        j "Le casque seulement."
     i "Tu as une voix moins carrée que ton bâtiment."
     j "C'est très personnel comme attaque."
     i "J'ai cassé ton plafond. Je crois qu'on a dépassé le stade des politesses."
@@ -358,7 +363,7 @@ label prologue_minecraft:
     i "Elle est vraiment trop grande."
     j "On peut enlever des pièces."
     i "Non. Ce serait triste."
-    j "Même le couloir sans sortie ?"
+    j "Même le couloir qui ne sert à rien ?"
     i "Surtout lui."
 
     systeme "Un mouvement près de la rivière attire leur attention. La distance rend la silhouette presque irréelle."

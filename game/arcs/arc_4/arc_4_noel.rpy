@@ -270,7 +270,12 @@ label arc_4_noel:
             $ lien_jessy_ilona += 1
             $ remember("maison_respectee")
             show jessy winter determined at char_right
-            j "Je vais lui offrir ce qu'on a construit. Avec le couloir inutile. Avec la pièce cassée."
+            if arc3_fin_minecraft == "destruction":
+                j "Je vais lui offrir ce qu'on a construit. Avec le couloir inutile. Avec la pièce cassée."
+            elif arc3_fin_minecraft == "porte_fermee":
+                j "Je vais lui offrir ce qu'on a construit. Avec le couloir inutile. Avec la porte fermée."
+            else:
+                j "Je vais lui offrir ce qu'on a construit. Avec le couloir inutile. Avec les pièces que personne ne comprend."
             x "Donc un souvenir, pas une promesse."
             j "Oui. Mais j'ai quand même peur qu'elle voie une promesse."
             x "Elle verra ce qu'elle verra. Tu ne peux pas contrôler ça."
@@ -417,7 +422,7 @@ label arc_4_noel:
             i "Merci d'être honnête."
             systeme "Elle ne dit pas « ne sois pas triste ». Elle accepte juste que la douleur existe."
 
-        "Poser une question simple à Ilona.":
+        "Demander à Ilona, sans rien attendre en retour, si le cadeau la touche.":
             $ arc4_reaction_cadeau_theo = "demander_ressenti"
             # Tier Sf
             $ autonomie_ilona += 4
@@ -506,13 +511,20 @@ label arc_4_noel:
             systeme "Théo reste silencieux un instant."
         show ilona winter frustrated at char_midleft
         i "Stop."
-        systeme "Le mot d'Ilona coupe net. Mais cette fois, elle regarde les deux."
-        i "Vous allez arrêter de transformer chaque putain de cadeau en duel."
-        systeme "Le juron est rare. Il pèse."
-        i "Je ne suis pas un trophée qu'on gagne avec des souvenirs bien placés."
-        systeme "Elle regarde Théo."
-        i "Et je ne suis pas une victime qu'on sauve en posant des questions au bon moment."
-        systeme "Elle regarde Jessy."
+        if arc4_reaction_cadeau_theo == "verite_crue":
+            systeme "Le mot d'Ilona coupe net. Cette fois, elle ne regarde que Théo."
+            i "Tu vas arrêter de transformer chaque putain de cadeau en duel."
+            systeme "Le juron est rare. Il pèse."
+            i "Je ne suis pas un trophée qu'on gagne avec des souvenirs bien placés."
+            systeme "Elle ne reproche rien à Jessy. Il n'a fait que dire ce qu'il pensait."
+        else:
+            systeme "Le mot d'Ilona coupe net. Mais cette fois, elle regarde les deux."
+            i "Vous allez arrêter de transformer chaque putain de cadeau en duel."
+            systeme "Le juron est rare. Il pèse."
+            i "Je ne suis pas un trophée qu'on gagne avec des souvenirs bien placés."
+            systeme "Elle regarde Théo."
+            i "Et je ne suis pas une victime qu'on sauve en posant des questions au bon moment."
+            systeme "Elle regarde Jessy."
         systeme "Puis elle s'éloigne vers le stand voisin, le carnet encore dans sa main."
     elif arc4_reaction_cadeau_theo == "laisser_repondre":
         show theo winter scarf neutral at char_midright
@@ -833,9 +845,9 @@ label arc_4_noel:
         i "Alors fais-le maintenant. Sans transformer ça en concours."
 
     menu:
-        "Jessy vient d'avouer qu'il se sent en compétition. Ilona peut l'accueillir, le rejeter, ou montrer qu'elle aussi a peur."
+        "Jessy vient d'avouer qu'il se sent en compétition. Il doit décider quoi faire de cet aveu, face à Ilona qui tient encore le carnet de Théo."
 
-        "Demander ce que le cadeau de Théo signifie vraiment pour elle.":
+        "Demander ce que le cadeau de Théo signifie vraiment pour elle, pour être rassuré.":
             $ arc4_limite_ilona = "demande_theo"
             # Tier D
             $ autonomie_ilona -= 4
@@ -963,7 +975,7 @@ label arc_4_noel:
             systeme "Les mots sortent crus. Jessy grimace."
             j "Et je déteste tout ce que je viens de dire."
             systeme "Ilona reste silencieuse longtemps. Puis elle pose le carnet de Théo sur la rambarde."
-            i "Moi aussi, des fois, je veux que tu m'aimes plus que ton jeu. Plus qu'Alexandre. Plus que ta peur de mal faire."
+            i "Moi aussi, des fois, je veux que tu m'aimes plus que ta peur de mal faire."
             systeme "La phrase tombe sans préparation."
             i "Et je déteste vouloir ça."
             systeme "Jessy la regarde. Vraiment."
@@ -1051,7 +1063,7 @@ label arc_4_noel:
             j "Ok. Je peux vivre avec rien pour ce soir."
             i "Merci."
 
-        "Accepter la limite en silence, juste acquiescer.":
+        "Acquiescer d'un mot, sans rien demander ni ajouter.":
             $ arc4_accueil_limite = "silence"
             # Tier C+
             $ confiance -= 3
@@ -1059,7 +1071,7 @@ label arc_4_noel:
             $ evitements += 1
             $ pression_stream += 3
             show jessy winter listening at char_right
-            systeme "Jessy hoche la tête. Il ne dit rien."
+            systeme "Jessy hoche la tête. Il ne dit rien de plus."
             systeme "Pas parce qu'il n'a rien à dire. Parce qu'il sait que les mots maintenant transformeraient la limite en négociation."
             systeme "Ilona regarde Jessy. Elle attend une défense. Un « mais ». Une justification."
             systeme "Rien ne vient."
@@ -1070,6 +1082,7 @@ label arc_4_noel:
             systeme "Ilona reste immobile un instant. Puis elle expire lentement."
             i "D'accord."
             systeme "Le mot sonne différent. Presque soulagé."
+            systeme "Mais elle attendait peut-être une question, une main tendue. Il n'a rien offert de plus, et elle ne le relance pas."
 
 
         "Accueillir la limite sans se défendre.":
@@ -1303,10 +1316,10 @@ label arc_4_noel:
         with dissolve
         stop ambiant1
         
-    if not (lien_jessy_ilona >= 6 and communication >= 15 and confiance >= 8):
+    if not (lien_jessy_ilona >= 6 and communication >= 15 and confiance >= 8) and not arc4_ilona_avec_theo:
         systeme "La soirée se termine sans grande scène. C'est presque pire, parce que les vraies conséquences aiment parfois partir en marchant normalement."
 
-    if lien_jessy_ilona >= 6 and communication >= 15 and confiance >= 8:
+    if lien_jessy_ilona >= 6 and communication >= 15 and confiance >= 8 and not arc4_ilona_avec_theo:
         call arc_4_5_maid_cafe from _call_arc_4_5_maid_cafe
     else:
         hide allan

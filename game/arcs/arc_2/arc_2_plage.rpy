@@ -80,6 +80,7 @@ default arc2_photo_reaction = ""
 default arc2_choix_activite_theo = ""
 default arc2_reaction_coucher = ""
 default arc2_retour_minecraft = ""
+default arc2_libelle_reparation = ""
 
 
 label arc_2_plage:
@@ -129,7 +130,7 @@ label arc_2_plage:
             i "Il fait ça souvent ?"
             x "Il respire en cliffhanger."
 
-        "Répondre trop vite à propos de Théo.":
+        "Réagir à la présence de Théo.":
             # Tier Dm
             $ autonomie_ilona -= 3
             $ confiance -= 3
@@ -235,7 +236,7 @@ label arc_2_plage:
             else:
                 i "Je peux avoir une zone sans panneau ?"
 
-        "Regarder surtout ce que fait Théo.":
+        "Observer l'installation du groupe.":
             # Tier Dm
             $ autonomie_ilona -= 3
             $ confiance -= 3
@@ -252,7 +253,7 @@ label arc_2_plage:
             show ilona beach smile at char_right
             systeme "Ilona ne force pas la question, mais elle la laisse là, entre eux."
 
-        "L'aider sans commenter son désordre.":
+        "L'aider à s'installer.":
             # Tier A+
             $ confiance += 3
             $ communication += 6
@@ -327,21 +328,21 @@ label arc_2_plage:
     i "Merci. Vraiment. Je croyais l'avoir perdu."
     t "Je savais qu'il n'était pas loin."
     systeme "Jessy les regarde. Théo vient de faire en trente secondes ce que lui n'a pas su faire en deux minutes."
-    systeme "Et Ilona sourit à Théo avec une reconnaissance que Jessy reconnaît : c'est celle qu'elle lui donnait avant, quand il réparait quelque chose pour elle."
+    systeme "Et Ilona sourit à Théo avec une reconnaissance simple et sincère. Jessy la voit, et elle ne lui est pas adressée."
 
     menu:
         "Théo vient de briller là où Jessy a échoué. Ilona le regarde encore."
 
-        "Chercher aussi et trouver autre chose.":
+        "Fouiller le sable et trouver autre chose.":
             # Tier A½
             $ confiance += 1
             $ communication += 2
             $ jalousie = max(0, jalousie - 1)
             $ lien_jessy_ilona += 1
-            systeme "Jessy se baisse. Il fouille le sable à son tour."
-            systeme "Il ne trouve pas le porte-clés. Il trouve une petite coquille blanche."
+            systeme "Jessy se baisse. Par réflexe, il fouille encore le sable, alors que le porte-clés est déjà retrouvé."
+            systeme "Il ne cherche plus rien de précis. Il trouve une petite coquille blanche."
             j "J'ai trouvé ça."
-            i "C'est pas mon porte-clés."
+            i "Ce n'est pas un porte-clés."
             j "Je sais. Mais tu aimes bien les trucs inutiles."
             systeme "Ilona regarde la coquille. Puis elle sourit."
             i "C'est vrai."
@@ -614,7 +615,7 @@ label arc_2_plage:
             systeme "Théo ne dit rien. Il se lève, attend Ilona, et ils partent."
             systeme "Jessy les regarde s'éloigner. Il serre les poings, mais il ne bouge pas."
 
-        "Partir sans répondre.":
+        "Dire « Faites ce que vous voulez » et s'éloigner.":
             $ arc2_choix_activite_theo = "disparaitre"
             # Tier C
             $ confiance -= 2
@@ -998,10 +999,10 @@ label arc_2_plage:
         i "Oui. Et toi ?"
         j "Non. Mais je voulais pas te laisser partir en colère."
         systeme "Ilona hoche la tête. Elle ne sourit pas. Elle ne se fâche pas non plus."
-        i "Théo m'a dit que tu avais peur."
-        j "Il a dit ça ?"
-        i "Oui. Il avait raison ?"
-        systeme "Jessy ne sait pas s'il doit remercier Théo ou le détester."
+        i "Tu m'as dit que tu avais peur."
+        j "Oui."
+        i "C'est toujours vrai ?"
+        systeme "Jessy hésite. Le dire une fois, c'était sorti tout seul. Le redire, c'est plus lourd."
         j "Oui."
     elif arc2_choix_activite_theo in ("disparaitre", "suivre"):
         systeme "Ilona pose son sac. Elle ne le regarde pas."
@@ -1027,6 +1028,17 @@ label arc_2_plage:
         i "Théo a été... gentil."
         systeme "Le mot reste suspendu entre eux comme une accusation."
 
+    if arc2_choix_activite_theo == "confiance":
+        $ arc2_libelle_reparation = "Lui dire merci pour ce moment à elle."
+    elif arc2_choix_activite_theo == "dix_minutes":
+        $ arc2_libelle_reparation = "Lui dire merci d'avoir attendu son retour."
+    elif arc2_choix_activite_theo == "blague_jalouse":
+        $ arc2_libelle_reparation = "Reconnaître sa blague lâche."
+    elif arc2_choix_activite_theo == "suivre":
+        $ arc2_libelle_reparation = "Reconnaître l'avoir suivie."
+    else:
+        $ arc2_libelle_reparation = "Reconnaître d'être parti sans rien dire."
+
     menu:
         "Le coucher de soleil commence. Que fait Jessy ?"
 
@@ -1048,7 +1060,7 @@ label arc_2_plage:
             systeme "Elle se lève et part vers les serviettes."
             systeme "Le silence n'est pas violent. Mais il tue quand même quelque chose."
 
-        "Reconnaître précisément son erreur.":
+        "[arc2_libelle_reparation]":
             $ arc2_reaction_coucher = "reparation"
             # Tier A+
             $ confiance += 3
@@ -1104,15 +1116,20 @@ label arc_2_plage:
             $ lien_jessy_ilona -= 2
             $ controles += 1
             show jessy beach embarrassed at char_left
-            j "Il s'est passé quelque chose ?"
-            i "Quoi ?"
-            j "Avec Théo. Il s'est passé quelque chose ?"
-            show ilona beach frustrated at char_right
-            i "Tu me demandes si j'ai trompé en allant voir des mares ?"
+            if arc2_choix_activite_theo == "confiance":
+                j "Alors ? Avec Théo. Il s'est passé quelque chose ?"
+                show ilona beach frustrated at char_right
+                i "Je t'avais dit que je raconterais. Pas que tu m'interrogerais."
+            else:
+                j "Il s'est passé quelque chose ?"
+                i "Quoi ?"
+                j "Avec Théo. Il s'est passé quelque chose ?"
+                show ilona beach frustrated at char_right
+            i "Tu le demandes comme si j'avais quelque chose à avouer."
             j "Non ! Je—"
             i "Parce que ça ressemble beaucoup à ça."
             j "Je veux juste savoir—"
-            i "Si je suis restée fidèle ? Si j'ai résisté à la tentation ?"
+            i "Quoi ? Ce que j'ai fait devant des mares ?"
             systeme "Elle crache les mots comme du venin."
             i "Va te faire foutre, Jessy."
             with hpunch
@@ -1199,32 +1216,39 @@ label arc_2_plage:
         systeme "Jessy la suit à distance dans le jeu. Il n'ose pas s'approcher."
         $ pression_stream += 1
 
-    menu:
-        "Dans le jeu, Ilona place un bloc lumineux bleu dans l'inventaire."
+    if arc2_retour_minecraft == "porte_fermee":
+        systeme "Dans le jeu, Ilona place un bloc lumineux bleu dans l'inventaire."
+        $ renpy.pause(1.0)
+        systeme "Ilona place un seul bloc lumineux devant l'entrée."
+        systeme "Jessy regarde le bloc. Il ne dit rien."
+        systeme "Ilona non plus."
+    else:
+        menu:
+            "Dans le jeu, Ilona place un bloc lumineux bleu dans l'inventaire."
 
-        "La laisser manger la gelée lumineuse avant d'en construire une version Minecraft." if arc2_retour_minecraft != "porte_fermee":
-            $ remember("maison_respectee")
-            $ ilonanium_points += 1
-            $ lien_jessy_ilona += 2
-            play sound audio.eating volume 0.6
-            i "Je la mange avant qu'elle commence à juger mon bureau."
-            j "Elle faisait déjà ça depuis une heure."
-            systeme "Ilona finit la gelée lumineuse avec le sérieux de quelqu'un qui vient d'absorber un minuscule astre marin."
-            j "On en fait une version Minecraft dans la salle moyennement importante ?"
-            i "Très bon niveau d'importance."
-            systeme "Ils construisent ensemble. Pas parfaitement. Mais ensemble quand même."
+            "La laisser manger la gelée lumineuse avant d'en construire une version Minecraft.":
+                $ remember("maison_respectee")
+                $ ilonanium_points += 1
+                $ lien_jessy_ilona += 2
+                play sound audio.eating volume 0.6
+                i "Je la mange avant qu'elle commence à juger mon bureau."
+                j "Elle faisait déjà ça depuis une heure."
+                systeme "Ilona finit la gelée lumineuse avec le sérieux de quelqu'un qui vient d'absorber un minuscule astre marin."
+                j "On en fait une version Minecraft dans la salle moyennement importante ?"
+                i "Très bon niveau d'importance."
+                systeme "Ils construisent ensemble. Pas parfaitement. Mais ensemble quand même."
 
 
-        "Poser un bloc lumineux dehors sans rien dire.":
-            $ renpy.pause(1.0)
-            systeme "Ilona place un seul bloc lumineux devant l'entrée."
-            if arc2_retour_minecraft in ("sortie_couloir", "lanterne_bleue"):
-                j "C'est joli."
-                i "Merci."
-                systeme "Jessy ne demande pas pourquoi. Il comprend que ce n'est pas une décoration."
-            else:
-                systeme "Jessy regarde le bloc. Il ne dit rien."
-                systeme "Ilona non plus."
+            "La laisser poser un bloc sans rien dire.":
+                $ renpy.pause(1.0)
+                systeme "Ilona place un seul bloc lumineux devant l'entrée."
+                if arc2_retour_minecraft in ("sortie_couloir", "lanterne_bleue"):
+                    j "C'est joli."
+                    i "Merci."
+                    systeme "Jessy ne demande pas pourquoi. Il comprend que ce n'est pas une décoration."
+                else:
+                    systeme "Jessy regarde le bloc. Il ne dit rien."
+                    systeme "Ilona non plus."
     if arc2_retour_minecraft == "porte_fermee":
         systeme "L'été ne répare rien."
         systeme "Il laisse une photo, quelques mots de Théo qui résonnent encore, et une fissure dans la maison Minecraft."
