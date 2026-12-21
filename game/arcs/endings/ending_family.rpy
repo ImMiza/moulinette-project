@@ -880,8 +880,8 @@ label ending_family_fete:
     window hide
     pause 8.0
     window show
-    play music audio.barjazz loop volume 0.6 fadein 1.0 fadeout 1.0
     systeme "Il n'en faut pas davantage à Jessy pour perdre tout contrôle de son rire. Théo tient encore trois secondes avant de rire aussi."
+    play music audio.barjazz loop volume 0.6 fadein 2.0 fadeout 2.0
     scene bg family fete fin with dissolve
     show jessy party happy at char_left
     show theo party smirk at char_right
