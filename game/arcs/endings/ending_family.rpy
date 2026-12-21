@@ -971,7 +971,7 @@ label ending_family_depart:
     with dissolve
     systeme "Ils rentrent dans la salle. Micka essuie les derniers verres pendant qu'Ilona emballe le gâteau."
     scene bg family restaurant nuit with fade
-    play ambiant1 audio.forestNight loop volume 0.3 fadein 1.0
+    play ambiant1 audio.forestNight loop volume 0.7 fadein 1.0 fadeout 1.0
     show sofiane party neutral at char_left
     show micka party neutral at char_right
     with dissolve
@@ -980,7 +980,7 @@ label ending_family_depart:
     hide micka
     with dissolve
 
-    play music audio.realLove loop volume 0.55 fadein 1.5
+    play music audio.realLove loop volume 0.7 fadein 2.0 fadeout 2.0
     show jessy party happy at char_left
     show ilona party smile at char_right
     with dissolve
