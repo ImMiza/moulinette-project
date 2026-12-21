@@ -76,7 +76,6 @@ define generique_repliques_rencontres = {
 }
 
 default derniere_fin = None
-default persistent.generique_fins_terminees = set()
 default persistent.generique_rollback_musique_active = False
 
 
@@ -318,17 +317,15 @@ screen generique_rencontre(identifiant, cote, replique):
         text replique style "generique_texte" size 40 xmaximum 770 layout "subtitle"
 
 init python:
-    def generique_personnage_debloque(identifiant):
+    def generique_personnage_visible(identifiant):
         fin_requise = generique_fins_casting.get(identifiant)
-        if identifiant == "florentin":
-            return generique_ending_immediatement_precedente() == fin_requise
-        return fin_requise is None or fin_requise in persistent.generique_fins_terminees
+        return fin_requise is None or derniere_fin == fin_requise
 
     def generique_preparer_diapos():
         diapos = [("merci", None, 5.0, dissolve), ("piscines", None, 7.0, dissolve)]
         rencontres = []
         for fiche in generique_distribution:
-            if not generique_personnage_debloque(fiche[0]):
+            if not generique_personnage_visible(fiche[0]):
                 continue
             diapos.append(("photos", fiche, 5.0, Dissolve(0.3)))
             diapos.append(("role", fiche, 2.5, Dissolve(0.3)))
@@ -364,7 +361,7 @@ init python:
 screen generique_diapo(genre, contenu):
     add Solid("#000")
     if genre == "merci":
-        $ carton = generique_cartons_merci.get(generique_ending_immediatement_precedente(), generique_carton_merci_defaut)
+        $ carton = generique_cartons_merci.get(derniere_fin, generique_carton_merci_defaut)
         add Transform(carton, xysize=(1920, 1080), fit="contain") align (0.5, 0.5)
     elif genre == "piscines":
         use generique_piscines
@@ -392,14 +389,10 @@ screen generique_commandes(duree, premiere):
     timer duree action Return(1)
 
 label generique:
-    $ renpy.dynamic("quick_menu", "_rollback", "generique_diapos", "generique_index", "generique_genre", "generique_contenu", "generique_duree", "generique_transition", "generique_musique", "generique_piste", "fins_terminees", "generique_ending_speciale")
+    $ renpy.dynamic("quick_menu", "_rollback", "generique_diapos", "generique_index", "generique_genre", "generique_contenu", "generique_duree", "generique_transition", "generique_musique", "generique_piste", "generique_ending_speciale")
     $ quick_menu = False
     # Pendant les fondus aussi, le rollback natif pourrait restaurer une autre piste.
     $ _rollback = False
-    $ fins_terminees = persistent.generique_fins_terminees.union(fin for fin in endings_seen if fin in generique_fins_casting.values())
-    if fins_terminees != persistent.generique_fins_terminees:
-        $ persistent.generique_fins_terminees = fins_terminees
-        $ renpy.save_persistent()
     $ generique_diapos = generique_preparer_diapos()
     $ generique_index = 0
     $ generique_musique = None

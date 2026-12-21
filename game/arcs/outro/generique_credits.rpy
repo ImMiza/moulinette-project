@@ -75,7 +75,7 @@ define generique_credits_roles = (
 
 init python:
     def generique_credits_visibles():
-        return tuple((role, nom) for role, nom in generique_credits_roles if generique_personnage_debloque(nom.lower()))
+        return tuple((role, nom) for role, nom in generique_credits_roles if generique_personnage_visible(nom.lower()))
 
     def generique_credits_mesures(roles):
         hauteur = 140 + len(roles) * 100
